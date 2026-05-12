@@ -41,14 +41,17 @@
   function lsGet(key, def) { try { const d = localStorage.getItem(key); return d ? JSON.parse(d) : def; } catch { return def; } }
   function lsSet(key, v)   { localStorage.setItem(key, JSON.stringify(v)); }
 
-  function getCachedInventory() {
-    if (window.RoyxInventory) return window.RoyxInventory.getCachedInventory();
-    return lsGet('royx_inventory', []);
+  // Admin's own local cache — populated by Firebase real-time listeners
+  let _adminInventory = [];
+  let _adminNewCars   = [];
+
+  function snapToArray(snap) {
+    const v = snap.val();
+    return v ? Object.values(v) : [];
   }
-  function getCachedNewCars() {
-    if (window.RoyxInventory) return window.RoyxInventory.getCachedNewCars();
-    return lsGet('royx_new_cars', []);
-  }
+
+  function getCachedInventory() { return _adminInventory; }
+  function getCachedNewCars()   { return _adminNewCars; }
 
   function saveCarToDb(car, isNew) {
     const path = isNew ? 'new_cars' : 'inventory';
@@ -62,6 +65,7 @@
       const idx = arr.findIndex(c => c.id === car.id);
       if (idx >= 0) arr[idx] = car; else arr.unshift(car);
       lsSet(key, arr);
+      if (isNew) _adminNewCars = arr; else _adminInventory = arr;
       toast('Car saved locally ✓');
       return Promise.resolve();
     }
@@ -75,7 +79,9 @@
         .catch(e => { toast('Error: ' + e.message, true); throw e; });
     } else {
       const key = isNew ? 'royx_new_cars' : 'royx_inventory';
-      lsSet(key, lsGet(key, []).filter(c => c.id !== id));
+      const arr = lsGet(key, []).filter(c => c.id !== id);
+      lsSet(key, arr);
+      if (isNew) _adminNewCars = arr; else _adminInventory = arr;
       toast('Car deleted ✓');
       return Promise.resolve();
     }
@@ -211,10 +217,19 @@
     renderDashboard();
     showTab('dashboard');
 
-    // Real-time Firebase listeners refresh tables automatically
+    // Real-time Firebase listeners — populate local cache then re-render
     if (window.FIREBASE_READY) {
-      window.RoyxDB.ref('inventory').on('value', () => { renderDashboard(); renderUsedTable(); });
-      window.RoyxDB.ref('new_cars').on('value',  () => { renderDashboard(); renderNewTable(); });
+      window.RoyxDB.ref('inventory').on('value', snap => {
+        _adminInventory = snapToArray(snap);
+        renderDashboard(); renderUsedTable();
+      });
+      window.RoyxDB.ref('new_cars').on('value', snap => {
+        _adminNewCars = snapToArray(snap);
+        renderDashboard(); renderNewTable();
+      });
+    } else {
+      _adminInventory = lsGet('royx_inventory', []);
+      _adminNewCars   = lsGet('royx_new_cars',  []);
     }
   }
 
