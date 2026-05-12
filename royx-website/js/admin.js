@@ -214,31 +214,25 @@
     setupPasswordChange();
     document.getElementById('logoutBtn')?.addEventListener('click', doLogout);
 
+    // Show dashboard immediately, Firebase listeners update it when data arrives
+    renderDashboard();
+    showTab('dashboard');
+
     if (window.FIREBASE_READY) {
-      // Wait for both datasets to load before showing the dashboard
-      let invReady = false;
-      let newReady = false;
-
-      function tryShowDashboard() {
-        if (invReady && newReady) { renderDashboard(); showTab('dashboard'); }
-      }
-
       window.RoyxDB.ref('inventory').on('value', snap => {
         _adminInventory = snapToArray(snap);
-        if (!invReady) { invReady = true; tryShowDashboard(); }
-        else { renderDashboard(); renderUsedTable(); }
+        renderDashboard();
+        renderUsedTable();
       });
-
       window.RoyxDB.ref('new_cars').on('value', snap => {
         _adminNewCars = snapToArray(snap);
-        if (!newReady) { newReady = true; tryShowDashboard(); }
-        else { renderDashboard(); renderNewTable(); }
+        renderDashboard();
+        renderNewTable();
       });
     } else {
       _adminInventory = lsGet('royx_inventory', []);
       _adminNewCars   = lsGet('royx_new_cars',  []);
       renderDashboard();
-      showTab('dashboard');
     }
   }
 
