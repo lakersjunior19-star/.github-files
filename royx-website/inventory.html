@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse ROYX Logistics used car inventory — clean title and salvage vehicles imported from USA and Canada. Affordable prices for Ghanaians." />
+  <title>Used Cars Inventory | ROYX Logistics Ghana</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/royx-c1.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar solid" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo/royx-c2.svg" alt="ROYX Logistics" />
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html"         class="nav-link">Home</a></li>
+        <li><a href="inventory.html"     class="nav-link active">Used Cars</a></li>
+        <li><a href="new-cars.html"      class="nav-link">New Cars</a></li>
+        <li><a href="special-order.html" class="nav-link">Special Order</a></li>
+        <li><a href="gallery.html"       class="nav-link">Gallery</a></li>
+        <li><a href="index.html#about"   class="nav-link">About Us</a></li>
+        <li><a href="contact.html"       class="nav-link">Contact</a></li>
+        <li><a href="special-order.html" class="nav-link nav-cta">Get Your Car</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Used Cars</span>
+      </div>
+      <h1>Used Cars Inventory</h1>
+      <p>Quality pre-owned vehicles imported from the USA and Canada — clean title and salvage options at prices every Ghanaian can afford.</p>
+    </div>
+  </div>
+
+  <!-- INVENTORY SECTION -->
+  <section class="section">
+    <div class="container">
+
+      <!-- FILTER BAR -->
+      <div class="filter-section fade-up">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by brand, model, year, colour…" />
+          </div>
+          <button class="btn btn-blue" onclick="document.getElementById('searchInput').value='';document.querySelectorAll(\'.filter-section select\').forEach(s=>s.value=\'all\');document.getElementById(\'filterPrice\').value=\'\';doFilter();">Clear Filters</button>
+        </div>
+        <div class="filter-row">
+          <div class="filter-group">
+            <label>Condition</label>
+            <select id="filterType">
+              <option value="all">All Conditions</option>
+              <option value="used_clean">Clean Title</option>
+              <option value="used_salvage">Salvage Title</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Brand</label>
+            <select id="filterBrand">
+              <option value="all">All Brands</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Source Country</label>
+            <select id="filterSource">
+              <option value="all">All Countries</option>
+              <option value="USA">USA</option>
+              <option value="Canada">Canada</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Year</label>
+            <select id="filterYear">
+              <option value="all">All Years</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+              <option value="2019">2019</option>
+              <option value="2018">2018</option>
+              <option value="2017">2017</option>
+              <option value="2016">2016</option>
+              <option value="2015">2015</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Max Price (GHS)</label>
+            <select id="filterPrice">
+              <option value="">Any Price</option>
+              <option value="60000">Under GHS 60,000</option>
+              <option value="100000">Under GHS 100,000</option>
+              <option value="150000">Under GHS 150,000</option>
+              <option value="200000">Under GHS 200,000</option>
+              <option value="300000">Under GHS 300,000</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p class="results-count" id="resultsCount">Loading vehicles…</p>
+
+      <!-- CARS GRID -->
+      <div class="cars-grid" id="inventoryGrid">
+        <div style="grid-column:1/-1;text-align:center;padding:60px;color:#9ca3af;">
+          <div style="font-size:3rem;margin-bottom:12px;">🚗</div>
+          Loading vehicles…
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPECIAL ORDER CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Don't See What You're Looking For?</h2>
+      <p>Our inventory updates regularly as cars are sold and new ones arrive. Place a Special Order and we'll source exactly what you need.</p>
+      <a href="special-order.html" class="btn btn-outline-white btn-lg">Place a Special Order</a>
+      &nbsp;&nbsp;
+      <a href="https://wa.me/233595213138?text=Hello%20ROYX%20Logistics%2C%20I%20am%20looking%20for%20a%20specific%20car." target="_blank" class="btn btn-outline-white btn-lg">💬 WhatsApp Us</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="footer-logo" src="assets/logo/royx-c2.svg" alt="ROYX Logistics" />
+          <p>A forward-thinking automobile logistics &amp; dealership company. Sourcing quality vehicles from USA, Canada &amp; China to Ghana.</p>
+          <div class="footer-social">
+            <a href="https://wa.me/233595213138" target="_blank" class="f-soc">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Quick Links</div>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="inventory.html">Used Cars</a>
+            <a href="new-cars.html">New Cars</a>
+            <a href="special-order.html">Special Order</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Car Types</div>
+          <div class="footer-links">
+            <a href="inventory.html">Clean Title Cars</a>
+            <a href="inventory.html">Salvage Title Cars</a>
+            <a href="new-cars.html">Brand New Cars</a>
+            <a href="special-order.html">Custom Orders</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Contact</div>
+          <div class="footer-ci"><span class="footer-ci-icon">📞</span><div><a href="tel:+233595213138">+233 595 213 138</a></div></div>
+          <div class="footer-ci"><span class="footer-ci-icon">📧</span><div><a href="mailto:royxlogistics@gmail.com">royxlogistics@gmail.com</a></div></div>
+          <div class="footer-ci"><span class="footer-ci-icon">📍</span><div><span>Accra, Ghana</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 ROYX Logistics. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOAT BUTTONS -->
+  <div class="float-btns">
+    <button class="btt-btn" id="bttBtn" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    </button>
+    <a href="tel:+233595213138" class="call-btn">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+    </a>
+    <a href="https://wa.me/233595213138?text=Hello%20ROYX%20Logistics%2C%20I%20would%20like%20to%20inquire%20about%20a%20vehicle." target="_blank" class="wa-btn">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+  </div>
+
+  <!-- INQUIRY MODAL -->
+  <div class="modal-overlay" id="inquiryModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div><h3>Inquire About This Vehicle</h3><p>We'll respond within a few hours.</p></div>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-car-summary"></div>
+        <form id="inquiryForm">
+          <input type="hidden" id="inquiryCarId" name="car_id" />
+          <input type="hidden" id="inquiryCarName" name="car_name" />
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" name="inq_name" class="form-control" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" name="inq_phone" class="form-control" placeholder="+233 xxx xxx xxx" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" name="inq_email" class="form-control" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message (Optional)</label>
+            <textarea name="inq_message" class="form-control" rows="3" placeholder="Any questions about this vehicle?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Inquiry →</button>
+          <p style="text-align:center;font-size:.8rem;color:#9ca3af;margin-top:10px;">Or WhatsApp: <a href="https://wa.me/233595213138" target="_blank" style="color:var(--blue);font-weight:600;">+233 595 213 138</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/inventory.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

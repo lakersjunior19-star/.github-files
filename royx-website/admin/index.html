@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Manager | ROYX Logistics Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/royx-c1.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<div class="admin-wrap">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-head">
+      <img src="../assets/logo/royx-c2.svg" alt="ROYX Logistics" />
+      <div class="sidebar-sub">Inventory Manager</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item active" data-tab="dashboard" href="#">
+        <span class="ni">📊</span> Dashboard
+      </a>
+      <a class="nav-item" data-tab="usedCarsTab" href="#">
+        <span class="ni">🚗</span> Used Cars
+      </a>
+      <a class="nav-item" data-tab="newCarsTab" href="#">
+        <span class="ni">✨</span> New Cars
+      </a>
+
+      <div class="sidebar-section-label" style="margin-top:8px;">Add Cars</div>
+      <a class="nav-item" href="#" onclick="AdminPanel.openCarForm('used',null);return false;">
+        <span class="ni">➕</span> Add Used Car
+      </a>
+      <a class="nav-item" href="#" onclick="AdminPanel.openCarForm('new',null);return false;">
+        <span class="ni">➕</span> Add New Car
+      </a>
+
+      <div class="sidebar-section-label" style="margin-top:8px;">Data</div>
+      <a class="nav-item" data-tab="importExportTab" href="#">
+        <span class="ni">💾</span> Backup / Restore
+      </a>
+      <a class="nav-item" data-tab="settingsTab" href="#">
+        <span class="ni">⚙️</span> Settings
+      </a>
+
+      <div class="sidebar-section-label" style="margin-top:8px;">Site</div>
+      <a class="nav-item" href="../index.html" target="_blank">
+        <span class="ni">🌐</span> View Website
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#" id="logoutBtn"><span>🚪</span> Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="admin-main">
+
+    <!-- TOP BAR -->
+    <div class="admin-topbar">
+      <div class="admin-page-title" id="pageTitle">Dashboard</div>
+      <div class="admin-user">
+        <span>ROYX Logistics</span>
+        <div class="admin-avatar">RL</div>
+      </div>
+    </div>
+
+    <!-- ==================== DASHBOARD TAB ==================== -->
+    <div id="dashboard" class="tab-panel">
+
+      <!-- STAT CARDS -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-card-icon">🚗</div>
+          <div class="stat-card-num" id="statTotal">0</div>
+          <div class="stat-card-label">Total Vehicles</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-card-icon">✅</div>
+          <div class="stat-card-num" id="statAvail">0</div>
+          <div class="stat-card-label">Available Now</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-card-icon">🔑</div>
+          <div class="stat-card-num" id="statUsed">0</div>
+          <div class="stat-card-label">Used Cars</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-card-icon">✨</div>
+          <div class="stat-card-num" id="statNew">0</div>
+          <div class="stat-card-label">New Cars</div>
+        </div>
+      </div>
+
+      <!-- SECONDARY STATS -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
+        <div style="background:var(--white);border-radius:var(--radius-md);padding:18px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);display:flex;align-items:center;gap:14px;">
+          <span style="font-size:1.8rem;">✅</span>
+          <div><div style="font-size:1.4rem;font-weight:800;color:#16a34a;" id="statClean">0</div><div style="font-size:.75rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;">Clean Title Cars</div></div>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius-md);padding:18px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);display:flex;align-items:center;gap:14px;">
+          <span style="font-size:1.8rem;">🔧</span>
+          <div><div style="font-size:1.4rem;font-weight:800;color:#d97706;" id="statSalvage">0</div><div style="font-size:.75rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;">Salvage Title Cars</div></div>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius-md);padding:18px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);display:flex;align-items:center;gap:14px;">
+          <span style="font-size:1.8rem;">📅</span>
+          <div><div style="font-size:.95rem;font-weight:700;color:var(--gray-800);" id="todayDate"></div><div style="font-size:.75rem;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;">Today's Date</div></div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="admin-card" style="margin-bottom:24px;">
+        <div class="admin-card-head"><h3>Quick Actions</h3></div>
+        <div class="admin-card-body">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button class="btn btn-blue btn-sm" onclick="AdminPanel.openCarForm('used',null)">➕ Add Used Car</button>
+            <button class="btn btn-blue btn-sm" onclick="AdminPanel.openCarForm('new',null)">➕ Add New Car</button>
+            <button class="btn btn-outline btn-sm" onclick="AdminPanel.showTab('usedCarsTab')">📋 View Used Cars</button>
+            <button class="btn btn-outline btn-sm" onclick="AdminPanel.showTab('newCarsTab')">📋 View New Cars</button>
+            <button class="btn btn-outline btn-sm" onclick="AdminPanel.exportData()">💾 Export Backup</button>
+            <a href="../inventory.html" target="_blank" class="btn btn-outline btn-sm">🌐 View Live Site</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT LISTINGS TABLE -->
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>Recent Listings</h3>
+          <span style="font-size:.8rem;color:var(--gray-400);">Latest 6 vehicles</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Vehicle</th>
+                <th>Source</th>
+                <th>Price (GHS)</th>
+                <th>Status</th>
+                <th>Added</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recentBody">
+              <tr><td colspan="7" style="text-align:center;padding:30px;color:#9ca3af;">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /dashboard -->
+
+    <!-- ==================== USED CARS TAB ==================== -->
+    <div id="usedCarsTab" class="tab-panel" style="display:none;">
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>Used Cars Inventory</h3>
+          <button class="btn btn-blue btn-sm" onclick="AdminPanel.openCarForm('used',null)">➕ Add Used Car</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Vehicle</th>
+                <th>Condition</th>
+                <th>Source</th>
+                <th>Mileage</th>
+                <th>Price (GHS)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usedCarsBody">
+              <tr><td colspan="8" style="text-align:center;padding:30px;color:#9ca3af;">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NEW CARS TAB ==================== -->
+    <div id="newCarsTab" class="tab-panel" style="display:none;">
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>New Cars</h3>
+          <button class="btn btn-blue btn-sm" onclick="AdminPanel.openCarForm('new',null)">➕ Add New Car</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Vehicle</th>
+                <th>Price (GHS)</th>
+                <th>Fuel</th>
+                <th>Status</th>
+                <th>Date Added</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="newCarsBody">
+              <tr><td colspan="7" style="text-align:center;padding:30px;color:#9ca3af;">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ADD / EDIT CAR FORM ==================== -->
+    <div id="carFormPanel" class="tab-panel" style="display:none;">
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3 id="formTitle">Add Car</h3>
+          <button class="btn btn-outline btn-sm" onclick="AdminPanel.showTab('dashboard')">← Back</button>
+        </div>
+        <div class="admin-card-body">
+
+          <form id="carForm">
+
+            <!-- SECTION: Basic Info -->
+            <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:24px;margin-bottom:24px;border:1px solid var(--gray-200);">
+              <h4 style="color:var(--gray-800);margin-bottom:18px;font-size:.95rem;display:flex;align-items:center;gap:8px;">
+                <span style="background:var(--blue);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;">1</span>
+                Basic Information
+              </h4>
+              <div class="admin-form-grid">
+                <div class="form-group" id="typeGroup">
+                  <label class="form-label">Car Condition *</label>
+                  <select id="f_type" class="form-control" required>
+                    <option value="used_clean">Used — Clean Title</option>
+                    <option value="used_salvage">Used — Salvage Title</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Source Country *</label>
+                  <select id="f_source" class="form-control" required>
+                    <option value="USA">USA</option>
+                    <option value="Canada">Canada</option>
+                    <option value="China">China</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Brand / Make *</label>
+                  <input type="text" id="f_brand" class="form-control" placeholder="e.g. Toyota, Honda, Ford" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Model *</label>
+                  <input type="text" id="f_model" class="form-control" placeholder="e.g. Camry, Accord, RAV4" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Year *</label>
+                  <input type="number" id="f_year" class="form-control" placeholder="e.g. 2019" min="2000" max="2026" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Exterior Color</label>
+                  <input type="text" id="f_color" class="form-control" placeholder="e.g. Midnight Black, Pearl White" />
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION: Specs & Pricing -->
+            <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:24px;margin-bottom:24px;border:1px solid var(--gray-200);">
+              <h4 style="color:var(--gray-800);margin-bottom:18px;font-size:.95rem;display:flex;align-items:center;gap:8px;">
+                <span style="background:var(--blue);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;">2</span>
+                Specifications &amp; Pricing
+              </h4>
+              <div class="admin-form-grid">
+                <div class="form-group">
+                  <label class="form-label">Price (GHS) *</label>
+                  <input type="number" id="f_price" class="form-control" placeholder="e.g. 95000" min="0" required />
+                  <p class="form-hint">All-inclusive price in Ghanaian Cedis</p>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mileage (miles)</label>
+                  <input type="number" id="f_mileage" class="form-control" placeholder="e.g. 52000 (enter 0 for new cars)" min="0" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Transmission *</label>
+                  <select id="f_transmission" class="form-control" required>
+                    <option value="Automatic">Automatic</option>
+                    <option value="Manual">Manual</option>
+                    <option value="CVT">CVT</option>
+                    <option value="Automatic (Electric)">Automatic (Electric)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Fuel Type *</label>
+                  <select id="f_fuel" class="form-control" required>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Hybrid">Hybrid (Petrol/Electric)</option>
+                    <option value="Petrol/Diesel">Petrol or Diesel</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION: Description -->
+            <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:24px;margin-bottom:24px;border:1px solid var(--gray-200);">
+              <h4 style="color:var(--gray-800);margin-bottom:18px;font-size:.95rem;display:flex;align-items:center;gap:8px;">
+                <span style="background:var(--blue);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;">3</span>
+                Description &amp; Features
+              </h4>
+              <div class="form-group col-full">
+                <label class="form-label">Vehicle Description</label>
+                <textarea id="f_description" class="form-control" rows="4" placeholder="Describe the vehicle — condition, history, standout features, why a buyer should choose it…"></textarea>
+              </div>
+              <div class="form-group col-full" style="margin-top:16px;">
+                <label class="form-label">Features / Highlights</label>
+                <p class="form-hint" style="margin-bottom:10px;">Type a feature and press Enter or click Add. E.g. "Backup Camera", "Sunroof", "Apple CarPlay"</p>
+                <div style="display:flex;gap:10px;">
+                  <input type="text" id="featInput" class="form-control" placeholder="Type a feature and press Enter…" style="flex:1;" />
+                  <button type="button" id="featBtn" class="btn btn-outline btn-sm">Add</button>
+                </div>
+                <div class="chips" id="featureChips" style="margin-top:12px;"></div>
+              </div>
+            </div>
+
+            <!-- SECTION: Photos -->
+            <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:24px;margin-bottom:24px;border:1px solid var(--gray-200);">
+              <h4 style="color:var(--gray-800);margin-bottom:6px;font-size:.95rem;display:flex;align-items:center;gap:8px;">
+                <span style="background:var(--blue);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;">4</span>
+                Vehicle Photos
+              </h4>
+              <p style="color:var(--gray-500);font-size:.85rem;margin-bottom:20px;">Upload photos from your phone/computer, or paste an image link (URL). The first image will be the main photo shown on the listing.</p>
+
+              <!-- URL input -->
+              <div style="display:flex;gap:10px;margin-bottom:16px;">
+                <input type="url" id="imgUrlInput" class="form-control" placeholder="Paste an image link (URL) and click Add…" style="flex:1;" />
+                <button type="button" id="imgUrlBtn" class="btn btn-outline btn-sm">Add URL</button>
+              </div>
+
+              <!-- File upload -->
+              <div class="upload-zone" id="uploadZone">
+                <div style="font-size:2.5rem;margin-bottom:8px;">📸</div>
+                <p><strong>Click to upload photos</strong> or drag &amp; drop them here</p>
+                <small>JPEG, PNG, WEBP — up to 10 photos. First photo = main image.</small>
+                <input type="file" id="imgFileInput" accept="image/*" multiple style="display:none;" />
+              </div>
+              <div class="img-previews" id="imgPreviews" style="margin-top:14px;"></div>
+            </div>
+
+            <!-- SECTION: Listing Options -->
+            <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:24px;margin-bottom:28px;border:1px solid var(--gray-200);">
+              <h4 style="color:var(--gray-800);margin-bottom:18px;font-size:.95rem;display:flex;align-items:center;gap:8px;">
+                <span style="background:var(--blue);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;">5</span>
+                Listing Options
+              </h4>
+              <div style="display:flex;flex-wrap:wrap;gap:24px;">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                  <input type="checkbox" id="f_featured" style="width:18px;height:18px;accent-color:var(--blue);" />
+                  <div>
+                    <div style="font-weight:700;color:var(--gray-800);font-size:.9rem;">Featured on Homepage</div>
+                    <div style="font-size:.78rem;color:var(--gray-500);">Show this car in the featured section on the homepage</div>
+                  </div>
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                  <input type="checkbox" id="f_hot" style="width:18px;height:18px;accent-color:var(--red);" />
+                  <div>
+                    <div style="font-weight:700;color:var(--gray-800);font-size:.9rem;">🔥 Mark as Hot Deal</div>
+                    <div style="font-size:.78rem;color:var(--gray-500);">Adds a "Hot Deal" badge to the listing card</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- SUBMIT -->
+            <div style="display:flex;gap:14px;align-items:center;">
+              <button type="submit" class="btn btn-primary btn-lg">Save Vehicle →</button>
+              <button type="button" class="btn btn-outline btn-lg" onclick="AdminPanel.showTab('dashboard')">Cancel</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div><!-- /carFormPanel -->
+
+    <!-- ==================== BACKUP / RESTORE TAB ==================== -->
+    <div id="importExportTab" class="tab-panel" style="display:none;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+        <!-- EXPORT -->
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>💾 Export / Backup</h3></div>
+          <div class="admin-card-body">
+            <p style="color:var(--gray-600);font-size:.9rem;margin-bottom:20px;">Download a backup of all your inventory data as a JSON file. Keep this safe — you can use it to restore your data at any time.</p>
+            <button class="btn btn-blue btn-full" onclick="AdminPanel.exportData()">⬇️ Download Backup File</button>
+            <p style="font-size:.78rem;color:var(--gray-400);margin-top:10px;text-align:center;">Recommended: backup weekly and after every major change.</p>
+          </div>
+        </div>
+
+        <!-- IMPORT -->
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>📂 Restore / Import</h3></div>
+          <div class="admin-card-body">
+            <p style="color:var(--gray-600);font-size:.9rem;margin-bottom:20px;">Restore your inventory from a previously exported backup file. <strong>Warning:</strong> this will replace all current inventory data.</p>
+            <label class="btn btn-outline btn-full" style="cursor:pointer;text-align:center;">
+              ⬆️ Choose Backup File to Restore
+              <input type="file" id="importInput" accept=".json" style="display:none;" />
+            </label>
+            <p style="font-size:.78rem;color:var(--gray-400);margin-top:10px;text-align:center;">Only use files exported by this system.</p>
+          </div>
+        </div>
+
+        <!-- RESET -->
+        <div class="admin-card" style="grid-column:1/-1;">
+          <div class="admin-card-head">
+            <h3>⚠️ Reset to Sample Data</h3>
+            <span style="background:#fef2f2;color:#dc2626;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;">Danger Zone</span>
+          </div>
+          <div class="admin-card-body">
+            <p style="color:var(--gray-600);font-size:.9rem;margin-bottom:16px;">This will delete all your current inventory and replace it with the original sample data. Use only if you want to start fresh. <strong>This cannot be undone.</strong> Make sure to export a backup first.</p>
+            <button class="btn btn-sm" style="background:#fef2f2;color:#dc2626;border:1.5px solid #fca5a5;" onclick="AdminPanel.resetToDefault()">Reset to Default Sample Data</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== SETTINGS TAB ==================== -->
+    <div id="settingsTab" class="tab-panel" style="display:none;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+        <!-- CHANGE PASSWORD -->
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>🔐 Change Password</h3></div>
+          <div class="admin-card-body">
+            <form id="passForm">
+              <div class="form-group">
+                <label class="form-label">Current Password</label>
+                <input type="password" id="currentPass" class="form-control" placeholder="Enter current password" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input type="password" id="newPass" class="form-control" placeholder="Enter new password (min. 6 characters)" required minlength="6" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" id="confirmPass" class="form-control" placeholder="Re-enter new password" required />
+              </div>
+              <button type="submit" class="btn btn-blue btn-full">Update Password</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- EMAILJS SETUP -->
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>📧 Email Notifications Setup</h3></div>
+          <div class="admin-card-body">
+            <p style="color:var(--gray-600);font-size:.88rem;margin-bottom:16px;">To receive email alerts when someone makes a car inquiry, follow these steps:</p>
+            <ol style="color:var(--gray-600);font-size:.88rem;display:flex;flex-direction:column;gap:10px;padding-left:18px;">
+              <li>Go to <strong>emailjs.com</strong> and create a free account</li>
+              <li>Connect your Gmail: <strong>royxlogistics@gmail.com</strong></li>
+              <li>Create an email template for car inquiries</li>
+              <li>Copy your <strong>Service ID</strong>, <strong>Template ID</strong>, and <strong>Public Key</strong></li>
+              <li>Open <code style="background:var(--gray-100);padding:2px 5px;border-radius:3px;font-size:.8rem;">index.html</code> and replace the 3 placeholder values at the bottom</li>
+              <li>Uncomment the EmailJS script tag at the bottom of each HTML file</li>
+            </ol>
+            <div style="background:var(--gray-50);border-radius:var(--radius);padding:14px;margin-top:16px;border:1px solid var(--gray-200);">
+              <p style="font-size:.78rem;color:var(--gray-500);margin:0;">💡 Until EmailJS is configured, all inquiries will automatically open via WhatsApp (+233 595 213 138), so you won't miss any customers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOSTING INSTRUCTIONS -->
+        <div class="admin-card" style="grid-column:1/-1;">
+          <div class="admin-card-head"><h3>🌐 Publishing Your Website</h3></div>
+          <div class="admin-card-body">
+            <p style="color:var(--gray-600);font-size:.9rem;margin-bottom:16px;">Your website is ready. To make it live on the internet, you need to host it. Here are 3 easy options:</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+              <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:20px;border:1px solid var(--gray-200);">
+                <div style="font-size:1.5rem;margin-bottom:8px;">🟢</div>
+                <h4 style="font-size:.95rem;color:var(--gray-900);margin-bottom:6px;">Netlify (Recommended)</h4>
+                <p style="font-size:.82rem;color:var(--gray-500);">Free hosting. Go to netlify.com, drag and drop your <code>royx-website</code> folder, and your site is live in seconds.</p>
+              </div>
+              <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:20px;border:1px solid var(--gray-200);">
+                <div style="font-size:1.5rem;margin-bottom:8px;">🔵</div>
+                <h4 style="font-size:.95rem;color:var(--gray-900);margin-bottom:6px;">GitHub Pages</h4>
+                <p style="font-size:.82rem;color:var(--gray-500);">Free hosting from GitHub. Upload your files to a GitHub repository and enable Pages in the repository settings.</p>
+              </div>
+              <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:20px;border:1px solid var(--gray-200);">
+                <div style="font-size:1.5rem;margin-bottom:8px;">🟠</div>
+                <h4 style="font-size:.95rem;color:var(--gray-900);margin-bottom:6px;">cPanel Hosting</h4>
+                <p style="font-size:.82rem;color:var(--gray-500);">Any Ghana web host (HostGhana, Volta Net, etc.). Upload files via File Manager in your cPanel to the <code>public_html</code> folder.</p>
+              </div>
+            </div>
+            <div style="background:rgba(26,77,158,.06);border-radius:var(--radius);padding:16px;margin-top:16px;border:1px solid rgba(26,77,158,.15);">
+              <p style="font-size:.85rem;color:var(--blue);font-weight:600;margin-bottom:4px;">💡 Important Note About Inventory</p>
+              <p style="font-size:.82rem;color:var(--gray-600);margin:0;">The admin panel saves data in your browser's local storage. This means inventory changes made here are only stored on this device/browser. To update your live website inventory, you must make changes from the same browser where the site is hosted, OR upgrade to a cloud database (Firebase — free tier available).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div><!-- /admin-wrap -->
+
+<script src="../js/inventory.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+  // Set today's date
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-GH', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  // Override showTab to update page title
+  const _origShowTab = AdminPanel.showTab;
+  AdminPanel.showTab = function(tabId) {
+    _origShowTab(tabId);
+    const titles = {
+      dashboard:      'Dashboard',
+      usedCarsTab:    'Used Cars Inventory',
+      newCarsTab:     'New Cars',
+      carFormPanel:   'Add / Edit Vehicle',
+      importExportTab:'Backup & Restore',
+      settingsTab:    'Settings',
+    };
+    const pt = document.getElementById('pageTitle');
+    if (pt && titles[tabId]) pt.textContent = titles[tabId];
+  };
+</script>
+</body>
+</html>

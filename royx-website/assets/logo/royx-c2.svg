@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260.97 113.88">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-1, .cls-3, .cls-4 {
+        fill: #1a4d9e;
+      }
+
+      .cls-2 {
+        fill: #d92d2a;
+      }
+
+      .cls-5 {
+        letter-spacing: 0em;
+      }
+
+      .cls-3 {
+        font-family: SairaRoman-Regular, Saira;
+        font-size: 29.19px;
+        font-variation-settings: 'wght' 400, 'wdth' 100;
+      }
+
+      .cls-6 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-4 {
+        font-family: SairaRoman-ExtraBold, Saira;
+        font-size: 53.96px;
+        font-variation-settings: 'wght' 800, 'wdth' 100;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <polygon class="cls-2" points="94.62 27.34 94.62 54.59 71.51 67.99 71.05 68.26 70.96 68.31 70.96 40.97 47.31 27.34 47.3 27.35 23.65 40.97 23.56 40.91 0 27.34 6.96 23.32 23.56 13.73 47.3 0 47.31 0 71.05 13.72 87.65 23.32 94.62 27.34"/>
+      <polygon class="cls-1" points=".04 35.33 68.1 74.67 102.14 94.27 68.1 113.88 34.07 94.27 .04 113.88 .04 92.3 11.55 72.39 11.55 72.39 .04 52.49 .04 35.33"/>
+      <text class="cls-4" transform="translate(115.46 62.09)"><tspan x="0" y="0">R</tspan><tspan class="cls-6" x="36.04" y="0">O</tspan><tspan x="72.95" y="0">YX</tspan></text>
+      <text class="cls-3" transform="translate(117.68 87.44)"><tspan x="0" y="0">Logi</tspan><tspan class="cls-5" x="57.18" y="0">s</tspan><tspan x="71.59" y="0">tics</tspan></text>
+    </g>
+  </g>
+</svg>
