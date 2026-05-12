@@ -1,216 +1,151 @@
 /* ============================================================
    ROYX LOGISTICS — Inventory Management
-   Loads cars from localStorage (or default data) and renders them
+   Reads from Firebase Realtime Database when configured,
+   falls back to localStorage when not yet set up.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  /* --- DEFAULT SAMPLE INVENTORY (pre-loaded so the site has content) --- */
+  /* ==========================================
+     DEFAULT SAMPLE DATA
+     (used to seed Firebase on first connection
+      and as fallback when Firebase is offline)
+     ========================================== */
   const DEFAULT_INVENTORY = [
     {
-      id: 'car_001',
-      type: 'used_clean',
-      brand: 'Toyota',
-      model: 'Camry LE',
-      year: 2018,
-      price: 95000,
-      mileage: 52000,
-      source: 'USA',
-      transmission: 'Automatic',
-      fuel: 'Petrol',
-      color: 'Titanium Silver',
+      id: 'car_001', type: 'used_clean',
+      brand: 'Toyota', model: 'Camry LE', year: 2018, price: 95000, mileage: 52000,
+      source: 'USA', transmission: 'Automatic', fuel: 'Petrol', color: 'Titanium Silver',
       description: 'Well-maintained Toyota Camry LE imported directly from the USA. Clean title, no accidents, full service history. Features a comfortable interior, responsive engine, and excellent fuel economy. Perfect family saloon.',
       features: ['Backup Camera', 'Bluetooth', 'Cruise Control', 'Lane Departure Warning', 'Apple CarPlay', 'Dual-Zone Climate Control'],
-      images: ['https://images.unsplash.com/photo-1623869675781-80aa31012c31?w=800&q=80&auto=format', 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80&auto=format'],
-      available: true,
-      featured: true,
-      hot: false,
-      dateAdded: '2026-04-10'
+      images: ['https://images.unsplash.com/photo-1623869675781-80aa31012c31?w=800&q=80&auto=format'],
+      available: true, featured: true, hot: false, dateAdded: '2026-04-10'
     },
     {
-      id: 'car_002',
-      type: 'used_clean',
-      brand: 'Honda',
-      model: 'Accord Sport',
-      year: 2019,
-      price: 115000,
-      mileage: 41000,
-      source: 'Canada',
-      transmission: 'Automatic',
-      fuel: 'Petrol',
-      color: 'Modern Steel',
+      id: 'car_002', type: 'used_clean',
+      brand: 'Honda', model: 'Accord Sport', year: 2019, price: 115000, mileage: 41000,
+      source: 'Canada', transmission: 'Automatic', fuel: 'Petrol', color: 'Modern Steel',
       description: 'Sporty Honda Accord imported from Canada with clean title. Low mileage, one previous owner, all maintenance records available. Powerful 1.5L Turbo engine with excellent handling.',
       features: ['Honda Sensing Suite', 'Heated Seats', 'Remote Start', 'LED Headlights', 'Android Auto', 'Wireless Charging'],
-      images: ['https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80&auto=format', 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80&auto=format'],
-      available: true,
-      featured: true,
-      hot: true,
-      dateAdded: '2026-04-15'
+      images: ['https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80&auto=format'],
+      available: true, featured: true, hot: true, dateAdded: '2026-04-15'
     },
     {
-      id: 'car_003',
-      type: 'used_clean',
-      brand: 'Toyota',
-      model: 'RAV4 XLE',
-      year: 2019,
-      price: 145000,
-      mileage: 38000,
-      source: 'USA',
-      transmission: 'Automatic',
-      fuel: 'Petrol',
-      color: 'Blueprint Blue',
+      id: 'car_003', type: 'used_clean',
+      brand: 'Toyota', model: 'RAV4 XLE', year: 2019, price: 145000, mileage: 38000,
+      source: 'USA', transmission: 'Automatic', fuel: 'Petrol', color: 'Blueprint Blue',
       description: 'Popular Toyota RAV4 XLE SUV from the USA. Clean title, great condition, loaded with features. Ideal for Ghanaian roads — high ground clearance, spacious cabin, and reliable Toyota quality.',
       features: ['All-Wheel Drive', 'Sunroof', 'Power Liftgate', 'Safety Sense 2.0', 'Heated Mirrors', '8-inch Touchscreen'],
-      images: ['https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?w=800&q=80&auto=format', 'https://images.unsplash.com/photo-1551830820-330a71b99659?w=800&q=80&auto=format'],
-      available: true,
-      featured: true,
-      hot: false,
-      dateAdded: '2026-04-20'
+      images: ['https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?w=800&q=80&auto=format'],
+      available: true, featured: true, hot: false, dateAdded: '2026-04-20'
     },
     {
-      id: 'car_004',
-      type: 'used_salvage',
-      brand: 'Hyundai',
-      model: 'Sonata SE',
-      year: 2017,
-      price: 52000,
-      mileage: 68000,
-      source: 'USA',
-      transmission: 'Automatic',
-      fuel: 'Petrol',
-      color: 'White',
-      description: 'Budget-friendly Hyundai Sonata with salvage title — fully repaired and mechanically sound. Excellent opportunity for buyers seeking a quality vehicle at a very affordable price. Engine and drivetrain in excellent condition.',
-      features: ['Rearview Camera', 'Apple CarPlay', 'Android Auto', 'Blue Link Connected Services'],
+      id: 'car_004', type: 'used_salvage',
+      brand: 'Hyundai', model: 'Sonata SE', year: 2017, price: 52000, mileage: 68000,
+      source: 'USA', transmission: 'Automatic', fuel: 'Petrol', color: 'White',
+      description: 'Budget-friendly Hyundai Sonata with salvage title — fully repaired and mechanically sound. Engine and drivetrain in excellent condition.',
+      features: ['Rearview Camera', 'Apple CarPlay', 'Android Auto'],
       images: ['https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?w=800&q=80&auto=format'],
-      available: true,
-      featured: false,
-      hot: false,
-      dateAdded: '2026-04-25'
+      available: true, featured: false, hot: false, dateAdded: '2026-04-25'
     },
     {
-      id: 'car_005',
-      type: 'used_clean',
-      brand: 'Toyota',
-      model: 'Corolla LE',
-      year: 2020,
-      price: 110000,
-      mileage: 29000,
-      source: 'Canada',
-      transmission: 'Automatic',
-      fuel: 'Petrol',
-      color: 'Midnight Black',
-      description: 'Low mileage 2020 Toyota Corolla from Canada — nearly new condition. Clean title, all service records, comes with all original accessories. One of the most reliable cars you can buy, now at an accessible price.',
-      features: ['Toyota Safety Sense 2.0', 'Adaptive Cruise Control', 'Pre-Collision System', 'Lane Keep Assist', 'Automatic High Beams'],
+      id: 'car_005', type: 'used_clean',
+      brand: 'Toyota', model: 'Corolla LE', year: 2020, price: 110000, mileage: 29000,
+      source: 'Canada', transmission: 'Automatic', fuel: 'Petrol', color: 'Midnight Black',
+      description: 'Low mileage 2020 Toyota Corolla from Canada — nearly new condition. Clean title, all service records included.',
+      features: ['Toyota Safety Sense 2.0', 'Adaptive Cruise Control', 'Pre-Collision System', 'Lane Keep Assist'],
       images: ['https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80&auto=format'],
-      available: true,
-      featured: false,
-      hot: true,
-      dateAdded: '2026-05-01'
+      available: true, featured: false, hot: true, dateAdded: '2026-05-01'
     },
     {
-      id: 'car_006',
-      type: 'used_clean',
-      brand: 'Ford',
-      model: 'Escape SEL',
-      year: 2018,
-      price: 88000,
-      mileage: 55000,
-      source: 'USA',
-      transmission: 'Automatic',
-      fuel: 'Petrol',
-      color: 'Ruby Red',
-      description: 'Ford Escape SEL from the USA with clean title. Comfortable SUV with great cargo space and smooth drive. Well-maintained, no issues — a great value-for-money option.',
+      id: 'car_006', type: 'used_clean',
+      brand: 'Ford', model: 'Escape SEL', year: 2018, price: 88000, mileage: 55000,
+      source: 'USA', transmission: 'Automatic', fuel: 'Petrol', color: 'Ruby Red',
+      description: 'Ford Escape SEL from the USA with clean title. Comfortable SUV with great cargo space and smooth drive.',
       features: ['SYNC 3 Infotainment', 'Navigation', 'Heated Seats', 'Power Moonroof', 'Hands-Free Liftgate'],
       images: ['https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80&auto=format'],
-      available: true,
-      featured: false,
-      hot: false,
-      dateAdded: '2026-05-05'
+      available: true, featured: false, hot: false, dateAdded: '2026-05-05'
     }
   ];
 
-  /* --- NEW CARS DEFAULT DATA --- */
   const DEFAULT_NEW_CARS = [
     {
-      id: 'new_001',
-      type: 'new',
-      brand: 'Toyota',
-      model: 'Hilux GR Sport',
-      year: 2025,
-      price: 380000,
-      mileage: 0,
-      source: 'China',
-      transmission: 'Automatic',
-      fuel: 'Petrol/Diesel',
-      color: 'Multiple Options',
-      description: 'Brand new Toyota Hilux GR Sport — tough, stylish, and built for African roads. Order now and receive within 60–90 days. All import duties and shipping included in price.',
+      id: 'new_001', type: 'new',
+      brand: 'Toyota', model: 'Hilux GR Sport', year: 2025, price: 380000, mileage: 0,
+      source: 'China', transmission: 'Automatic', fuel: 'Petrol/Diesel', color: 'Multiple Options',
+      description: 'Brand new Toyota Hilux GR Sport — tough, stylish, and built for African roads. Order now and receive within 60–90 days. All import duties and shipping included.',
       features: ['GR Sport Styling', 'Off-Road Package', 'LED Lighting', 'Digital Cluster', '4WD System', '3-Year Warranty'],
       images: ['https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80&auto=format'],
-      available: true,
-      featured: true,
-      hot: true,
-      dateAdded: '2026-05-01'
+      available: true, featured: true, hot: true, dateAdded: '2026-05-01'
     },
     {
-      id: 'new_002',
-      type: 'new',
-      brand: 'Honda',
-      model: 'CR-V EX-L',
-      year: 2025,
-      price: 295000,
-      mileage: 0,
-      source: 'China',
-      transmission: 'Automatic',
-      fuel: 'Petrol',
-      color: 'Multiple Colors',
-      description: 'All-new Honda CR-V — spacious, safe, and sophisticated. Brand new with full warranty. Available for order and delivered to your door in Ghana.',
-      features: ['Honda Sensing', 'Panoramic Sunroof', 'Heated Leather Seats', 'WiFi Hotspot', 'Remote Engine Start', '5-Year Warranty'],
-      images: ['https://images.unsplash.com/photo-1575650772416-6b5b3b3b7b1a?w=800&q=80&auto=format'],
-      available: true,
-      featured: true,
-      hot: false,
-      dateAdded: '2026-05-05'
+      id: 'new_002', type: 'new',
+      brand: 'Honda', model: 'CR-V EX-L', year: 2025, price: 295000, mileage: 0,
+      source: 'China', transmission: 'Automatic', fuel: 'Petrol', color: 'Multiple Colors',
+      description: 'All-new Honda CR-V — spacious, safe, and sophisticated. Brand new with full warranty. Available for order.',
+      features: ['Honda Sensing', 'Panoramic Sunroof', 'Heated Leather Seats', 'WiFi Hotspot', '5-Year Warranty'],
+      images: ['https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80&auto=format'],
+      available: true, featured: true, hot: false, dateAdded: '2026-05-05'
     },
     {
-      id: 'new_003',
-      type: 'new',
-      brand: 'BYD',
-      model: 'Atto 3 EV',
-      year: 2025,
-      price: 340000,
-      mileage: 0,
-      source: 'China',
-      transmission: 'Automatic (Electric)',
-      fuel: 'Electric',
-      color: 'Multiple Colors',
-      description: 'BYD Atto 3 — the future of driving in Ghana. Zero fuel costs, smooth power, and modern features. Charge at home or at charging stations. Imported brand new from China.',
-      features: ['410km Range', 'Fast Charging', 'Rotate Control Panel', 'ADAS Safety Suite', 'OTA Updates', 'Smart Connectivity'],
+      id: 'new_003', type: 'new',
+      brand: 'BYD', model: 'Atto 3 EV', year: 2025, price: 340000, mileage: 0,
+      source: 'China', transmission: 'Automatic (Electric)', fuel: 'Electric', color: 'Multiple Colors',
+      description: 'BYD Atto 3 — the future of driving in Ghana. Zero fuel costs. Imported brand new from China.',
+      features: ['410km Range', 'Fast Charging', 'ADAS Safety Suite', 'OTA Updates', 'Smart Connectivity'],
       images: ['https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80&auto=format'],
-      available: true,
-      featured: false,
-      hot: true,
-      dateAdded: '2026-05-08'
+      available: true, featured: false, hot: true, dateAdded: '2026-05-08'
     }
   ];
 
-  /* --- STORAGE HELPERS --- */
-  function getInventory() {
-    try {
-      const stored = localStorage.getItem('royx_inventory');
-      return stored ? JSON.parse(stored) : DEFAULT_INVENTORY;
-    } catch { return DEFAULT_INVENTORY; }
+  /* ==========================================
+     LOCAL STORAGE FALLBACK HELPERS
+     ========================================== */
+  function lsGetInventory() {
+    try { const d = localStorage.getItem('royx_inventory'); return d ? JSON.parse(d) : DEFAULT_INVENTORY; }
+    catch { return DEFAULT_INVENTORY; }
+  }
+  function lsGetNewCars() {
+    try { const d = localStorage.getItem('royx_new_cars'); return d ? JSON.parse(d) : DEFAULT_NEW_CARS; }
+    catch { return DEFAULT_NEW_CARS; }
+  }
+  function lsSaveInventory(data) { try { localStorage.setItem('royx_inventory', JSON.stringify(data)); } catch(e){} }
+  function lsSaveNewCars(data)   { try { localStorage.setItem('royx_new_cars',  JSON.stringify(data)); } catch(e){} }
+
+  /* ==========================================
+     FIREBASE HELPERS
+     ========================================== */
+
+  /* Seed Firebase with default data if the database is empty */
+  function seedFirebaseIfEmpty() {
+    if (!window.FIREBASE_READY) return;
+    RoyxDB.ref('inventory').once('value', snap => {
+      if (!snap.exists()) {
+        const obj = {};
+        DEFAULT_INVENTORY.forEach(c => { obj[c.id] = c; });
+        RoyxDB.ref('inventory').set(obj);
+      }
+    });
+    RoyxDB.ref('new_cars').once('value', snap => {
+      if (!snap.exists()) {
+        const obj = {};
+        DEFAULT_NEW_CARS.forEach(c => { obj[c.id] = c; });
+        RoyxDB.ref('new_cars').set(obj);
+      }
+    });
   }
 
-  function getNewCars() {
-    try {
-      const stored = localStorage.getItem('royx_new_cars');
-      return stored ? JSON.parse(stored) : DEFAULT_NEW_CARS;
-    } catch { return DEFAULT_NEW_CARS; }
+  /* Convert Firebase snapshot object → array */
+  function snapToArray(snap) {
+    const val = snap.val();
+    return val ? Object.values(val) : [];
   }
 
-  /* --- FORMAT HELPERS --- */
-  function fmtPrice(p) { return 'GHS ' + Number(p).toLocaleString('en-GH'); }
+  /* ==========================================
+     FORMAT HELPERS
+     ========================================== */
+  function fmtPrice(p)   { return 'GHS ' + Number(p).toLocaleString('en-GH'); }
   function fmtMileage(m) { return m === 0 ? 'Brand New' : Number(m).toLocaleString() + ' mi'; }
   function typeBadge(t) {
     if (t === 'used_clean')   return '<span class="badge badge-clean">Clean Title</span>';
@@ -219,13 +154,16 @@
     return '';
   }
 
-  /* --- CAR CARD HTML --- */
+  /* ==========================================
+     CAR CARD HTML
+     ========================================== */
   function carCardHTML(car) {
     const img = car.images?.[0] || 'https://placehold.co/800x500/1a4d9e/ffffff?text=Vehicle+Image';
     return `
       <div class="car-card fade-up" data-id="${car.id}">
         <div class="car-image">
-          <img src="${img}" alt="${car.year} ${car.brand} ${car.model}" loading="lazy" onerror="this.src='https://placehold.co/800x500/e5e7eb/6b7280?text=Photo+Coming+Soon'" />
+          <img src="${img}" alt="${car.year} ${car.brand} ${car.model}" loading="lazy"
+               onerror="this.src='https://placehold.co/800x500/e5e7eb/6b7280?text=Photo+Coming+Soon'" />
           <div class="car-badge">${typeBadge(car.type)}</div>
           ${car.hot ? '<span class="badge-hot">🔥 Hot Deal</span>' : ''}
           <span class="car-source">From ${car.source}</span>
@@ -243,78 +181,131 @@
           </div>
           <div class="car-actions">
             <button class="btn btn-blue btn-sm" onclick="RoyxInventory.openInquiry('${car.id}')">Inquire Now</button>
-            <button class="btn btn-outline btn-sm" onclick="RoyxInventory.viewDetails('${car.id}')">View Details</button>
+            <button class="btn btn-outline btn-sm" onclick="RoyxInventory.openInquiry('${car.id}')">View Details</button>
           </div>
         </div>
       </div>`;
   }
 
-  /* --- RENDER CARS --- */
+  /* ==========================================
+     RENDER CARS INTO A GRID
+     ========================================== */
   function renderCars(cars, containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
-    const available = cars.filter(c => c.available);
-    if (available.length === 0) {
+    const available = (cars || []).filter(c => c.available);
+    if (!available.length) {
       container.innerHTML = `<div class="no-results"><div class="empty-icon">🚗</div><h3>No vehicles found</h3><p>Try adjusting your filters or <a href="special-order.html" class="text-blue">place a special order</a>.</p></div>`;
       return;
     }
     container.innerHTML = available.map(carCardHTML).join('');
-    // Trigger fade-up for new elements
     setTimeout(() => container.querySelectorAll('.fade-up').forEach(el => el.classList.add('in')), 50);
   }
 
-  /* --- FILTERS --- */
+  /* ==========================================
+     FILTERS
+     ========================================== */
   function applyFilters(allCars, filters) {
-    return allCars.filter(car => {
+    return (allCars || []).filter(car => {
       if (!car.available) return false;
-      if (filters.type  && filters.type  !== 'all' && car.type  !== filters.type)  return false;
-      if (filters.brand && filters.brand !== 'all' && car.brand.toLowerCase() !== filters.brand.toLowerCase()) return false;
+      if (filters.type   && filters.type   !== 'all' && car.type   !== filters.type)  return false;
+      if (filters.brand  && filters.brand  !== 'all' && car.brand.toLowerCase() !== filters.brand.toLowerCase()) return false;
       if (filters.source && filters.source !== 'all' && car.source !== filters.source) return false;
-      if (filters.year  && filters.year  !== 'all' && car.year  !== parseInt(filters.year)) return false;
+      if (filters.year   && filters.year   !== 'all' && car.year   !== parseInt(filters.year)) return false;
       if (filters.maxPrice && car.price > parseInt(filters.maxPrice)) return false;
       if (filters.search) {
         const q = filters.search.toLowerCase();
-        const match = `${car.brand} ${car.model} ${car.year} ${car.color} ${car.description}`.toLowerCase();
-        if (!match.includes(q)) return false;
+        if (!`${car.brand} ${car.model} ${car.year} ${car.color} ${car.description}`.toLowerCase().includes(q)) return false;
       }
       return true;
     });
   }
 
-  /* --- INQUIRY MODAL --- */
+  /* ==========================================
+     ALL-CARS CACHE (for filtering without re-fetching)
+     ========================================== */
+  let _cachedInventory = [];
+  let _cachedNewCars   = [];
+
+  /* ==========================================
+     REAL-TIME LISTENERS (Firebase mode)
+     ========================================== */
+  function listenInventory(callback) {
+    if (window.FIREBASE_READY) {
+      RoyxDB.ref('inventory').on('value', snap => {
+        _cachedInventory = snapToArray(snap);
+        callback(_cachedInventory);
+      });
+    } else {
+      _cachedInventory = lsGetInventory();
+      callback(_cachedInventory);
+    }
+  }
+
+  function listenNewCars(callback) {
+    if (window.FIREBASE_READY) {
+      RoyxDB.ref('new_cars').on('value', snap => {
+        _cachedNewCars = snapToArray(snap);
+        callback(_cachedNewCars);
+      });
+    } else {
+      _cachedNewCars = lsGetNewCars();
+      callback(_cachedNewCars);
+    }
+  }
+
+  /* One-time reads (used by admin) */
+  function getInventoryOnce(callback) {
+    if (window.FIREBASE_READY) {
+      RoyxDB.ref('inventory').once('value', snap => callback(snapToArray(snap)));
+    } else {
+      callback(lsGetInventory());
+    }
+  }
+  function getNewCarsOnce(callback) {
+    if (window.FIREBASE_READY) {
+      RoyxDB.ref('new_cars').once('value', snap => callback(snapToArray(snap)));
+    } else {
+      callback(lsGetNewCars());
+    }
+  }
+
+  /* ==========================================
+     INQUIRY MODAL
+     ========================================== */
   function openInquiry(carId) {
-    const all = [...getInventory(), ...getNewCars()];
-    const car = all.find(c => c.id === carId);
-    if (!car) return;
+    const allCars = [..._cachedInventory, ..._cachedNewCars];
+    let car = allCars.find(c => c.id === carId);
 
     const overlay = document.getElementById('inquiryModal');
     if (!overlay) return;
-    const img = car.images?.[0] || '';
-    overlay.querySelector('.modal-car-summary').innerHTML = `
-      ${img ? `<img src="${img}" alt="${car.brand} ${car.model}" onerror="this.style.display='none'" />` : ''}
-      <div>
-        <h4>${car.year} ${car.brand} ${car.model}</h4>
-        <div class="price">${fmtPrice(car.price)}</div>
-        <div style="font-size:.8rem;color:#6b7280;margin-top:3px;">${typeBadge(car.type).replace(/class="badge [^"]+"/g,'style="background:#e5e7eb;color:#374151;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:700;text-transform:uppercase;"')} From ${car.source}</div>
-      </div>`;
-    overlay.querySelector('#inquiryCarId').value = carId;
-    overlay.querySelector('#inquiryCarName').value = `${car.year} ${car.brand} ${car.model}`;
+
+    if (car) {
+      const img = car.images?.[0] || '';
+      overlay.querySelector('.modal-car-summary').innerHTML = `
+        ${img ? `<img src="${img}" alt="${car.brand} ${car.model}" onerror="this.style.display='none'" />` : ''}
+        <div>
+          <h4>${car.year} ${car.brand} ${car.model}</h4>
+          <div class="price">${fmtPrice(car.price)}</div>
+          <div style="font-size:.8rem;color:#6b7280;margin-top:3px;">From ${car.source}</div>
+        </div>`;
+      overlay.querySelector('#inquiryCarId').value  = carId;
+      overlay.querySelector('#inquiryCarName').value = `${car.year} ${car.brand} ${car.model}`;
+    }
     overlay.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
 
-  function viewDetails(carId) {
-    openInquiry(carId); // For now shows the inquiry
-  }
-
-  /* --- INQUIRY FORM SUBMIT --- */
+  /* ==========================================
+     INQUIRY FORM SUBMIT
+     ========================================== */
   const inquiryForm = document.getElementById('inquiryForm');
   if (inquiryForm) {
     inquiryForm.addEventListener('submit', function (e) {
       e.preventDefault();
       const btn = this.querySelector('[type=submit]');
       btn.disabled = true;
-      btn.textContent = 'Sending...';
+      btn.textContent = 'Sending…';
 
       const data = {
         car_id:    this.querySelector('#inquiryCarId')?.value,
@@ -328,13 +319,17 @@
       if (typeof emailjs !== 'undefined') {
         emailjs.send('YOUR_SERVICE_ID', 'YOUR_INQUIRY_TEMPLATE_ID', data)
           .then(() => inquirySuccess(btn))
-          .catch(() => { btn.disabled = false; btn.textContent = 'Send Inquiry'; alert('Failed to send. Please WhatsApp us at +233595213138.'); });
+          .catch(() => fallbackWhatsApp(data, btn));
       } else {
-        const body = `Car Inquiry\n\nCar: ${data.car_name} (ID: ${data.car_id})\nName: ${data.from_name}\nEmail: ${data.email}\nPhone: ${data.phone}\nMessage: ${data.message}`;
-        window.open(`https://wa.me/233595213138?text=${encodeURIComponent(body)}`, '_blank');
-        inquirySuccess(btn);
+        fallbackWhatsApp(data, btn);
       }
     });
+  }
+
+  function fallbackWhatsApp(data, btn) {
+    const body = `Car Inquiry\n\nCar: ${data.car_name}\nName: ${data.from_name}\nPhone: ${data.phone}\nEmail: ${data.email}\nMessage: ${data.message}`;
+    window.open(`https://wa.me/233595213138?text=${encodeURIComponent(body)}`, '_blank');
+    inquirySuccess(btn);
   }
 
   function inquirySuccess(btn) {
@@ -351,7 +346,7 @@
     }
   }
 
-  /* --- CLOSE MODAL --- */
+  /* Close modal */
   document.querySelectorAll('.modal-close, .modal-overlay').forEach(el => {
     el.addEventListener('click', function (e) {
       if (e.target === this || this.classList.contains('modal-close')) {
@@ -361,31 +356,31 @@
     });
   });
 
-  /* --- INIT INVENTORY PAGE --- */
+  /* ==========================================
+     PAGE INITIALISERS
+     ========================================== */
+
+  /* Inventory page */
   function initInventoryPage() {
     const grid = document.getElementById('inventoryGrid');
     if (!grid) return;
 
-    let cars = getInventory().filter(c => c.type !== 'new');
-    renderCars(cars, 'inventoryGrid');
-    updateCount(cars.filter(c => c.available).length);
+    listenInventory(cars => {
+      const usedCars = cars.filter(c => c.type !== 'new');
+      _cachedInventory = usedCars;
 
-    // Populate brand filter
-    const brandSel = document.getElementById('filterBrand');
-    if (brandSel) {
-      const brands = [...new Set(cars.map(c => c.brand))].sort();
-      brands.forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; brandSel.appendChild(o); });
-    }
+      /* Populate brand filter once */
+      const brandSel = document.getElementById('filterBrand');
+      if (brandSel && brandSel.options.length <= 1) {
+        [...new Set(usedCars.map(c => c.brand))].sort()
+          .forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; brandSel.appendChild(o); });
+      }
 
-    // Filter event listeners
-    ['filterType', 'filterBrand', 'filterSource', 'filterYear', 'filterPrice'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('change', doFilter);
+      doFilter(usedCars);
     });
-    const searchEl = document.getElementById('searchInput');
-    if (searchEl) searchEl.addEventListener('input', doFilter);
 
-    function doFilter() {
+    function doFilter(baseCars) {
+      baseCars = baseCars || _cachedInventory;
       const filters = {
         type:     document.getElementById('filterType')?.value   || 'all',
         brand:    document.getElementById('filterBrand')?.value  || 'all',
@@ -394,42 +389,61 @@
         maxPrice: document.getElementById('filterPrice')?.value  || '',
         search:   document.getElementById('searchInput')?.value  || '',
       };
-      const filtered = applyFilters(cars, filters);
+      const filtered = applyFilters(baseCars, filters);
       renderCars(filtered, 'inventoryGrid');
-      updateCount(filtered.filter(c => c.available).length);
+      const el = document.getElementById('resultsCount');
+      if (el) el.innerHTML = `Showing <strong>${filtered.filter(c=>c.available).length}</strong> vehicle(s)`;
     }
+
+    /* Wire up filter controls */
+    ['filterType','filterBrand','filterSource','filterYear','filterPrice'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', () => doFilter());
+    });
+    document.getElementById('searchInput')?.addEventListener('input', () => doFilter());
+
+    /* Expose doFilter for the "Clear" button */
+    window._doFilter = doFilter;
   }
 
-  function updateCount(n) {
-    const el = document.getElementById('resultsCount');
-    if (el) el.innerHTML = `Showing <strong>${n}</strong> vehicle${n !== 1 ? 's' : ''}`;
-  }
-
-  /* --- INIT NEW CARS PAGE --- */
+  /* New cars page */
   function initNewCarsPage() {
-    const grid = document.getElementById('newCarsGrid');
-    if (!grid) return;
-    renderCars(getNewCars(), 'newCarsGrid');
+    if (!document.getElementById('newCarsGrid')) return;
+    listenNewCars(cars => renderCars(cars, 'newCarsGrid'));
   }
 
-  /* --- INIT HOME FEATURED SECTION --- */
+  /* Homepage featured section */
   function initHomeFeatured() {
-    const grid = document.getElementById('featuredGrid');
-    if (!grid) return;
-    const featured = getInventory().filter(c => c.featured && c.available).slice(0, 3);
-    renderCars(featured, 'featuredGrid');
+    if (!document.getElementById('featuredGrid')) return;
+    listenInventory(cars => {
+      const featured = cars.filter(c => c.featured && c.available).slice(0, 3);
+      renderCars(featured, 'featuredGrid');
+    });
   }
 
-  /* --- EXPOSE PUBLIC API --- */
+  /* ==========================================
+     PUBLIC API
+     ========================================== */
   window.RoyxInventory = {
-    getInventory, getNewCars, DEFAULT_INVENTORY, DEFAULT_NEW_CARS,
-    openInquiry, viewDetails, carCardHTML, fmtPrice,
-    saveInventory: (data) => { try { localStorage.setItem('royx_inventory', JSON.stringify(data)); return true; } catch { return false; } },
-    saveNewCars:   (data) => { try { localStorage.setItem('royx_new_cars',  JSON.stringify(data)); return true; } catch { return false; } }
+    DEFAULT_INVENTORY,
+    DEFAULT_NEW_CARS,
+    openInquiry,
+    carCardHTML,
+    fmtPrice,
+    fmtMileage,
+    getInventoryOnce,
+    getNewCarsOnce,
+    getCachedInventory: () => _cachedInventory,
+    getCachedNewCars:   () => _cachedNewCars,
+    /* Sync saves — used by admin when Firebase is not ready */
+    saveInventoryLocal: lsSaveInventory,
+    saveNewCarsLocal:   lsSaveNewCars,
   };
 
-  /* --- AUTO-INIT --- */
+  /* ==========================================
+     AUTO-INIT
+     ========================================== */
   document.addEventListener('DOMContentLoaded', () => {
+    if (window.FIREBASE_READY) seedFirebaseIfEmpty();
     initInventoryPage();
     initNewCarsPage();
     initHomeFeatured();
