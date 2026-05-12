@@ -219,16 +219,22 @@
     showTab('dashboard');
 
     if (window.FIREBASE_READY) {
-      window.RoyxDB.ref('inventory').on('value', snap => {
-        _adminInventory = snapToArray(snap);
-        renderDashboard();
-        renderUsedTable();
-      });
-      window.RoyxDB.ref('new_cars').on('value', snap => {
-        _adminNewCars = snapToArray(snap);
-        renderDashboard();
-        renderNewTable();
-      });
+      window.RoyxDB.ref('inventory').on('value',
+        snap => {
+          _adminInventory = snapToArray(snap);
+          renderDashboard();
+          renderUsedTable();
+        },
+        err => toast('Error loading cars: ' + err.message, true)
+      );
+      window.RoyxDB.ref('new_cars').on('value',
+        snap => {
+          _adminNewCars = snapToArray(snap);
+          renderDashboard();
+          renderNewTable();
+        },
+        err => toast('Error loading new cars: ' + err.message, true)
+      );
     } else {
       _adminInventory = lsGet('royx_inventory', []);
       _adminNewCars   = lsGet('royx_new_cars',  []);
