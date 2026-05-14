@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Expand-Archive -Path \"Royx Logo.zip\" -DestinationPath \".\\\\Royx Logo\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\oseir\\\\Downloads\\\\github-files\\\\.github-files\\\\.claude\\\\worktrees\\\\heuristic-johnson-65924f\\\\royx-website\\\\css\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\oseir\\\\Downloads\\\\github-files\\\\.github-files\\\\.claude\\\\worktrees\\\\heuristic-johnson-65924f\\\\royx-website\\\\js\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\oseir\\\\Downloads\\\\github-files\\\\.github-files\\\\.claude\\\\worktrees\\\\heuristic-johnson-65924f\\\\royx-website\\\\assets\\\\logo\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\oseir\\\\Downloads\\\\github-files\\\\.github-files\\\\.claude\\\\worktrees\\\\heuristic-johnson-65924f\\\\royx-website\\\\admin\")",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}

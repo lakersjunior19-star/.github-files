@@ -180,8 +180,8 @@
             <span class="car-spec">📏 ${fmtMileage(car.mileage)}</span>
           </div>
           <div class="car-actions">
-            <button class="btn btn-blue btn-sm" onclick="RoyxInventory.openInquiry('${car.id}')">Inquire Now</button>
-            <button class="btn btn-outline btn-sm" onclick="RoyxInventory.openInquiry('${car.id}')">View Details</button>
+            <a class="btn btn-blue btn-sm" href="car-detail.html?id=${car.id}">View Details</a>
+            <button class="btn btn-outline btn-sm" onclick="RoyxInventory.openInquiry('${car.id}')">Quick Inquire</button>
           </div>
         </div>
       </div>`;
@@ -316,12 +316,10 @@
         message:   this.querySelector('[name=inq_message]')?.value || '',
       };
 
+      // Always send WhatsApp AND try email simultaneously
+      fallbackWhatsApp(data, btn);
       if (typeof emailjs !== 'undefined') {
-        emailjs.send('YOUR_SERVICE_ID', 'YOUR_INQUIRY_TEMPLATE_ID', data)
-          .then(() => inquirySuccess(btn))
-          .catch(() => fallbackWhatsApp(data, btn));
-      } else {
-        fallbackWhatsApp(data, btn);
+        emailjs.send('YOUR_SERVICE_ID', 'YOUR_INQUIRY_TEMPLATE_ID', data).catch(() => {});
       }
     });
   }

@@ -212,6 +212,7 @@
     setupFeatureChips();
     setupExportImport();
     setupPasswordChange();
+    setupTestimonials();
     document.getElementById('logoutBtn')?.addEventListener('click', doLogout);
 
     // Show dashboard immediately, Firebase listeners update it when data arrives
@@ -260,9 +261,10 @@
   }
 
   function renderCurrentTab(tabId) {
-    if (tabId === 'dashboard')   renderDashboard();
-    if (tabId === 'usedCarsTab') renderUsedTable();
-    if (tabId === 'newCarsTab')  renderNewTable();
+    if (tabId === 'dashboard')      renderDashboard();
+    if (tabId === 'usedCarsTab')    renderUsedTable();
+    if (tabId === 'newCarsTab')     renderNewTable();
+    if (tabId === 'testimonialsTab') renderTestimonialsList();
   }
 
   /* ==========================================
@@ -653,6 +655,178 @@
   }
 
   /* ==========================================
+     TESTIMONIALS
+     ========================================== */
+  let _testimonials = [];
+
+  function setupTestimonials() {
+    const form = document.getElementById('testimonialForm');
+    if (!form) return;
+
+    // Photo upload zone
+    const tZone  = document.getElementById('tUploadZone');
+    const tFile  = document.getElementById('tFileInput');
+    if (tZone && tFile) {
+      tZone.addEventListener('click', () => tFile.click());
+      tFile.addEventListener('change', () => {
+        const file = tFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          document.getElementById('t_mediaUrl').value = '';
+          document.getElementById('tPreview').innerHTML =
+            `<img src="${e.target.result}" style="width:120px;height:90px;object-fit:cover;border-radius:8px;" />`;
+          tFile._dataUrl = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Video upload zone
+    const tVZone = document.getElementById('tVideoZone');
+    const tVFile = document.getElementById('tVideoInput');
+    if (tVZone && tVFile) {
+      tVZone.addEventListener('click', () => tVFile.click());
+      tVFile.addEventListener('change', () => {
+        const file = tVFile.files[0];
+        if (!file) return;
+        document.getElementById('tVideoPreview').textContent = '✓ Video selected: ' + file.name;
+        tVFile._file = file;
+      });
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('tSubmitBtn');
+      btn.textContent = 'Saving…'; btn.disabled = true;
+
+      const mediaType = document.getElementById('t_mediaType').value;
+      let mediaUrl    = '';
+
+      if (mediaType === 'photo') {
+        const urlInput = document.getElementById('t_mediaUrl').value.trim();
+        if (urlInput) {
+          mediaUrl = urlInput;
+        } else if (tFile && tFile._dataUrl) {
+          // Upload to Firebase Storage if available, else keep base64
+          if (window.FIREBASE_READY && window.RoyxStorage) {
+            try {
+              const blob = dataURLtoBlob(tFile._dataUrl);
+              const fname = 'testimonials/t_' + Date.now() + '.jpg';
+              const snap  = await window.RoyxStorage.ref(fname).put(blob);
+              mediaUrl = await snap.ref.getDownloadURL();
+            } catch { mediaUrl = tFile._dataUrl; }
+          } else {
+            mediaUrl = tFile._dataUrl;
+          }
+        }
+      } else {
+        const vUrl  = document.getElementById('t_videoUrl').value.trim();
+        if (vUrl) {
+          mediaUrl = vUrl;
+        } else if (tVFile && tVFile._file) {
+          if (window.FIREBASE_READY && window.RoyxStorage) {
+            try {
+              const fname = 'testimonials/v_' + Date.now() + '.mp4';
+              const snap  = await window.RoyxStorage.ref(fname).put(tVFile._file);
+              mediaUrl = await snap.ref.getDownloadURL();
+            } catch { mediaUrl = ''; }
+          }
+        }
+      }
+
+      const t = {
+        id:        't_' + Date.now(),
+        name:      document.getElementById('t_name').value.trim(),
+        location:  document.getElementById('t_location').value.trim(),
+        message:   document.getElementById('t_message').value.trim(),
+        mediaType,
+        mediaUrl,
+        dateAdded: today(),
+      };
+
+      if (window.FIREBASE_READY) {
+        await window.RoyxDB.ref('testimonials/' + t.id).set(t)
+          .then(() => toast('Testimonial saved ✓'))
+          .catch(err => toast('Error: ' + err.message, true));
+      } else {
+        const arr = lsGet('royx_testimonials', []);
+        arr.unshift(t);
+        lsSet('royx_testimonials', arr);
+        _testimonials = arr;
+        renderTestimonialsList();
+        toast('Testimonial saved locally ✓');
+      }
+
+      form.reset();
+      document.getElementById('tPreview').innerHTML = '';
+      document.getElementById('tVideoPreview').textContent = '';
+      if (tFile) tFile._dataUrl = null;
+      if (tVFile) tVFile._file = null;
+      btn.textContent = '⭐ Save Testimonial'; btn.disabled = false;
+    });
+
+    // Real-time Firebase listener for testimonials
+    if (window.FIREBASE_READY) {
+      window.RoyxDB.ref('testimonials').on('value', snap => {
+        const val = snap.val();
+        _testimonials = val ? Object.values(val).reverse() : [];
+        renderTestimonialsList();
+      });
+    } else {
+      _testimonials = lsGet('royx_testimonials', []);
+      renderTestimonialsList();
+    }
+  }
+
+  function toggleMediaInput() {
+    const type = document.getElementById('t_mediaType')?.value;
+    const photoSection = document.getElementById('photoUploadSection');
+    const videoSection = document.getElementById('videoUploadSection');
+    if (photoSection) photoSection.style.display = type === 'photo' ? 'block' : 'none';
+    if (videoSection) videoSection.style.display = type === 'video' ? 'block' : 'none';
+  }
+  window.toggleMediaInput = toggleMediaInput;
+
+  function renderTestimonialsList() {
+    const container = document.getElementById('testimonialsList');
+    if (!container) return;
+    if (!_testimonials.length) {
+      container.innerHTML = '<p style="color:#9ca3af;text-align:center;padding:30px;">No reviews yet. Add your first customer review above!</p>';
+      return;
+    }
+    container.innerHTML = _testimonials.map(t => `
+      <div class="testimonial-admin-card">
+        ${t.mediaUrl ? (t.mediaType === 'video'
+          ? `<video class="testimonial-admin-thumb" src="${t.mediaUrl}" muted></video>`
+          : `<img class="testimonial-admin-thumb" src="${t.mediaUrl}" onerror="this.src='https://placehold.co/90x68/e5e7eb/9ca3af?text=Photo'" />`)
+          : `<div class="testimonial-admin-thumb" style="display:flex;align-items:center;justify-content:center;background:#f3f4f6;font-size:1.5rem;">👤</div>`}
+        <div class="testimonial-admin-info">
+          <div class="testimonial-admin-name">${t.name} ${t.location ? '· ' + t.location : ''}</div>
+          <div class="testimonial-admin-msg">"${t.message}"</div>
+          <div class="testimonial-admin-actions">
+            <button class="icon-btn icon-btn-delete" onclick="AdminPanel.deleteTestimonial('${t.id}')" title="Delete">🗑️ Delete</button>
+          </div>
+        </div>
+        <div style="font-size:.75rem;color:#9ca3af;white-space:nowrap;">${t.dateAdded || ''}</div>
+      </div>`).join('');
+  }
+
+  function deleteTestimonial(id) {
+    if (!confirm('Delete this review? This cannot be undone.')) return;
+    if (window.FIREBASE_READY) {
+      window.RoyxDB.ref('testimonials/' + id).remove()
+        .then(() => toast('Review deleted ✓'))
+        .catch(err => toast('Error: ' + err.message, true));
+    } else {
+      _testimonials = _testimonials.filter(t => t.id !== id);
+      lsSet('royx_testimonials', _testimonials);
+      renderTestimonialsList();
+      toast('Review deleted ✓');
+    }
+  }
+
+  /* ==========================================
      PUBLIC API
      ========================================== */
   window.AdminPanel = {
@@ -666,6 +840,7 @@
     resetToDefault,
     showTab,
     toast,
+    deleteTestimonial,
   };
 
 })();

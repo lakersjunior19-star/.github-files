@@ -41,6 +41,11 @@
         <span class="ni">➕</span> Add New Car
       </a>
 
+      <div class="sidebar-section-label" style="margin-top:8px;">Marketing</div>
+      <a class="nav-item" data-tab="testimonialsTab" href="#">
+        <span class="ni">⭐</span> Testimonials
+      </a>
+
       <div class="sidebar-section-label" style="margin-top:8px;">Data</div>
       <a class="nav-item" data-tab="importExportTab" href="#">
         <span class="ni">💾</span> Backup / Restore
@@ -503,6 +508,80 @@
 
       </div>
     </div>
+
+    <!-- ==================== TESTIMONIALS TAB ==================== -->
+    <div id="testimonialsTab" class="tab-panel" style="display:none;">
+
+      <!-- Add testimonial form -->
+      <div class="admin-card" style="margin-bottom:24px;">
+        <div class="admin-card-head">
+          <h3>➕ Add Customer Review</h3>
+        </div>
+        <div class="admin-card-body">
+          <form id="testimonialForm">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px;">
+              <div class="form-group">
+                <label class="form-label">Customer Name *</label>
+                <input type="text" id="t_name" class="form-control" placeholder="e.g. Kofi Mensah" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Location (optional)</label>
+                <input type="text" id="t_location" class="form-control" placeholder="e.g. Accra, Ghana" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Their Message / Review *</label>
+              <textarea id="t_message" class="form-control" rows="3" placeholder="What did the customer say about ROYX Logistics?" required></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Media Type</label>
+              <select id="t_mediaType" class="form-control" onchange="toggleMediaInput()">
+                <option value="photo">Photo</option>
+                <option value="video">Video</option>
+              </select>
+            </div>
+            <!-- Photo upload -->
+            <div id="photoUploadSection" class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Upload Photo</label>
+              <div id="tUploadZone" class="upload-zone" style="cursor:pointer;">
+                <div style="font-size:2rem;margin-bottom:8px;">📷</div>
+                <p style="color:#9ca3af;font-size:.85rem;">Click to upload customer photo</p>
+                <input type="file" id="tFileInput" accept="image/*" style="display:none;" />
+              </div>
+              <div style="margin-top:8px;display:flex;gap:8px;">
+                <input type="text" id="t_mediaUrl" class="form-control" placeholder="Or paste image URL (from postimages.org etc.)" />
+              </div>
+              <div id="tPreview" style="margin-top:10px;"></div>
+            </div>
+            <!-- Video upload -->
+            <div id="videoUploadSection" class="form-group" style="display:none;margin-bottom:14px;">
+              <label class="form-label">Upload Video</label>
+              <div id="tVideoZone" class="upload-zone" style="cursor:pointer;">
+                <div style="font-size:2rem;margin-bottom:8px;">🎥</div>
+                <p style="color:#9ca3af;font-size:.85rem;">Click to upload customer video</p>
+                <input type="file" id="tVideoInput" accept="video/*" style="display:none;" />
+              </div>
+              <div style="margin-top:8px;">
+                <input type="text" id="t_videoUrl" class="form-control" placeholder="Or paste video URL" />
+              </div>
+              <div id="tVideoPreview" style="margin-top:10px;font-size:.82rem;color:#9ca3af;"></div>
+            </div>
+            <button type="submit" class="btn btn-blue" id="tSubmitBtn">⭐ Save Testimonial</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Testimonials list -->
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>⭐ Customer Reviews</h3>
+        </div>
+        <div class="admin-card-body" id="testimonialsList">
+          <p style="color:#9ca3af;text-align:center;padding:30px;">No reviews yet. Add your first customer review above!</p>
+        </div>
+      </div>
+
+    </div><!-- /testimonialsTab -->
 
   </main>
 </div><!-- /admin-wrap -->

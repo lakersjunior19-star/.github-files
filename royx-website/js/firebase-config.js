@@ -30,13 +30,13 @@
    ============================================================ */
 
 const FIREBASE_CONFIG = {
-  apiKey:            "YOUR_API_KEY",
-  authDomain:        "YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL:       "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com/",
-  projectId:         "YOUR_PROJECT_ID",
-  storageBucket:     "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId:             "YOUR_APP_ID"
+  apiKey:            "AIzaSyAJdZx-V9zBRRcpCUX3KWUylzSFa8JUFL4",
+  authDomain:        "royx-logistics.firebaseapp.com",
+  databaseURL:       "https://royx-logistics-default-rtdb.firebaseio.com/",
+  projectId:         "royx-logistics",
+  storageBucket:     "royx-logistics.firebasestorage.app",
+  messagingSenderId: "1027634149829",
+  appId:             "1:1027634149829:web:65f8a9538c531d65de73ac",
 };
 
 /* ============================================================

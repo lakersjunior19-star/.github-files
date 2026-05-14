@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Details | ROYX Logistics Ghana</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/royx-c1.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar solid" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo/royx-c2.svg" alt="ROYX Logistics" />
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html"           class="nav-link">Home</a></li>
+        <li><a href="inventory.html"       class="nav-link active">Used Cars</a></li>
+        <li><a href="new-cars.html"        class="nav-link">New Cars</a></li>
+        <li><a href="special-order.html"   class="nav-link">Special Order</a></li>
+        <li><a href="gallery.html"         class="nav-link">Gallery</a></li>
+        <li><a href="testimonials.html"    class="nav-link">Reviews</a></li>
+        <li><a href="index.html#about"     class="nav-link">About Us</a></li>
+        <li><a href="contact.html"         class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container" style="padding-top:80px;">
+
+    <!-- Breadcrumb -->
+    <div class="detail-breadcrumb" style="margin-top:24px;">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="inventory.html" id="breadcrumbBack">Used Cars</a>
+      <span>›</span>
+      <span id="breadcrumbCar">Loading…</span>
+    </div>
+
+    <!-- Loading state -->
+    <div id="loadingState" style="text-align:center;padding:80px 20px;">
+      <div style="font-size:2.5rem;margin-bottom:12px;">🔍</div>
+      <p style="color:#9ca3af;">Loading vehicle details…</p>
+    </div>
+
+    <!-- Not found -->
+    <div id="notFound" style="display:none;text-align:center;padding:80px 20px;">
+      <div style="font-size:3rem;margin-bottom:16px;">🚗</div>
+      <h3 style="margin-bottom:8px;">Vehicle Not Found</h3>
+      <p style="color:#9ca3af;margin-bottom:24px;">This vehicle may have been sold or removed.</p>
+      <a href="inventory.html" class="btn btn-blue">Browse Available Cars</a>
+    </div>
+
+    <!-- Car detail content -->
+    <div id="carDetail" style="display:none;">
+      <div class="detail-wrap">
+
+        <!-- LEFT: GALLERY -->
+        <div class="detail-gallery">
+          <div class="gallery-main-wrap">
+            <img id="mainImage" class="gallery-main-img" src="" alt="" onclick="openLightbox(currentImgIndex)" />
+            <button class="gallery-arrow prev" id="prevBtn" onclick="changeImage(-1)">‹</button>
+            <button class="gallery-arrow next" id="nextBtn" onclick="changeImage(1)">›</button>
+            <div class="gallery-counter"><span id="imgCurrent">1</span> / <span id="imgTotal">1</span></div>
+          </div>
+          <div class="gallery-thumbs" id="thumbStrip"></div>
+        </div>
+
+        <!-- RIGHT: INFO + INQUIRY -->
+        <div class="detail-info">
+
+          <!-- Header -->
+          <div class="detail-header">
+            <div id="detailBadges" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;"></div>
+            <h1 class="detail-title" id="detailTitle">Loading…</h1>
+            <div class="detail-price" id="detailPrice"></div>
+            <div class="detail-price-note">Price in Ghana Cedis • Negotiable</div>
+          </div>
+
+          <!-- Specs grid -->
+          <div class="detail-specs-grid" id="specsGrid"></div>
+
+          <!-- Description -->
+          <div id="descSection" style="display:none;">
+            <h4 style="margin-bottom:8px;font-size:.95rem;color:#374151;">About This Vehicle</h4>
+            <div class="detail-description" id="detailDesc"></div>
+          </div>
+
+          <!-- Features -->
+          <div id="featSection" style="display:none;">
+            <h4 style="margin-bottom:10px;font-size:.95rem;color:#374151;">Key Features</h4>
+            <div class="detail-features" id="detailFeatures"></div>
+          </div>
+
+          <!-- Inquiry Box -->
+          <div class="detail-inquiry-box">
+            <h4>🚀 Interested in This Vehicle?</h4>
+            <p style="font-size:.85rem;color:#6b7280;margin-bottom:14px;">Send us a message and we will get back to you right away.</p>
+
+            <form id="detailInquiryForm">
+              <input type="hidden" id="detailCarId" />
+              <input type="hidden" id="detailCarName" />
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                <div class="form-group">
+                  <label class="form-label">Your Name *</label>
+                  <input type="text" class="form-control" name="inq_name" placeholder="Full name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number *</label>
+                  <input type="tel" class="form-control" name="inq_phone" placeholder="+233..." required />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:10px;">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" name="inq_email" placeholder="your@email.com" />
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" name="inq_message" rows="3" placeholder="I am interested in this vehicle…"></textarea>
+              </div>
+
+              <div class="detail-inquiry-actions">
+                <button type="submit" class="btn-whatsapp" id="whatsappBtn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Send via WhatsApp
+                </button>
+                <button type="button" class="btn-email-inq" id="emailBtn" onclick="sendEmailInquiry()">
+                  📧 Send Email Inquiry
+                </button>
+              </div>
+            </form>
+
+            <div id="inquirySuccess" style="display:none;text-align:center;padding:20px;">
+              <div style="font-size:2rem;margin-bottom:8px;">✅</div>
+              <p style="font-weight:700;color:#16a34a;">Message sent successfully!</p>
+              <p style="font-size:.85rem;color:#6b7280;margin-top:4px;">We will contact you shortly. Thank you!</p>
+            </div>
+          </div>
+
+          <!-- Share / back -->
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="inventory.html" class="btn btn-outline btn-sm">← Back to Inventory</a>
+            <a href="special-order.html" class="btn btn-outline btn-sm">📋 Place Special Order</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div><!-- /container -->
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="img-lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">×</span>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- FLOATING BUTTONS -->
+  <a href="https://wa.me/233595213138" class="float-wa" target="_blank" rel="noopener" title="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/inventory.js"></script>
+
+  <script>
+    /* ============================================================
+       CAR DETAIL PAGE LOGIC
+       ============================================================ */
+    const params  = new URLSearchParams(window.location.search);
+    const carId   = params.get('id');
+    const carType = params.get('type') || 'used';
+
+    let currentImgIndex = 0;
+    let carImages = [];
+    let currentCar = null;
+
+    function fmtP(p)   { return 'GHS ' + Number(p).toLocaleString('en-GH'); }
+    function fmtM(m)   { return m === 0 ? 'Brand New' : Number(m).toLocaleString() + ' mi'; }
+    function typeBadgeHTML(t) {
+      if (t === 'used_clean')   return '<span class="badge badge-clean">Clean Title</span>';
+      if (t === 'used_salvage') return '<span class="badge badge-salvage">Salvage</span>';
+      if (t === 'new')          return '<span class="badge badge-new">Brand New</span>';
+      return '';
+    }
+
+    function loadCar(car) {
+      if (!car) { showNotFound(); return; }
+      currentCar = car;
+
+      // Update page title
+      document.title = car.year + ' ' + car.brand + ' ' + car.model + ' | ROYX Logistics';
+
+      // Breadcrumb
+      document.getElementById('breadcrumbBack').href = car.type === 'new' ? 'new-cars.html' : 'inventory.html';
+      document.getElementById('breadcrumbBack').textContent = car.type === 'new' ? 'New Cars' : 'Used Cars';
+      document.getElementById('breadcrumbCar').textContent = car.year + ' ' + car.brand + ' ' + car.model;
+
+      // Badges
+      let badges = typeBadgeHTML(car.type);
+      if (car.hot) badges += '<span class="badge-hot">🔥 Hot Deal</span>';
+      document.getElementById('detailBadges').innerHTML = badges;
+
+      // Title & price
+      document.getElementById('detailTitle').textContent = car.year + ' ' + car.brand + ' ' + car.model;
+      document.getElementById('detailPrice').textContent = fmtP(car.price);
+
+      // Hidden fields for inquiry
+      document.getElementById('detailCarId').value   = car.id;
+      document.getElementById('detailCarName').value = car.year + ' ' + car.brand + ' ' + car.model;
+
+      // Specs
+      const specs = [
+        { label: 'Year',         value: car.year },
+        { label: 'Source',       value: 'From ' + car.source },
+        { label: 'Transmission', value: car.transmission },
+        { label: 'Fuel Type',    value: car.fuel },
+        { label: 'Mileage',      value: fmtM(car.mileage) },
+        { label: 'Color',        value: car.color || '—' },
+      ];
+      document.getElementById('specsGrid').innerHTML = specs.map(s => `
+        <div class="detail-spec-item">
+          <div class="detail-spec-label">${s.label}</div>
+          <div class="detail-spec-value">${s.value || '—'}</div>
+        </div>`).join('');
+
+      // Description
+      if (car.description) {
+        document.getElementById('descSection').style.display = 'block';
+        document.getElementById('detailDesc').textContent = car.description;
+      }
+
+      // Features
+      if (car.features && car.features.length) {
+        document.getElementById('featSection').style.display = 'block';
+        document.getElementById('detailFeatures').innerHTML = car.features.map(f =>
+          `<span class="detail-feature-chip">✓ ${f}</span>`).join('');
+      }
+
+      // Gallery
+      carImages = car.images && car.images.length ? car.images : [];
+      buildGallery();
+
+      // Show content
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('carDetail').style.display    = 'block';
+    }
+
+    function buildGallery() {
+      const mainImg  = document.getElementById('mainImage');
+      const thumbs   = document.getElementById('thumbStrip');
+      const total    = document.getElementById('imgTotal');
+      const noArrows = carImages.length <= 1;
+
+      if (!carImages.length) {
+        mainImg.src = 'https://placehold.co/800x600/e5e7eb/9ca3af?text=No+Photo+Available';
+        thumbs.innerHTML = '';
+        document.getElementById('prevBtn').style.display = 'none';
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('imgCurrent').textContent = '0';
+        total.textContent = '0';
+        return;
+      }
+
+      document.getElementById('prevBtn').style.display = noArrows ? 'none' : '';
+      document.getElementById('nextBtn').style.display = noArrows ? 'none' : '';
+      total.textContent = carImages.length;
+      setActiveImage(0);
+
+      thumbs.innerHTML = carImages.map((src, i) => `
+        <img class="gallery-thumb ${i === 0 ? 'active' : ''}" src="${src}"
+             alt="Photo ${i+1}" onclick="setActiveImage(${i})"
+             onerror="this.style.display='none'" />`).join('');
+    }
+
+    function setActiveImage(index) {
+      if (!carImages.length) return;
+      currentImgIndex = (index + carImages.length) % carImages.length;
+      const src = carImages[currentImgIndex];
+      document.getElementById('mainImage').src = src;
+      document.getElementById('imgCurrent').textContent = currentImgIndex + 1;
+      document.querySelectorAll('.gallery-thumb').forEach((t, i) =>
+        t.classList.toggle('active', i === currentImgIndex));
+    }
+
+    function changeImage(dir) { setActiveImage(currentImgIndex + dir); }
+
+    function openLightbox(index) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightboxImg').src = carImages[index] || '';
+      lb.classList.add('active');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+
+    function showNotFound() {
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('notFound').style.display     = 'block';
+    }
+
+    /* ============================================================
+       INQUIRY — sends BOTH WhatsApp AND Email
+       ============================================================ */
+    document.getElementById('detailInquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = collectFormData(this);
+      // Send WhatsApp
+      sendWhatsApp(data);
+      // Also try email
+      tryEmail(data);
+      showSuccess();
+    });
+
+    function sendEmailInquiry() {
+      const form = document.getElementById('detailInquiryForm');
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = collectFormData(form);
+      tryEmail(data);
+      sendWhatsApp(data);
+      showSuccess();
+    }
+
+    function collectFormData(form) {
+      return {
+        car_id:    document.getElementById('detailCarId').value,
+        car_name:  document.getElementById('detailCarName').value,
+        from_name: form.querySelector('[name=inq_name]')?.value || '',
+        phone:     form.querySelector('[name=inq_phone]')?.value || '',
+        email:     form.querySelector('[name=inq_email]')?.value || '',
+        message:   form.querySelector('[name=inq_message]')?.value || '',
+      };
+    }
+
+    function sendWhatsApp(data) {
+      const msg = `🚗 *Car Inquiry — ROYX Logistics*\n\n*Vehicle:* ${data.car_name}\n*Name:* ${data.from_name}\n*Phone:* ${data.phone}\n*Email:* ${data.email || 'Not provided'}\n*Message:* ${data.message || 'I am interested in this vehicle. Please contact me.'}`;
+      window.open('https://wa.me/233595213138?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function tryEmail(data) {
+      if (typeof emailjs !== 'undefined') {
+        emailjs.send('YOUR_SERVICE_ID', 'YOUR_INQUIRY_TEMPLATE_ID', data).catch(() => {});
+      }
+    }
+
+    function showSuccess() {
+      document.getElementById('detailInquiryForm').style.display = 'none';
+      document.getElementById('inquirySuccess').style.display = 'block';
+    }
+
+    /* ============================================================
+       LOAD CAR DATA
+       ============================================================ */
+    if (!carId) {
+      showNotFound();
+    } else {
+      function findAndLoad(cars) {
+        const car = (cars || []).find(c => c.id === carId);
+        if (car) loadCar(car);
+      }
+
+      if (window.FIREBASE_READY) {
+        // Try inventory first, then new_cars
+        window.RoyxDB.ref('inventory/' + carId).once('value', snap => {
+          if (snap.exists()) { loadCar(snap.val()); }
+          else {
+            window.RoyxDB.ref('new_cars/' + carId).once('value', snap2 => {
+              if (snap2.exists()) { loadCar(snap2.val()); }
+              else { showNotFound(); }
+            });
+          }
+        });
+      } else {
+        // localStorage fallback
+        try {
+          const inv  = JSON.parse(localStorage.getItem('royx_inventory') || '[]');
+          const newC = JSON.parse(localStorage.getItem('royx_new_cars')  || '[]');
+          const car  = [...inv, ...newC].find(c => c.id === carId);
+          if (car) loadCar(car); else showNotFound();
+        } catch { showNotFound(); }
+      }
+    }
+
+    /* Back to top */
+    window.addEventListener('scroll', () => {
+      document.getElementById('backToTop').classList.toggle('show', window.scrollY > 400);
+    });
+
+    /* Navbar toggle */
+    document.getElementById('navToggle')?.addEventListener('click', () => {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
+
+    /* Keyboard lightbox close */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
