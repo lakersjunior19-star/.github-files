@@ -24,6 +24,7 @@
 </head>
 <body>
 
+<div class="admin-overlay" id="sidebarOverlay"></div>
 <div class="admin-wrap">
 
   <!-- ===================== SIDEBAR ===================== -->
@@ -88,7 +89,12 @@
 
     <!-- TOP BAR -->
     <div class="admin-topbar">
-      <div class="admin-page-title" id="pageTitle">Dashboard</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="admin-hamburger" id="sidebarToggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="admin-page-title" id="pageTitle">Dashboard</div>
+      </div>
       <div class="admin-user">
         <span>ROYX DRIVE</span>
         <div class="admin-avatar">RL</div>

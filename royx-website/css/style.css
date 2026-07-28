@@ -954,6 +954,22 @@ textarea.form-control { resize: vertical; min-height: 130px; }
 .sidebar-footer a { color: rgba(255,255,255,.45); font-size: .8rem; display: flex; align-items: center; gap: 8px; }
 .sidebar-footer a:hover { color: rgba(255,255,255,.8); }
 .admin-main { flex: 1; margin-left: 256px; padding: 30px; }
+.admin-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.admin-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--gray-800);
+  border-radius: 2px;
+}
 .admin-topbar {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 28px;
@@ -1157,6 +1173,9 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   .admin-sidebar { transform: translateX(-100%); transition: transform .3s ease; }
   .admin-sidebar.open { transform: translateX(0); }
   .admin-main    { margin-left: 0; padding: 16px; }
+  .admin-hamburger { display: flex; }
+  .admin-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 998; }
+  .admin-overlay.show { display: block; }
   .stat-cards    { grid-template-columns: 1fr 1fr; }
   .admin-form-grid { grid-template-columns: 1fr; }
 }

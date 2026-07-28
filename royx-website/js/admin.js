@@ -216,6 +216,15 @@
     setupTestimonials();
     document.getElementById('logoutBtn')?.addEventListener('click', doLogout);
 
+    const sidebar  = document.getElementById('adminSidebar');
+    const sidebarToggle  = document.getElementById('sidebarToggle');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    function openSidebar()  { sidebar?.classList.add('open');    sidebarOverlay?.classList.add('show');    document.body.style.overflow = 'hidden'; }
+    function closeSidebar() { sidebar?.classList.remove('open'); sidebarOverlay?.classList.remove('show'); document.body.style.overflow = ''; }
+    sidebarToggle?.addEventListener('click', openSidebar);
+    sidebarOverlay?.addEventListener('click', closeSidebar);
+    sidebar?.querySelectorAll('.nav-item').forEach(el => el.addEventListener('click', closeSidebar));
+
     // Show dashboard immediately, Firebase listeners update it when data arrives
     renderDashboard();
     showTab('dashboard');
