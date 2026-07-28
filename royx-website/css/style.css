@@ -1136,6 +1136,9 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   .nav-toggle { display: flex; }
   .hero-content { padding: 110px 0 70px; }
   .hero-stats   { gap: 28px; }
+  .hero-title   { font-size: 2rem; }
+  .hero-badge   { font-size: .7rem; letter-spacing: 1.5px; padding: 7px 14px; }
+  .hero-subtitle { font-size: .95rem; }
   .strip-inner  { flex-direction: column; gap: 0; }
   .strip-item   { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); padding: 12px 20px; width: 100%; justify-content: center; }
   .strip-item:last-child { border-bottom: none; }
@@ -1169,6 +1172,9 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   .range-row     { grid-template-columns: 1fr; }
   .login-box     { padding: 36px 24px; }
   .order-form    { padding: 24px 16px; }
+  .hero-title    { font-size: 1.75rem; }
+  .hero-badge    { font-size: .62rem; letter-spacing: 1px; padding: 6px 12px; }
+  .hero-stat-num { font-size: 1.8rem; }
 }
 
 /* ============================================================
