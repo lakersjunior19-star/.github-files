@@ -44,6 +44,7 @@
   // Admin's own local cache — populated by Firebase real-time listeners
   let _adminInventory = [];
   let _adminNewCars   = [];
+  let _firebaseLoaded = false;
 
   function snapToArray(snap) {
     const v = snap.val();
@@ -223,6 +224,7 @@
       window.RoyxDB.ref('inventory').on('value',
         snap => {
           _adminInventory = snapToArray(snap);
+          _firebaseLoaded = true;
           renderDashboard();
           renderUsedTable();
         },
@@ -231,6 +233,7 @@
       window.RoyxDB.ref('new_cars').on('value',
         snap => {
           _adminNewCars = snapToArray(snap);
+          _firebaseLoaded = true;
           renderDashboard();
           renderNewTable();
         },
@@ -239,6 +242,7 @@
     } else {
       _adminInventory = lsGet('royx_inventory', []);
       _adminNewCars   = lsGet('royx_new_cars',  []);
+      _firebaseLoaded = true;
       renderDashboard();
     }
   }
@@ -271,12 +275,16 @@
      DASHBOARD
      ========================================== */
   function renderDashboard() {
+    if (!_firebaseLoaded && window.FIREBASE_READY) {
+      ['statTotal','statAvail','statUsed','statNew','statClean','statSalvage'].forEach(id => set(id, '…'));
+      return;
+    }
     const inv  = getCachedInventory();
     const newC = getCachedNewCars();
     const all  = [...inv, ...newC];
 
     set('statTotal',   all.length);
-    set('statAvail',   all.filter(c => c.available).length);
+    set('statAvail',   all.filter(c => c.available !== false).length);
     set('statUsed',    inv.length);
     set('statNew',     newC.length);
     set('statClean',   inv.filter(c => c.type === 'used_clean').length);
