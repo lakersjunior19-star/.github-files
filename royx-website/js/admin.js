@@ -41,10 +41,63 @@
   function lsGet(key, def) { try { const d = localStorage.getItem(key); return d ? JSON.parse(d) : def; } catch { return def; } }
   function lsSet(key, v)   { localStorage.setItem(key, JSON.stringify(v)); }
 
-  // Admin's own local cache — populated by Firebase real-time listeners
+  // Admin's own local cache — populated by Supabase queries
   let _adminInventory = [];
   let _adminNewCars   = [];
   let _firebaseLoaded = false;
+
+  /* Normalise Supabase row → car object */
+  function fromRow(row) {
+    return Object.assign({}, row, { dateAdded: row.date_added });
+  }
+  /* Normalise Supabase row → testimonial object */
+  function fromTestRow(row) {
+    return Object.assign({}, row, {
+      mediaType: row.media_type,
+      mediaUrl:  row.media_url,
+      dateAdded: row.date_added,
+    });
+  }
+  /* Convert testimonial object → Supabase row */
+  function toTestRow(t) {
+    return {
+      id:         t.id,
+      name:       t.name,
+      location:   t.location,
+      message:    t.message,
+      media_type: t.mediaType,
+      media_url:  t.mediaUrl,
+      date_added: t.dateAdded,
+    };
+  }
+  /* Convert app car object → Supabase row */
+  function toRow(car) {
+    const r = Object.assign({}, car);
+    r.date_added = r.dateAdded || r.date_added || today();
+    delete r.dateAdded;
+    delete r.created_at;
+    delete r.date_sold;
+    return r;
+  }
+
+  /* Re-fetch both tables and re-render dashboard + tables */
+  function loadAdminData() {
+    if (!window.SUPABASE_READY) return;
+    window.RoyxSB.from('inventory').select('*').order('date_added', { ascending: false })
+      .then(function(res) {
+        _adminInventory = (res.data || []).map(fromRow);
+        _firebaseLoaded = true;
+        renderDashboard();
+        renderUsedTable();
+      });
+    window.RoyxSB.from('new_cars').select('*').order('date_added', { ascending: false })
+      .then(function(res) {
+        _adminNewCars = (res.data || []).map(fromRow);
+        _firebaseLoaded = true;
+        renderDashboard();
+        renderNewTable();
+      });
+  }
 
   function snapToArray(snap) {
     const v = snap.val();
@@ -55,11 +108,14 @@
   function getCachedNewCars()   { return _adminNewCars; }
 
   function saveCarToDb(car, isNew) {
-    const path = isNew ? 'new_cars' : 'inventory';
-    if (window.FIREBASE_READY) {
-      return window.RoyxDB.ref(path + '/' + car.id).set(car)
-        .then(() => toast('Car saved to Firebase ✓'))
-        .catch(e => { toast('Firebase error: ' + e.message, true); throw e; });
+    const table = isNew ? 'new_cars' : 'inventory';
+    if (window.SUPABASE_READY) {
+      return window.RoyxSB.from(table).upsert(toRow(car))
+        .then(function(res) {
+          if (res.error) { toast('Error: ' + res.error.message, true); throw res.error; }
+          toast('Car saved ✓');
+          loadAdminData();
+        });
     } else {
       const key = isNew ? 'royx_new_cars' : 'royx_inventory';
       const arr = lsGet(key, []);
@@ -73,11 +129,14 @@
   }
 
   function deleteCarFromDb(id, isNew) {
-    const path = isNew ? 'new_cars' : 'inventory';
-    if (window.FIREBASE_READY) {
-      return window.RoyxDB.ref(path + '/' + id).remove()
-        .then(() => toast('Car deleted ✓'))
-        .catch(e => { toast('Error: ' + e.message, true); throw e; });
+    const table = isNew ? 'new_cars' : 'inventory';
+    if (window.SUPABASE_READY) {
+      return window.RoyxSB.from(table).delete().eq('id', id)
+        .then(function(res) {
+          if (res.error) { toast('Error: ' + res.error.message, true); throw res.error; }
+          toast('Car deleted ✓');
+          loadAdminData();
+        });
     } else {
       const key = isNew ? 'royx_new_cars' : 'royx_inventory';
       const arr = lsGet(key, []).filter(c => c.id !== id);
@@ -89,11 +148,17 @@
   }
 
   function toggleAvailInDb(id, isNew) {
-    const path = isNew ? 'new_cars' : 'inventory';
-    if (window.FIREBASE_READY) {
-      return window.RoyxDB.ref(path + '/' + id + '/available').transaction(v => !v)
-        .then(() => toast('Availability updated ✓'))
-        .catch(e => { toast('Error: ' + e.message, true); throw e; });
+    const table = isNew ? 'new_cars' : 'inventory';
+    if (window.SUPABASE_READY) {
+      const cache = isNew ? _adminNewCars : _adminInventory;
+      const car   = cache.find(c => c.id === id);
+      const next  = car ? !car.available : true;
+      return window.RoyxSB.from(table).update({ available: next }).eq('id', id)
+        .then(function(res) {
+          if (res.error) { toast('Error: ' + res.error.message, true); throw res.error; }
+          toast('Availability updated ✓');
+          loadAdminData();
+        });
     } else {
       const key = isNew ? 'royx_new_cars' : 'royx_inventory';
       lsSet(key, lsGet(key, []).map(c => c.id === id ? { ...c, available: !c.available } : c));
@@ -119,19 +184,8 @@
     for (const src of imageArr) {
       if (src.startsWith('http://') || src.startsWith('https://')) {
         results.push(src);
-      } else if (src.startsWith('data:') && window.FIREBASE_READY && window.RoyxStorage) {
-        try {
-          const blob = dataURLtoBlob(src);
-          const filename = carId + '_' + Date.now() + '_' + results.length + '.jpg';
-          const snap = await window.RoyxStorage.ref('cars/' + filename).put(blob);
-          const url  = await snap.ref.getDownloadURL();
-          results.push(url);
-        } catch (e) {
-          console.warn('Storage upload failed — keeping base64:', e);
-          results.push(src);
-        }
       } else {
-        results.push(src);
+        results.push(src); // keep base64 as-is
       }
     }
     return results;
@@ -143,10 +197,10 @@
   const loginForm = document.getElementById('loginForm');
   if (loginForm) {
     // Already signed in? Go straight to dashboard
-    if (window.FIREBASE_READY) {
-      window.RoyxAuth.onAuthStateChanged(user => { if (user) window.location.href = 'index.html'; });
-    } else {
-      if (sessionStorage.getItem('royx_admin_auth') === 'true') window.location.href = 'index.html';
+    if (window.SUPABASE_READY) {
+      window.RoyxSB.auth.getSession().then(function(res) {
+        if (res.data.session) window.location.href = 'index.html';
+      });
     }
 
     loginForm.addEventListener('submit', function (e) {
@@ -155,15 +209,18 @@
       const btn   = this.querySelector('button[type=submit]');
       const pass  = document.getElementById('adminPass')?.value;
 
-      if (window.FIREBASE_READY) {
+      if (window.SUPABASE_READY) {
         btn.textContent = 'Signing in…';
         btn.disabled = true;
-        window.RoyxAuth.signInWithEmailAndPassword(ADMIN_EMAIL, pass)
-          .then(() => { window.location.href = 'index.html'; })
-          .catch(() => {
-            btn.textContent = 'Sign In →';
-            btn.disabled = false;
-            if (errEl) { errEl.textContent = 'Incorrect password. Please try again.'; errEl.classList.add('show'); }
+        window.RoyxSB.auth.signInWithPassword({ email: ADMIN_EMAIL, password: pass })
+          .then(function(res) {
+            if (res.error) {
+              btn.textContent = 'Sign In →';
+              btn.disabled = false;
+              if (errEl) { errEl.textContent = 'Incorrect password. Please try again.'; errEl.classList.add('show'); }
+            } else {
+              window.location.href = 'index.html';
+            }
           });
       } else {
         const stored = localStorage.getItem('royx_admin_pass') || 'RoyxAdmin2024';
@@ -181,10 +238,10 @@
   /* ==========================================
      MAIN ADMIN PANEL — Auth Guard
      ========================================== */
-  if (window.FIREBASE_READY) {
-    window.RoyxAuth.onAuthStateChanged(user => {
-      if (!user) { window.location.href = 'login.html'; }
-      else        { initPanel(); }
+  if (window.SUPABASE_READY) {
+    window.RoyxSB.auth.getSession().then(function(res) {
+      if (!res.data.session) { window.location.href = 'login.html'; }
+      else                   { initPanel(); }
     });
   } else {
     if (sessionStorage.getItem('royx_admin_auth') !== 'true') {
@@ -195,8 +252,8 @@
   }
 
   function doLogout() {
-    if (window.FIREBASE_READY) {
-      window.RoyxAuth.signOut().then(() => { window.location.href = 'login.html'; });
+    if (window.SUPABASE_READY) {
+      window.RoyxSB.auth.signOut().then(function() { window.location.href = 'login.html'; });
     } else {
       sessionStorage.removeItem('royx_admin_auth');
       window.location.href = 'login.html';
@@ -225,29 +282,12 @@
     sidebarOverlay?.addEventListener('click', closeSidebar);
     sidebar?.querySelectorAll('.nav-item').forEach(el => el.addEventListener('click', closeSidebar));
 
-    // Show dashboard immediately, Firebase listeners update it when data arrives
+    // Show loading state, then fetch from Supabase
     renderDashboard();
     showTab('dashboard');
 
-    if (window.FIREBASE_READY) {
-      window.RoyxDB.ref('inventory').on('value',
-        snap => {
-          _adminInventory = snapToArray(snap);
-          _firebaseLoaded = true;
-          renderDashboard();
-          renderUsedTable();
-        },
-        err => toast('Error loading cars: ' + err.message, true)
-      );
-      window.RoyxDB.ref('new_cars').on('value',
-        snap => {
-          _adminNewCars = snapToArray(snap);
-          _firebaseLoaded = true;
-          renderDashboard();
-          renderNewTable();
-        },
-        err => toast('Error loading new cars: ' + err.message, true)
-      );
+    if (window.SUPABASE_READY) {
+      loadAdminData();
     } else {
       _adminInventory = lsGet('royx_inventory', []);
       _adminNewCars   = lsGet('royx_new_cars',  []);
@@ -284,7 +324,7 @@
      DASHBOARD
      ========================================== */
   function renderDashboard() {
-    if (!_firebaseLoaded && window.FIREBASE_READY) {
+    if (!_firebaseLoaded && window.SUPABASE_READY) {
       ['statTotal','statAvail','statUsed','statNew','statClean','statSalvage'].forEach(id => set(id, '…'));
       return;
     }
@@ -421,11 +461,6 @@
 
       editingId = null;
       if (submitBtn) { submitBtn.textContent = 'Save Listing'; submitBtn.disabled = false; }
-
-      if (!window.FIREBASE_READY) {
-        if (isNew) renderNewTable(); else renderUsedTable();
-        renderDashboard();
-      }
       showTab(isNew ? 'newCarsTab' : 'usedCarsTab');
     });
   }
@@ -550,13 +585,7 @@
      TOGGLE AVAILABILITY
      ========================================== */
   function toggleAvail(id, type) {
-    toggleAvailInDb(id, type === 'new').then(() => {
-      if (!window.FIREBASE_READY) {
-        renderDashboard();
-        renderCurrentTab(type === 'new' ? 'newCarsTab' : 'usedCarsTab');
-      }
-      // Firebase real-time listeners handle re-render automatically
-    });
+    toggleAvailInDb(id, type === 'new'); // loadAdminData() inside re-renders
   }
 
   /* ==========================================
@@ -564,12 +593,7 @@
      ========================================== */
   function deleteCar(id, type) {
     if (!confirm('Delete this car? This cannot be undone.')) return;
-    deleteCarFromDb(id, type === 'new').then(() => {
-      if (!window.FIREBASE_READY) {
-        renderDashboard();
-        renderCurrentTab(type === 'new' ? 'newCarsTab' : 'usedCarsTab');
-      }
-    });
+    deleteCarFromDb(id, type === 'new'); // loadAdminData() inside re-renders
   }
 
   /* ==========================================
@@ -603,11 +627,12 @@
     reader.onload = async e => {
       try {
         const data = JSON.parse(e.target.result);
-        if (window.FIREBASE_READY) {
-          const batch = [];
-          if (data.inventory) data.inventory.forEach(car => batch.push(window.RoyxDB.ref('inventory/' + car.id).set(car)));
-          if (data.newCars)   data.newCars.forEach(car   => batch.push(window.RoyxDB.ref('new_cars/'  + car.id).set(car)));
-          await Promise.all(batch);
+        if (window.SUPABASE_READY) {
+          const promises = [];
+          if (data.inventory) promises.push(window.RoyxSB.from('inventory').upsert(data.inventory.map(toRow)));
+          if (data.newCars)   promises.push(window.RoyxSB.from('new_cars').upsert(data.newCars.map(toRow)));
+          await Promise.all(promises);
+          loadAdminData();
         } else {
           if (data.inventory) lsSet('royx_inventory', data.inventory);
           if (data.newCars)   lsSet('royx_new_cars',  data.newCars);
@@ -620,18 +645,17 @@
   }
 
   function resetToDefault() {
-    if (!confirm('This will reset ALL inventory to default sample data. Are you sure?')) return;
-    if (window.FIREBASE_READY && window.RoyxInventory) {
+    if (!confirm('This will DELETE ALL inventory from Supabase. Are you sure?')) return;
+    if (window.SUPABASE_READY) {
       Promise.all([
-        window.RoyxDB.ref('inventory').remove(),
-        window.RoyxDB.ref('new_cars').remove(),
-      ]).then(() => window.RoyxInventory.seedFirebaseIfEmpty())
-        .then(() => toast('Reset to default data ✓'));
+        window.RoyxSB.from('inventory').delete().not('id', 'is', null),
+        window.RoyxSB.from('new_cars').delete().not('id', 'is', null),
+      ]).then(function() { loadAdminData(); toast('All inventory cleared ✓'); });
     } else {
       localStorage.removeItem('royx_inventory');
       localStorage.removeItem('royx_new_cars');
       renderDashboard(); renderUsedTable(); renderNewTable();
-      toast('Reset to default data ✓');
+      toast('Inventory cleared ✓');
     }
   }
 
@@ -648,17 +672,13 @@
       if (nw !== conf)   { alert('New passwords do not match.'); return; }
       if (nw.length < 6) { alert('Password must be at least 6 characters.'); return; }
 
-      if (window.FIREBASE_READY) {
-        const user = window.RoyxAuth.currentUser;
-        if (!user) { alert('Not signed in.'); return; }
-        user.updatePassword(nw)
-          .then(() => { toast('Password updated in Firebase ✓'); this.reset(); })
-          .catch(err => {
-            if (err.code === 'auth/requires-recent-login') {
-              alert('For security, please log out and sign back in before changing your password.');
-            } else {
-              alert('Error: ' + err.message);
-            }
+      if (window.SUPABASE_READY) {
+        const self = this;
+        window.RoyxSB.auth.updateUser({ password: nw })
+          .then(function(res) {
+            if (res.error) { alert('Error: ' + res.error.message); return; }
+            toast('Password updated ✓');
+            self.reset();
           });
       } else {
         const cur    = this.querySelector('#currentPass')?.value;
@@ -722,34 +742,9 @@
 
       if (mediaType === 'photo') {
         const urlInput = document.getElementById('t_mediaUrl').value.trim();
-        if (urlInput) {
-          mediaUrl = urlInput;
-        } else if (tFile && tFile._dataUrl) {
-          // Upload to Firebase Storage if available, else keep base64
-          if (window.FIREBASE_READY && window.RoyxStorage) {
-            try {
-              const blob = dataURLtoBlob(tFile._dataUrl);
-              const fname = 'testimonials/t_' + Date.now() + '.jpg';
-              const snap  = await window.RoyxStorage.ref(fname).put(blob);
-              mediaUrl = await snap.ref.getDownloadURL();
-            } catch { mediaUrl = tFile._dataUrl; }
-          } else {
-            mediaUrl = tFile._dataUrl;
-          }
-        }
+        mediaUrl = urlInput || (tFile && tFile._dataUrl) || '';
       } else {
-        const vUrl  = document.getElementById('t_videoUrl').value.trim();
-        if (vUrl) {
-          mediaUrl = vUrl;
-        } else if (tVFile && tVFile._file) {
-          if (window.FIREBASE_READY && window.RoyxStorage) {
-            try {
-              const fname = 'testimonials/v_' + Date.now() + '.mp4';
-              const snap  = await window.RoyxStorage.ref(fname).put(tVFile._file);
-              mediaUrl = await snap.ref.getDownloadURL();
-            } catch { mediaUrl = ''; }
-          }
-        }
+        mediaUrl = document.getElementById('t_videoUrl').value.trim();
       }
 
       const t = {
@@ -762,17 +757,17 @@
         dateAdded: today(),
       };
 
-      if (window.FIREBASE_READY) {
-        await window.RoyxDB.ref('testimonials/' + t.id).set(t)
-          .then(() => toast('Testimonial saved ✓'))
-          .catch(err => toast('Error: ' + err.message, true));
+      if (window.SUPABASE_READY) {
+        const res = await window.RoyxSB.from('testimonials').upsert(toTestRow(t));
+        if (res.error) { toast('Error: ' + res.error.message, true); }
+        else { _testimonials.unshift(t); renderTestimonialsList(); toast('Review saved ✓'); }
       } else {
         const arr = lsGet('royx_testimonials', []);
         arr.unshift(t);
         lsSet('royx_testimonials', arr);
         _testimonials = arr;
         renderTestimonialsList();
-        toast('Testimonial saved locally ✓');
+        toast('Review saved locally ✓');
       }
 
       form.reset();
@@ -783,13 +778,13 @@
       btn.textContent = '⭐ Save Testimonial'; btn.disabled = false;
     });
 
-    // Real-time Firebase listener for testimonials
-    if (window.FIREBASE_READY) {
-      window.RoyxDB.ref('testimonials').on('value', snap => {
-        const val = snap.val();
-        _testimonials = val ? Object.values(val).reverse() : [];
-        renderTestimonialsList();
-      });
+    // Load testimonials from Supabase
+    if (window.SUPABASE_READY) {
+      window.RoyxSB.from('testimonials').select('*').order('date_added', { ascending: false })
+        .then(function(res) {
+          _testimonials = (res.data || []).map(fromTestRow);
+          renderTestimonialsList();
+        });
     } else {
       _testimonials = lsGet('royx_testimonials', []);
       renderTestimonialsList();
@@ -831,10 +826,14 @@
 
   function deleteTestimonial(id) {
     if (!confirm('Delete this review? This cannot be undone.')) return;
-    if (window.FIREBASE_READY) {
-      window.RoyxDB.ref('testimonials/' + id).remove()
-        .then(() => toast('Review deleted ✓'))
-        .catch(err => toast('Error: ' + err.message, true));
+    if (window.SUPABASE_READY) {
+      window.RoyxSB.from('testimonials').delete().eq('id', id)
+        .then(function(res) {
+          if (res.error) { toast('Error: ' + res.error.message, true); return; }
+          _testimonials = _testimonials.filter(t => t.id !== id);
+          renderTestimonialsList();
+          toast('Review deleted ✓');
+        });
     } else {
       _testimonials = _testimonials.filter(t => t.id !== id);
       lsSet('royx_testimonials', _testimonials);

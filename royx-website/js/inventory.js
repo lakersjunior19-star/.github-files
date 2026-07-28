@@ -114,32 +114,12 @@
   function lsSaveNewCars(data)   { try { localStorage.setItem('royx_new_cars',  JSON.stringify(data)); } catch(e){} }
 
   /* ==========================================
-     FIREBASE HELPERS
+     SUPABASE HELPERS
      ========================================== */
 
-  /* Seed Firebase with default data if the database is empty */
-  function seedFirebaseIfEmpty() {
-    if (!window.FIREBASE_READY) return;
-    RoyxDB.ref('inventory').once('value', snap => {
-      if (!snap.exists()) {
-        const obj = {};
-        DEFAULT_INVENTORY.forEach(c => { obj[c.id] = c; });
-        RoyxDB.ref('inventory').set(obj);
-      }
-    });
-    RoyxDB.ref('new_cars').once('value', snap => {
-      if (!snap.exists()) {
-        const obj = {};
-        DEFAULT_NEW_CARS.forEach(c => { obj[c.id] = c; });
-        RoyxDB.ref('new_cars').set(obj);
-      }
-    });
-  }
-
-  /* Convert Firebase snapshot object → array */
-  function snapToArray(snap) {
-    const val = snap.val();
-    return val ? Object.values(val) : [];
+  /* Normalise Supabase row → app car object (snake_case → camelCase) */
+  function fromRow(row) {
+    return Object.assign({}, row, { dateAdded: row.date_added });
   }
 
   /* ==========================================
@@ -228,14 +208,15 @@
   let _cachedNewCars   = [];
 
   /* ==========================================
-     REAL-TIME LISTENERS (Firebase mode)
+     DATA FETCHERS (Supabase)
      ========================================== */
   function listenInventory(callback) {
-    if (window.FIREBASE_READY) {
-      RoyxDB.ref('inventory').on('value', snap => {
-        _cachedInventory = snapToArray(snap);
-        callback(_cachedInventory);
-      });
+    if (window.SUPABASE_READY) {
+      window.RoyxSB.from('inventory').select('*').order('date_added', { ascending: false })
+        .then(function(res) {
+          _cachedInventory = (res.data || []).map(fromRow);
+          callback(_cachedInventory);
+        });
     } else {
       _cachedInventory = lsGetInventory();
       callback(_cachedInventory);
@@ -243,28 +224,31 @@
   }
 
   function listenNewCars(callback) {
-    if (window.FIREBASE_READY) {
-      RoyxDB.ref('new_cars').on('value', snap => {
-        _cachedNewCars = snapToArray(snap);
-        callback(_cachedNewCars);
-      });
+    if (window.SUPABASE_READY) {
+      window.RoyxSB.from('new_cars').select('*').order('date_added', { ascending: false })
+        .then(function(res) {
+          _cachedNewCars = (res.data || []).map(fromRow);
+          callback(_cachedNewCars);
+        });
     } else {
       _cachedNewCars = lsGetNewCars();
       callback(_cachedNewCars);
     }
   }
 
-  /* One-time reads (used by admin) */
+  /* One-time reads (used by admin and car-detail page) */
   function getInventoryOnce(callback) {
-    if (window.FIREBASE_READY) {
-      RoyxDB.ref('inventory').once('value', snap => callback(snapToArray(snap)));
+    if (window.SUPABASE_READY) {
+      window.RoyxSB.from('inventory').select('*').order('date_added', { ascending: false })
+        .then(function(res) { callback((res.data || []).map(fromRow)); });
     } else {
       callback(lsGetInventory());
     }
   }
   function getNewCarsOnce(callback) {
-    if (window.FIREBASE_READY) {
-      RoyxDB.ref('new_cars').once('value', snap => callback(snapToArray(snap)));
+    if (window.SUPABASE_READY) {
+      window.RoyxSB.from('new_cars').select('*').order('date_added', { ascending: false })
+        .then(function(res) { callback((res.data || []).map(fromRow)); });
     } else {
       callback(lsGetNewCars());
     }
@@ -441,7 +425,6 @@
      AUTO-INIT
      ========================================== */
   document.addEventListener('DOMContentLoaded', () => {
-    if (window.FIREBASE_READY) seedFirebaseIfEmpty();
     initInventoryPage();
     initNewCarsPage();
     initHomeFeatured();

@@ -218,7 +218,7 @@
 
 })();
 
-/* ── HERO VIDEO — reads URL from Firebase siteSettings ── */
+/* ── HERO VIDEO — reads URL from localStorage ── */
 (function () {
   function applyHeroVideo(url) {
     const video = document.querySelector('.hero-video');
@@ -230,16 +230,13 @@
   }
 
   function tryLoadVideo() {
-    if (window.FIREBASE_READY && window.RoyxDB) {
-      window.RoyxDB.ref('siteSettings/heroVideoUrl').once('value')
-        .then(function (snap) { if (snap.val()) applyHeroVideo(snap.val()); })
-        .catch(function () {});
-    }
+    const url = localStorage.getItem('royx_hero_video');
+    if (url) applyHeroVideo(url);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(tryLoadVideo, 300); });
+    document.addEventListener('DOMContentLoaded', tryLoadVideo);
   } else {
-    setTimeout(tryLoadVideo, 300);
+    tryLoadVideo();
   }
 })();
