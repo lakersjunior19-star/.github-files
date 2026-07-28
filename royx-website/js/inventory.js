@@ -212,7 +212,7 @@
      ========================================== */
   function listenInventory(callback) {
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('inventory').select('*').order('created_at', { ascending: false })
+      window.RoyxSB.from('inventory').select('*').order('id', { ascending: false })
         .then(function(res) {
           _cachedInventory = (res.data || []).map(fromRow);
           callback(_cachedInventory);
@@ -225,7 +225,7 @@
 
   function listenNewCars(callback) {
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('new_cars').select('*').order('created_at', { ascending: false })
+      window.RoyxSB.from('new_cars').select('*').order('id', { ascending: false })
         .then(function(res) {
           _cachedNewCars = (res.data || []).map(fromRow);
           callback(_cachedNewCars);
@@ -239,7 +239,7 @@
   /* One-time reads (used by admin and car-detail page) */
   function getInventoryOnce(callback) {
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('inventory').select('*').order('created_at', { ascending: false })
+      window.RoyxSB.from('inventory').select('*').order('id', { ascending: false })
         .then(function(res) { callback((res.data || []).map(fromRow)); });
     } else {
       callback(lsGetInventory());
@@ -247,7 +247,7 @@
   }
   function getNewCarsOnce(callback) {
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('new_cars').select('*').order('created_at', { ascending: false })
+      window.RoyxSB.from('new_cars').select('*').order('id', { ascending: false })
         .then(function(res) { callback((res.data || []).map(fromRow)); });
     } else {
       callback(lsGetNewCars());

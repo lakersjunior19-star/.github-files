@@ -83,14 +83,14 @@
   /* Re-fetch both tables and re-render dashboard + tables */
   function loadAdminData() {
     if (!window.SUPABASE_READY) return;
-    window.RoyxSB.from('inventory').select('*').order('created_at', { ascending: false })
+    window.RoyxSB.from('inventory').select('*').order('id', { ascending: false })
       .then(function(res) {
         _adminInventory = (res.data || []).map(fromRow);
         _firebaseLoaded = true;
         renderDashboard();
         renderUsedTable();
       });
-    window.RoyxSB.from('new_cars').select('*').order('created_at', { ascending: false })
+    window.RoyxSB.from('new_cars').select('*').order('id', { ascending: false })
       .then(function(res) {
         _adminNewCars = (res.data || []).map(fromRow);
         _firebaseLoaded = true;
@@ -780,7 +780,7 @@
 
     // Load testimonials from Supabase
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('testimonials').select('*').order('created_at', { ascending: false })
+      window.RoyxSB.from('testimonials').select('*').order('id', { ascending: false })
         .then(function(res) {
           _testimonials = (res.data || []).map(fromTestRow);
           renderTestimonialsList();
