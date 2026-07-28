@@ -118,9 +118,14 @@
      ========================================== */
 
   /* Normalise Supabase row → app car object (snake_case → camelCase) */
+  /* images->0 select returns a string; full select returns array — normalise both */
   function fromRow(row) {
-    return Object.assign({}, row, { dateAdded: row.date_added });
+    const img = row.images;
+    const images = Array.isArray(img) ? img : (img ? [img] : []);
+    return Object.assign({}, row, { dateAdded: row.date_added, images: images });
   }
+
+  const SLIM_SELECT = 'id,brand,model,year,price,mileage,source,transmission,fuel,color,type,available,featured,hot,date_added,features,images->0';
 
   /* ==========================================
      FORMAT HELPERS
@@ -212,7 +217,7 @@
      ========================================== */
   function listenInventory(callback) {
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('inventory').select('*').order('id', { ascending: false })
+      window.RoyxSB.from('inventory').select(SLIM_SELECT).order('id', { ascending: false })
         .then(function(res) {
           _cachedInventory = (res.data || []).map(fromRow);
           callback(_cachedInventory);
@@ -225,7 +230,7 @@
 
   function listenNewCars(callback) {
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('new_cars').select('*').order('id', { ascending: false })
+      window.RoyxSB.from('new_cars').select(SLIM_SELECT).order('id', { ascending: false })
         .then(function(res) {
           _cachedNewCars = (res.data || []).map(fromRow);
           callback(_cachedNewCars);
@@ -239,7 +244,7 @@
   /* One-time reads (used by admin and car-detail page) */
   function getInventoryOnce(callback) {
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('inventory').select('*').order('id', { ascending: false })
+      window.RoyxSB.from('inventory').select(SLIM_SELECT).order('id', { ascending: false })
         .then(function(res) { callback((res.data || []).map(fromRow)); });
     } else {
       callback(lsGetInventory());
@@ -247,7 +252,7 @@
   }
   function getNewCarsOnce(callback) {
     if (window.SUPABASE_READY) {
-      window.RoyxSB.from('new_cars').select('*').order('id', { ascending: false })
+      window.RoyxSB.from('new_cars').select(SLIM_SELECT).order('id', { ascending: false })
         .then(function(res) { callback((res.data || []).map(fromRow)); });
     } else {
       callback(lsGetNewCars());

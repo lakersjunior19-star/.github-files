@@ -46,9 +46,13 @@
   let _adminNewCars   = [];
   let _firebaseLoaded = false;
 
-  /* Normalise Supabase row → car object */
+  const SLIM_SELECT = 'id,brand,model,year,price,mileage,source,transmission,fuel,color,type,available,featured,hot,date_added,features,images->0';
+
+  /* images->0 returns a string; full select returns array — normalise both */
   function fromRow(row) {
-    return Object.assign({}, row, { dateAdded: row.date_added });
+    const img = row.images;
+    const images = Array.isArray(img) ? img : (img ? [img] : []);
+    return Object.assign({}, row, { dateAdded: row.date_added, images: images });
   }
   /* Normalise Supabase row → testimonial object */
   function fromTestRow(row) {
@@ -80,17 +84,17 @@
     return r;
   }
 
-  /* Re-fetch both tables and re-render dashboard + tables */
+  /* Re-fetch both tables (slim — thumbnails only) and re-render */
   function loadAdminData() {
     if (!window.SUPABASE_READY) return;
-    window.RoyxSB.from('inventory').select('*').order('id', { ascending: false })
+    window.RoyxSB.from('inventory').select(SLIM_SELECT).order('id', { ascending: false })
       .then(function(res) {
         _adminInventory = (res.data || []).map(fromRow);
         _firebaseLoaded = true;
         renderDashboard();
         renderUsedTable();
       });
-    window.RoyxSB.from('new_cars').select('*').order('id', { ascending: false })
+    window.RoyxSB.from('new_cars').select(SLIM_SELECT).order('id', { ascending: false })
       .then(function(res) {
         _adminNewCars = (res.data || []).map(fromRow);
         _firebaseLoaded = true;
@@ -475,8 +479,24 @@
     const title = document.getElementById('formTitle');
     if (!panel) return;
 
+    // If editing, fetch the full car record (with all images) then open form
+    if (carId && window.SUPABASE_READY) {
+      const table = type === 'new' ? 'new_cars' : 'inventory';
+      window.RoyxSB.from(table).select('*').eq('id', carId).single()
+        .then(function(res) { _openCarFormWithData(type, carId, res.data ? fromRow(res.data) : null); });
+      return;
+    }
+
+    _openCarFormWithData(type, carId, null);
+  }
+
+  function _openCarFormWithData(type, carId, fullCar) {
+    const panel = document.getElementById('carFormPanel');
+    const title = document.getElementById('formTitle');
+    if (!panel) return;
+
     const list = type === 'new' ? getCachedNewCars() : getCachedInventory();
-    const car  = carId ? list.find(c => c.id === carId) : null;
+    const car  = fullCar || (carId ? list.find(c => c.id === carId) : null);
 
     if (title) title.textContent = car ? `Edit ${car.year} ${car.brand} ${car.model}` : `Add ${type === 'new' ? 'New' : 'Used'} Car`;
 
