@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "royx-preview",
+      "runtimeExecutable": "C:\\Users\\oseir\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "runtimeArgs": ["-m", "http.server", "3788", "--directory", "C:\\Users\\oseir\\Downloads\\github-files\\.github-files\\.claude\\worktrees\\heuristic-johnson-65924f\\royx-website"],
+      "port": 3788
+    }
+  ]
+}

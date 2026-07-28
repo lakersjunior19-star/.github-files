@@ -217,3 +217,29 @@
   }
 
 })();
+
+/* ── HERO VIDEO — reads URL from Firebase siteSettings ── */
+(function () {
+  function applyHeroVideo(url) {
+    const video = document.querySelector('.hero-video');
+    if (!video || !url) return;
+    const src = video.querySelector('source');
+    if (src) src.src = url; else video.src = url;
+    video.load();
+    video.play().catch(function () {});
+  }
+
+  function tryLoadVideo() {
+    if (window.FIREBASE_READY && window.RoyxDB) {
+      window.RoyxDB.ref('siteSettings/heroVideoUrl').once('value')
+        .then(function (snap) { if (snap.val()) applyHeroVideo(snap.val()); })
+        .catch(function () {});
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(tryLoadVideo, 300); });
+  } else {
+    setTimeout(tryLoadVideo, 300);
+  }
+})();
