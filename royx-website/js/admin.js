@@ -327,7 +327,7 @@
         <td><span class="avail-badge ${car.available?'avail-yes':'avail-no'}">${car.available?'Available':'Sold'}</span></td>
         <td><div class="tbl-actions">
           <button class="icon-btn icon-btn-edit"   onclick="AdminPanel.editCar('${car.id}','used')">✏️</button>
-          <button class="icon-btn icon-btn-toggle" onclick="AdminPanel.toggleAvail('${car.id}','used')">🔄</button>
+          <button class="icon-btn icon-btn-toggle" title="${car.available === false ? 'Mark as Available' : 'Mark as Sold'}" onclick="AdminPanel.toggleAvail('${car.id}','used')">${car.available === false ? '✅' : '🔴'}</button>
           <button class="icon-btn icon-btn-delete" onclick="AdminPanel.deleteCar('${car.id}','used')">🗑️</button>
         </div></td>
       </tr>`).join('');

@@ -193,7 +193,7 @@
   function renderCars(cars, containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
-    const available = (cars || []).filter(c => c.available);
+    const available = (cars || []).filter(c => c.available !== false);
     if (!available.length) {
       container.innerHTML = `<div class="no-results"><div class="empty-icon">🚗</div><h3>No vehicles found</h3><p>Try adjusting your filters or <a href="special-order.html" class="text-blue">place a special order</a>.</p></div>`;
       return;
@@ -207,7 +207,7 @@
      ========================================== */
   function applyFilters(allCars, filters) {
     return (allCars || []).filter(car => {
-      if (!car.available) return false;
+      if (car.available === false) return false;
       if (filters.type   && filters.type   !== 'all' && car.type   !== filters.type)  return false;
       if (filters.brand  && filters.brand  !== 'all' && car.brand.toLowerCase() !== filters.brand.toLowerCase()) return false;
       if (filters.source && filters.source !== 'all' && car.source !== filters.source) return false;
@@ -390,7 +390,7 @@
       const filtered = applyFilters(baseCars, filters);
       renderCars(filtered, 'inventoryGrid');
       const el = document.getElementById('resultsCount');
-      if (el) el.innerHTML = `Showing <strong>${filtered.filter(c=>c.available).length}</strong> vehicle(s)`;
+      if (el) el.innerHTML = `Showing <strong>${filtered.filter(c=>c.available !== false).length}</strong> vehicle(s)`;
     }
 
     /* Wire up filter controls */
@@ -413,7 +413,7 @@
   function initHomeFeatured() {
     if (!document.getElementById('featuredGrid')) return;
     listenInventory(cars => {
-      const featured = cars.filter(c => c.featured && c.available).slice(0, 3);
+      const featured = cars.filter(c => c.featured && c.available !== false).slice(0, 3);
       renderCars(featured, 'featuredGrid');
     });
   }
