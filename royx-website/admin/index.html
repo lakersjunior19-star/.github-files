@@ -64,6 +64,18 @@
       <a class="nav-item" data-tab="testimonialsTab" href="#">
         <span class="ni">⭐</span> Testimonials
       </a>
+      <a class="nav-item" data-tab="heroSlidesTab" href="#">
+        <span class="ni">&#127902;</span> Hero Slideshow
+      </a>
+      <a class="nav-item" data-tab="customerStoriesTab" href="#">
+        <span class="ni">&#128247;</span> Customer Stories
+      </a>
+      <a class="nav-item" data-tab="teamMembersTab" href="#">
+        <span class="ni">&#128101;</span> Team Members
+      </a>
+      <a class="nav-item" data-tab="siteVideosTab" href="#">
+        <span class="ni">&#127926;</span> Page Videos
+      </a>
 
       <div class="sidebar-section-label" style="margin-top:8px;">Data</div>
       <a class="nav-item" data-tab="importExportTab" href="#">
@@ -74,6 +86,9 @@
       </a>
 
       <div class="sidebar-section-label" style="margin-top:8px;">Site</div>
+      <a class="nav-item" data-tab="heroManagerTab" href="#">
+        <span class="ni">🖼️</span> Hero Images
+      </a>
       <a class="nav-item" href="../index.html" target="_blank">
         <span class="ni">🌐</span> View Website
       </a>
@@ -681,6 +696,152 @@
 
     </div><!-- /testimonialsTab -->
 
+    <!-- ==================== HERO MANAGER TAB ==================== -->
+    <div id="heroManagerTab" class="tab-panel" style="display:none;">
+      <div style="max-width:860px;">
+        <div style="margin-bottom:28px;">
+          <h2 style="font-size:1.25rem;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">Page Hero Images</h2>
+          <p style="font-size:.88rem;color:var(--gray-500);">Set a background photo for each page's hero section. Paste any image URL (Unsplash, Google Drive, Imgur, etc.). Changes appear live on the website instantly.</p>
+        </div>
+
+        <div id="heroCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px;">
+          <!-- Cards injected by JS -->
+          <div style="text-align:center;padding:40px;color:var(--gray-400);grid-column:1/-1;">
+            <div style="font-size:1.8rem;margin-bottom:8px;">⏳</div>
+            <p>Loading hero settings…</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /heroManagerTab -->
+    <!-- ==================== HERO SLIDES TAB ==================== -->
+    <div id="heroSlidesTab" class="tab-panel" style="display:none;">
+      <div style="max-width:820px;">
+        <h2 style="font-size:1.35rem;font-weight:800;color:#0a1f44;margin-bottom:6px;">Hero Slideshow</h2>
+        <p style="color:#64748b;margin-bottom:28px;">Manage the background slideshow on the Reviews/Testimonials page. Add image URLs (Cloudinary, Google Drive direct link, etc.) and they will appear as rotating hero backgrounds visible to all visitors.</p>
+        <div id="hsSaveMsg" style="display:none;background:#dcfce7;color:#166534;padding:12px 16px;border-radius:8px;margin-bottom:18px;font-weight:600;"></div>
+        <div style="background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 16px rgba(0,0,0,.07);margin-bottom:24px;">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:16px;color:#0a1f44;">Add New Slide</h3>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;">
+            <div>
+              <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Image URL</label>
+              <input type="url" id="hsNewUrl" placeholder="https://..." style="width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.9rem;box-sizing:border-box;" />
+            </div>
+            <button onclick="addHeroSlide()" style="background:#1a4d9e;color:#fff;border:none;padding:11px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.88rem;white-space:nowrap;">+ Add Slide</button>
+          </div>
+        </div>
+        <div id="hsSlideList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+          <div style="text-align:center;padding:40px;color:#94a3b8;grid-column:1/-1;"><div class="loader" style="margin:0 auto 12px;"></div><p>Loading slides...</p></div>
+        </div>
+      </div>
+    </div><!-- /heroSlidesTab -->
+
+    <!-- ==================== CUSTOMER STORIES TAB ==================== -->
+    <div id="customerStoriesTab" class="tab-panel" style="display:none;">
+      <div style="max-width:820px;">
+        <h2 style="font-size:1.35rem;font-weight:800;color:#0a1f44;margin-bottom:6px;">Customer Stories</h2>
+        <p style="color:#64748b;margin-bottom:28px;">Upload photos and videos of happy customers with their vehicles. These appear in the gallery on the Reviews page showing real deliveries.</p>
+        <div id="csSaveMsg" style="display:none;background:#dcfce7;color:#166534;padding:12px 16px;border-radius:8px;margin-bottom:18px;font-weight:600;"></div>
+        <div style="background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 16px rgba(0,0,0,.07);margin-bottom:24px;">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:16px;color:#0a1f44;">Add Customer Story</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Customer Name</label>
+              <input type="text" id="csNewName" placeholder="e.g. Kofi Mensah" style="width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.88rem;box-sizing:border-box;" />
+            </div>
+            <div>
+              <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Car Model</label>
+              <input type="text" id="csNewCar" placeholder="e.g. Toyota Camry 2021" style="width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.88rem;box-sizing:border-box;" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Media URL (Photo or Video)</label>
+            <input type="url" id="csNewUrl" placeholder="https://..." style="width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.88rem;box-sizing:border-box;" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;">
+            <div>
+              <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Caption (optional)</label>
+              <input type="text" id="csNewCaption" placeholder="e.g. Picked up his car in Accra — thrilled!" style="width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.88rem;box-sizing:border-box;" />
+            </div>
+            <div>
+              <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Type</label>
+              <select id="csNewType" style="padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.88rem;">
+                <option value="image">Image</option>
+                <option value="video">Video</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="addCustomerStory()" style="margin-top:14px;background:#cc1616;color:#fff;border:none;padding:11px 26px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.88rem;">+ Add Story</button>
+        </div>
+        <div id="csStoryList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+          <div style="text-align:center;padding:40px;color:#94a3b8;grid-column:1/-1;"><div class="loader" style="margin:0 auto 12px;"></div><p>Loading stories...</p></div>
+        </div>
+      </div>
+    </div><!-- /customerStoriesTab -->
+
+      <!-- ── TEAM MEMBERS TAB ── -->
+      <div id="teamMembersTab" class="tab-panel" style="display:none;">
+        <div class="tab-header"><h2>&#128101; Team Members</h2><p>Manage the team profiles shown on the Our Team page. Add real photos to replace the initials cards.</p></div>
+        <div class="card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:18px;font-size:.95rem;color:#0d2a5e;">Add Team Member</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="tmName" placeholder="e.g. Prince Owusu" />
+            </div>
+            <div class="form-group">
+              <label>Role / Title *</label>
+              <input type="text" id="tmRole" placeholder="e.g. Founder &amp; CEO" />
+            </div>
+            <div class="form-group" style="grid-column:1/-1;">
+              <label>Short Bio</label>
+              <textarea id="tmBio" rows="3" placeholder="2-3 sentences about this person and their role..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Photo URL (optional)</label>
+              <input type="url" id="tmPhoto" placeholder="https://... (leave blank for initials card)" />
+            </div>
+            <div class="form-group">
+              <label>Card Colour (for initials card)</label>
+              <input type="color" id="tmColor" value="#0d2a5e" style="height:40px;padding:4px 6px;width:100%;border:1px solid #e2e8f0;border-radius:8px;" />
+            </div>
+            <div class="form-group">
+              <label>Sort Order</label>
+              <input type="number" id="tmSort" value="0" min="0" />
+            </div>
+          </div>
+          <input type="hidden" id="tmEditId" value="" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <button class="btn-action" id="tmSaveBtn" onclick="addTeamMember()">+ Add Member</button>
+            <button class="btn-action" id="tmCancelBtn" onclick="cancelEditTeamMember()" style="display:none;background:#64748b;">Cancel Edit</button>
+          </div>
+          <div id="tmMsg" style="display:none;margin-top:10px;padding:10px 14px;background:#d1fae5;color:#065f46;border-radius:8px;font-size:.85rem;font-weight:600;"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:18px;font-size:.95rem;color:#0d2a5e;">Current Team Members</h3>
+          <div id="tmList"><p style="color:#94a3b8;font-size:.85rem;">Loading...</p></div>
+        </div>
+      </div>
+
+      <!-- ── SITE VIDEOS TAB ── -->
+      <div id="siteVideosTab" class="tab-panel" style="display:none;">
+        <div class="tab-header"><h2>&#127926; Page Videos</h2><p>Set YouTube video backgrounds for the 4 process steps on the Our Team page. Paste any YouTube link and click Save. Leave a field blank to keep the colour gradient instead.</p></div>
+        <div id="svMsg" style="display:none;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:.88rem;"></div>
+        <div class="card">
+          <h3 style="margin-bottom:18px;font-size:.95rem;color:#0d2a5e;">Our Team Page &#8212; Process Step Videos</h3>
+          <div id="svForm"><p style="color:#94a3b8;font-size:.85rem;">Loading&#8230;</p></div>
+          <button class="btn-action" onclick="saveProcessVideos()" style="margin-top:18px;">&#128190; Save All Videos</button>
+        </div>
+        <div class="card" style="margin-top:20px;background:#f0f7ff;border:1px solid #c7d9f7;">
+          <h3 style="font-size:.88rem;color:#0d2a5e;margin-bottom:10px;">&#128161; How to get a YouTube video link</h3>
+          <ol style="font-size:.82rem;color:#475569;line-height:1.9;padding-left:18px;">
+            <li>Search YouTube for a video matching the step (e.g. &#8220;car inspection&#8221;, &#8220;vehicle shipping&#8221;, &#8220;car delivery Ghana&#8221;).</li>
+            <li>Click <strong>Share</strong> below the video and copy the short link (e.g. <code>https://youtu.be/abc1234</code>).</li>
+            <li>Paste it in the field above and click <strong>Save All Videos</strong>.</li>
+            <li>Refresh the Our Team page &#8212; the video plays silently on loop inside the card.</li>
+          </ol>
+        </div>
+      </div>
+
   </main>
 </div><!-- /admin-wrap -->
 
@@ -761,24 +922,472 @@ const HeroVideo = (function () {
 </script>
 
 <script>
+  // Supabase connection (mirrors supabase-config.js variable names)
+  var SUPA_URL  = 'https://zsixwqrvdupgkiqazdkc.supabase.co';
+  var SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzaXh3cXJ2ZHVwZ2tpcWF6ZGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxMDczNjQsImV4cCI6MjA5OTY4MzM2NH0.BWaKwf7op_6l-MDIvBZgR4zgv_rNQN1I4rV4OWzy47g';
+
   // Set today's date
   document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-GH', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
 
-  // Override showTab to update page title
-  const _origShowTab = AdminPanel.showTab;
-  AdminPanel.showTab = function(tabId) {
-    _origShowTab(tabId);
-    const titles = {
-      dashboard:      'Dashboard',
-      usedCarsTab:    'Used Cars Inventory',
-      newCarsTab:     'New Cars',
-      carFormPanel:   'Add / Edit Vehicle',
-      importExportTab:'Backup & Restore',
-      settingsTab:    'Settings',
-    };
-    const pt = document.getElementById('pageTitle');
-    if (pt && titles[tabId]) pt.textContent = titles[tabId];
+  // Update page title on tab switch — attach directly to each nav item
+  var _tabTitles = {
+    dashboard:       'Dashboard',
+    usedCarsTab:     'Used Cars Inventory',
+    newCarsTab:      'New Cars',
+    carFormPanel:    'Add / Edit Vehicle',
+    importExportTab: 'Backup & Restore',
+    settingsTab:     'Settings',
+    heroManagerTab:  'Hero Images',
+    testimonialsTab: 'Customer Reviews',
   };
+  document.querySelectorAll('.nav-item[data-tab]').forEach(function(item) {
+    item.addEventListener('click', function() {
+      var tabId = this.dataset.tab;
+      var pt = document.getElementById('pageTitle');
+      if (pt && _tabTitles[tabId]) pt.textContent = _tabTitles[tabId];
+      if (tabId === 'heroManagerTab')     setTimeout(loadHeroManager, 30);
+      if (tabId === 'heroSlidesTab')       setTimeout(loadHeroSlides, 30);
+      if (tabId === 'customerStoriesTab')  setTimeout(loadCustomerStories, 30);
+    if (tabId === 'teamMembersTab')  setTimeout(loadTeamMembers, 30);
+    if (tabId === 'siteVideosTab')   setTimeout(loadSiteVideos, 30);
+    });
+  });
+
+  /* ============================================================
+     HERO MANAGER
+     ============================================================ */
+  var heroPages = [
+    { key: 'team',          label: 'Our Team Page',      icon: '👥' },
+    { key: 'testimonials',  label: 'Reviews Page',       icon: '⭐' },
+    { key: 'inventory',     label: 'Used Cars Page',      icon: '🚗' },
+    { key: 'new-cars',      label: 'New Cars Page',       icon: '🏭' },
+    { key: 'gallery',       label: 'Gallery Page',        icon: '🖼️' },
+    { key: 'special-order', label: 'Special Order Page',  icon: '📋' },
+    { key: 'contact',       label: 'Contact Page',        icon: '📞' }
+  ];
+
+  var heroDefaults = {
+    'team':          'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1920&h=700&fit=crop&q=75',
+    'testimonials':  'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&h=700&fit=crop&q=75',
+    'inventory':     'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&h=700&fit=crop&q=75',
+    'new-cars':      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1920&h=700&fit=crop&q=75',
+    'gallery':       'https://images.unsplash.com/photo-1562141961-b9fa93d12f6a?w=1920&h=700&fit=crop&q=75',
+    'special-order': 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=700&fit=crop&q=75',
+    'contact':       'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1920&h=700&fit=crop&q=75'
+  };
+
+  var heroLoaded = false;
+  var heroData   = {};
+
+  function loadHeroManager() {
+    if (heroLoaded) return renderHeroCards();
+    if (!window.RoyxSB) {
+      heroLoaded = true;
+      renderHeroCards();
+      return;
+    }
+    /* Wrap in Promise.resolve so .catch() works on Supabase's thenable */
+    Promise.resolve(window.RoyxSB.from('page_heroes').select('page_key,image_url'))
+      .then(function(res) {
+        heroLoaded = true;
+        if (res && res.data) {
+          res.data.forEach(function(r) { heroData[r.page_key] = r.image_url; });
+        }
+        renderHeroCards();
+      })
+      .catch(function() {
+        heroLoaded = true;
+        renderHeroCards();
+      });
+  }
+
+  function renderHeroCards() {
+    var grid = document.getElementById('heroCardsGrid');
+    if (!grid) return;
+    grid.innerHTML = heroPages.map(function(p) {
+      var url = heroData[p.key] || heroDefaults[p.key] || '';
+      return '<div style="background:#fff;border-radius:14px;border:1px solid #e5e7eb;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);">' +
+        /* Preview */
+        '<div style="position:relative;height:140px;background:linear-gradient(135deg,#0d2a5e,#1a4d9e);overflow:hidden;">' +
+          (url ? '<img src="' + url + '" style="width:100%;height:100%;object-fit:cover;opacity:.25;" onerror="this.style.display=\'none\'" />' : '') +
+          '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;">' +
+            '<div style="font-size:2rem;">' + p.icon + '</div>' +
+            '<div style="color:#fff;font-weight:800;font-size:.88rem;letter-spacing:.5px;">' + p.label + '</div>' +
+          '</div>' +
+        '</div>' +
+        /* Body */
+        '<div style="padding:18px;">' +
+          '<label style="display:block;font-size:.78rem;font-weight:700;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Image URL</label>' +
+          '<input id="heroInput_' + p.key + '" type="url" value="' + (url || '') + '" placeholder="https://images.unsplash.com/photo-..." ' +
+            'style="width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:.83rem;color:#1f2937;outline:none;transition:border .15s;" ' +
+            'onfocus="this.style.borderColor=\'#1a4d9e\'" onblur="this.style.borderColor=\'#e5e7eb\'" />' +
+          '<div style="display:flex;gap:8px;margin-top:10px;">' +
+            '<button onclick="saveHero(\'' + p.key + '\')" ' +
+              'style="flex:1;padding:9px;background:#0d2a5e;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;transition:background .2s;" ' +
+              'onmouseover="this.style.background=\'#1a4d9e\'" onmouseout="this.style.background=\'#0d2a5e\'">Save</button>' +
+            '<button onclick="previewHero(\'' + p.key + '\')" ' +
+              'style="padding:9px 14px;background:#f3f4f6;color:#374151;border:none;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;" ' +
+              'title="Preview image">👁</button>' +
+            '<button onclick="resetHero(\'' + p.key + '\')" ' +
+              'style="padding:9px 14px;background:#f3f4f6;color:#374151;border:none;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;" ' +
+              'title="Reset to default">↺</button>' +
+          '</div>' +
+          '<div id="heroMsg_' + p.key + '" style="font-size:.78rem;margin-top:6px;min-height:1em;"></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  window.saveHero = function(key) {
+    var input = document.getElementById('heroInput_' + key);
+    var msg   = document.getElementById('heroMsg_' + key);
+    if (!input || !window.RoyxSB) return;
+    var url = input.value.trim();
+    msg.style.color = '#6b7280'; msg.textContent = 'Saving…';
+    window.RoyxSB.from('page_heroes')
+      .upsert({ page_key: key, image_url: url, updated_at: new Date().toISOString() }, { onConflict: 'page_key' })
+      .then(function(res) {
+        if (res.error) {
+          msg.style.color = '#dc2626'; msg.textContent = 'Error: ' + res.error.message;
+        } else {
+          heroData[key] = url;
+          msg.style.color = '#16a34a'; msg.textContent = '✓ Saved — live on website';
+          setTimeout(function() { msg.textContent = ''; }, 3000);
+          renderHeroCards();
+        }
+      });
+  };
+
+  window.previewHero = function(key) {
+    var input = document.getElementById('heroInput_' + key);
+    if (!input || !input.value.trim()) return;
+    window.open(input.value.trim(), '_blank');
+  };
+
+  window.resetHero = function(key) {
+    var input = document.getElementById('heroInput_' + key);
+    if (input && heroDefaults[key]) { input.value = heroDefaults[key]; }
+  };
+
+  /* ============================================================
+     HERO SLIDES MANAGER
+     ============================================================ */
+  var hsLoaded = false;
+  var hsSlides = [];
+
+  function loadHeroSlides() {
+    if (hsLoaded) return renderHeroSlides();
+    if (!window.RoyxSB) { hsLoaded = true; renderHeroSlides(); return; }
+    Promise.resolve(
+      window.RoyxSB.from('hero_slides')
+        .select('id,media_url,sort_order,active')
+        .eq('page_key', 'testimonials')
+        .order('sort_order', { ascending: true })
+    ).then(function (res) {
+      hsLoaded = true;
+      hsSlides = (res && res.data) ? res.data : [];
+      renderHeroSlides();
+    }).catch(function () { hsLoaded = true; renderHeroSlides(); });
+  }
+
+  function renderHeroSlides() {
+    var list = document.getElementById('hsSlideList');
+    if (!list) return;
+    if (!hsSlides.length) {
+      list.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8;"><p>No slides yet. Add your first slide above.</p></div>';
+      return;
+    }
+    list.innerHTML = hsSlides.map(function (s, i) {
+      var bgStyle = "background:#0d2a5e url('" + s.media_url.replace(/'/g,"\\'") + "') center/cover no-repeat";
+      return '<div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);">' +
+        '<div style="aspect-ratio:16/9;' + bgStyle + ';position:relative;">' +
+          '<span style="position:absolute;top:8px;right:8px;background:' + (s.active ? '#16a34a' : '#94a3b8') + ';color:#fff;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:100px;text-transform:uppercase;">' + (s.active ? 'Active' : 'Hidden') + '</span>' +
+        '</div>' +
+        '<div style="padding:12px 14px;display:flex;gap:8px;align-items:center;">' +
+          '<span style="font-size:.78rem;color:#64748b;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Slide ' + (i + 1) + '</span>' +
+          '<button onclick="deleteHeroSlide(' + s.id + ')" style="background:#fee2e2;color:#b91c1c;border:none;padding:5px 11px;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer;">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function addHeroSlide() {
+    var urlEl = document.getElementById('hsNewUrl');
+    var url = (urlEl && urlEl.value) ? urlEl.value.trim() : '';
+    if (!url) { alert('Please enter a valid image URL.'); return; }
+    if (!window.RoyxSB) { alert('Database not connected.'); return; }
+    Promise.resolve(
+      window.RoyxSB.from('hero_slides').insert({ page_key: 'testimonials', media_url: url, media_type: 'image', sort_order: hsSlides.length, active: true })
+    ).then(function (res) {
+      if (res && res.error) { alert('Error: ' + res.error.message); return; }
+      hsLoaded = false; hsSlides = [];
+      if (urlEl) urlEl.value = '';
+      showAdminMsg('hsSaveMsg', 'Slide added successfully! It will appear on the Reviews page.');
+      loadHeroSlides();
+    }).catch(function (e) { alert('Error: ' + e.message); });
+  }
+
+  function deleteHeroSlide(id) {
+    if (!confirm('Delete this slide?')) return;
+    if (!window.RoyxSB) return;
+    Promise.resolve(window.RoyxSB.from('hero_slides').delete().eq('id', id))
+    .then(function () { hsLoaded = false; hsSlides = []; showAdminMsg('hsSaveMsg', 'Slide deleted.'); loadHeroSlides(); })
+    .catch(function (e) { alert('Error: ' + e.message); });
+  }
+
+  /* ============================================================
+     CUSTOMER STORIES MANAGER
+     ============================================================ */
+  var csAdminLoaded = false;
+  var csAdminStories = [];
+
+  function loadCustomerStories() {
+    if (csAdminLoaded) return renderAdminStories();
+    if (!window.RoyxSB) { csAdminLoaded = true; renderAdminStories(); return; }
+    Promise.resolve(
+      window.RoyxSB.from('customer_stories')
+        .select('id,customer_name,car_model,media_url,media_type,caption,sort_order,active,created_at')
+        .order('sort_order', { ascending: true })
+    ).then(function (res) {
+      csAdminLoaded = true;
+      csAdminStories = (res && res.data) ? res.data : [];
+      renderAdminStories();
+    }).catch(function () { csAdminLoaded = true; renderAdminStories(); });
+  }
+
+  function renderAdminStories() {
+    var list = document.getElementById('csStoryList');
+    if (!list) return;
+    if (!csAdminStories.length) {
+      list.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8;"><p>No customer stories yet. Add the first one above.</p></div>';
+      return;
+    }
+    list.innerHTML = csAdminStories.map(function (s) {
+      var isVid = (s.media_type || '') === 'video';
+      var thumb = isVid
+        ? '<div style="aspect-ratio:4/3;background:#0d2a5e;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:2rem;">&#9654;</div>'
+        : '<div style="aspect-ratio:4/3;background:#0d2a5e url(\'' + (s.media_url || '').replace(/'/g,"\\'") + '\') center/cover no-repeat;"></div>';
+      return '<div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);">' +
+        thumb +
+        '<div style="padding:12px 14px;">' +
+          '<div style="font-weight:700;font-size:.86rem;color:#0a1f44;margin-bottom:2px;">' + (s.customer_name || 'Anonymous') + '</div>' +
+          (s.car_model ? '<div style="font-size:.74rem;color:#cc1616;margin-bottom:6px;">' + s.car_model + '</div>' : '') +
+          '<button onclick="deleteCustomerStory(' + s.id + ')" style="background:#fee2e2;color:#b91c1c;border:none;padding:5px 11px;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer;width:100%;">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function addCustomerStory() {
+    var name    = (document.getElementById('csNewName')    || {value:''}).value.trim();
+    var car     = (document.getElementById('csNewCar')     || {value:''}).value.trim();
+    var url     = (document.getElementById('csNewUrl')     || {value:''}).value.trim();
+    var caption = (document.getElementById('csNewCaption') || {value:''}).value.trim();
+    var type    = (document.getElementById('csNewType')    || {value:'image'}).value;
+    if (!url) { alert('Please enter a media URL.'); return; }
+    if (!window.RoyxSB) { alert('Database not connected.'); return; }
+    Promise.resolve(
+      window.RoyxSB.from('customer_stories').insert({
+        customer_name: name || null, car_model: car || null,
+        media_url: url, media_type: type, caption: caption || null,
+        sort_order: csAdminStories.length, active: true
+      })
+    ).then(function (res) {
+      if (res && res.error) { alert('Error: ' + res.error.message); return; }
+      csAdminLoaded = false; csAdminStories = [];
+      ['csNewName','csNewCar','csNewUrl','csNewCaption'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
+      showAdminMsg('csSaveMsg', 'Customer story added! It will appear on the Reviews page.');
+      loadCustomerStories();
+    }).catch(function (e) { alert('Error: ' + e.message); });
+  }
+
+  function deleteCustomerStory(id) {
+    if (!confirm('Delete this customer story?')) return;
+    if (!window.RoyxSB) return;
+    Promise.resolve(window.RoyxSB.from('customer_stories').delete().eq('id', id))
+    .then(function () { csAdminLoaded = false; csAdminStories = []; showAdminMsg('csSaveMsg', 'Story deleted.'); loadCustomerStories(); })
+    .catch(function (e) { alert('Error: ' + e.message); });
+  }
+
+  function showAdminMsg(elId, msg) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    el.textContent = msg; el.style.display = 'block';
+    setTimeout(function () { el.style.display = 'none'; }, 3500);
+  }
+  // ── TEAM MEMBERS ───────────────────────────────────────────────────────────
+  var tmAdminLoaded = false;
+
+  function loadTeamMembers() {
+    if (tmAdminLoaded) return;
+    var el = document.getElementById('tmList');
+    if (!el) return;
+    Promise.resolve(fetch(SUPA_URL + '/rest/v1/team_members?select=id,name,role,bio,photo_url,sort_order,color&order=sort_order.asc,id.asc', {
+      headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON }
+    })).then(function(r) { return r.json(); }).then(function(data) {
+      tmAdminLoaded = true;
+      _tmStore = {};
+      if (!data || !data.length) {
+        el.innerHTML = '<p style="color:#94a3b8;font-size:.85rem;">No team members yet. Add your first one above.</p>';
+        return;
+      }
+      data.forEach(function(m) { _tmStore[m.id] = m; });
+      el.innerHTML = '<table class="admin-table"><thead><tr><th>Name</th><th>Role</th><th>Photo</th><th>Sort</th><th>Actions</th></tr></thead><tbody>'
+        + data.map(function(m) {
+          var photoCell = m.photo_url
+            ? '<a href="' + m.photo_url + '" target="_blank" style="color:#1a4d9e;font-size:.75rem;">View Photo</a>'
+            : '<span style="color:#94a3b8;font-size:.75rem;">Initials card</span>';
+          return '<tr><td><strong>' + (m.name||'') + '</strong></td><td style="color:#64748b;">' + (m.role||'')
+            + '</td><td>' + photoCell + '</td><td>' + (m.sort_order||0) + '</td>'
+            + '<td><button onclick="editTeamMember(' + m.id + ')" style="margin-right:6px;padding:5px 10px;background:#1a4d9e;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:600;">Edit</button>'
+            + '<button onclick="deleteTeamMember(' + m.id + ')" class="btn-del">Delete</button></td></tr>';
+        }).join('') + '</tbody></table>';
+    }).catch(function() {
+      el.innerHTML = '<p style="color:#e53e3e;font-size:.85rem;">Could not load. Ensure the team_members table exists in Supabase.</p>';
+    });
+  }
+
+  var _tmStore = {};
+
+  function editTeamMember(id) {
+    var m = _tmStore[id];
+    if (!m) return;
+    var el;
+    el = document.getElementById('tmName');  if(el) el.value = m.name || '';
+    el = document.getElementById('tmRole');  if(el) el.value = m.role || '';
+    el = document.getElementById('tmBio');   if(el) el.value = m.bio  || '';
+    el = document.getElementById('tmPhoto'); if(el) el.value = m.photo_url || '';
+    el = document.getElementById('tmSort');  if(el) el.value = m.sort_order || 0;
+    el = document.getElementById('tmColor'); if(el) el.value = m.color || '#0d2a5e';
+    document.getElementById('tmEditId').value = id;
+    document.getElementById('tmSaveBtn').textContent = 'Save Changes';
+    document.getElementById('tmCancelBtn').style.display = 'inline-flex';
+    document.getElementById('tmName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function cancelEditTeamMember() {
+    document.getElementById('tmEditId').value = '';
+    document.getElementById('tmSaveBtn').textContent = '+ Add Member';
+    document.getElementById('tmCancelBtn').style.display = 'none';
+    ['tmName','tmRole','tmBio','tmPhoto'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+    var tmSort=document.getElementById('tmSort'); if(tmSort) tmSort.value='0';
+    var tmColor=document.getElementById('tmColor'); if(tmColor) tmColor.value='#0d2a5e';
+  }
+
+  function addTeamMember() {
+    var editId = (document.getElementById('tmEditId')||{value:''}).value.trim();
+    var name  = (document.getElementById('tmName') || {value:''}).value.trim();
+    var role  = (document.getElementById('tmRole') || {value:''}).value.trim();
+    var bio   = (document.getElementById('tmBio')  || {value:''}).value.trim();
+    var photo = (document.getElementById('tmPhoto')|| {value:''}).value.trim();
+    var color = (document.getElementById('tmColor')|| {value:'#0d2a5e'}).value.trim();
+    var sort  = parseInt((document.getElementById('tmSort')||{value:'0'}).value) || 0;
+    if (!name || !role) { alert('Name and Role are required.'); return; }
+    var initials = name.split(' ').map(function(w){ return w.charAt(0); }).join('').toUpperCase().slice(0,2);
+    var body = { name: name, role: role, bio: bio || null, photo_url: photo || null,
+                 color: color || '#0d2a5e', initials: initials, sort_order: sort };
+    if (editId) {
+      Promise.resolve(fetch(SUPA_URL + '/rest/v1/team_members?id=eq.' + editId, {
+        method: 'PATCH',
+        headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(body)
+      })).then(function(r) {
+        if (r.ok) {
+          showAdminMsg('tmMsg', 'Team member updated successfully!');
+          cancelEditTeamMember();
+          tmAdminLoaded = false;
+          loadTeamMembers();
+        } else { r.text().then(function(t){ alert('Error updating: ' + t); }); }
+      }).catch(function(e){ alert('Network error: ' + e.message); });
+    } else {
+      body.active = true;
+      Promise.resolve(fetch(SUPA_URL + '/rest/v1/team_members', {
+        method: 'POST',
+        headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(body)
+      })).then(function(r) {
+        if (r.ok) {
+          showAdminMsg('tmMsg', 'Team member added successfully!');
+          ['tmName','tmRole','tmBio','tmPhoto'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+          var tmSort=document.getElementById('tmSort'); if(tmSort) tmSort.value='0';
+          tmAdminLoaded = false;
+          loadTeamMembers();
+        } else { r.text().then(function(t){ alert('Error adding member: ' + t); }); }
+      }).catch(function(e){ alert('Network error: ' + e.message); });
+    }
+  }
+
+  function deleteTeamMember(id) {
+    if (!confirm('Delete this team member? This cannot be undone.')) return;
+    Promise.resolve(fetch(SUPA_URL + '/rest/v1/team_members?id=eq.' + id, {
+      method: 'DELETE',
+      headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON }
+    })).then(function(r) {
+      if (r.ok) { tmAdminLoaded = false; loadTeamMembers(); }
+      else { alert('Delete failed. Please try again.'); }
+    });
+  }
+
+  /* ============================================================
+     SITE VIDEOS — YouTube backgrounds for process step cards
+     ============================================================ */
+  var _svSlots = [
+    { key: 'team_hero_img', label: 'Team Page Hero — Background Photo', icon: '🖼️', placeholder: 'https://images.unsplash.com/photo-... or any direct image URL' },
+    { key: 'process_1', label: 'Step 1 — You Tell Us Your Dream', icon: '🔍', placeholder: 'https://youtu.be/...' },
+    { key: 'process_2', label: 'Step 2 — We Inspect & Report',    icon: '🔬', placeholder: 'https://youtu.be/...' },
+    { key: 'process_3', label: 'Step 3 — We Ship & Track',        icon: '🚢', placeholder: 'https://youtu.be/...' },
+    { key: 'process_4', label: 'Step 4 — Keys in Your Hand',      icon: '🔑', placeholder: 'https://youtu.be/...' }
+  ];
+  var _svData = {};
+
+  function loadSiteVideos() {
+    var form = document.getElementById('svForm');
+    if (!form) return;
+    Promise.resolve(fetch(SUPA_URL + '/rest/v1/site_videos?select=section_key,youtube_url', {
+      headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON }
+    })).then(function(r){ return r.json(); }).then(function(data) {
+      _svData = {};
+      if (Array.isArray(data)) { data.forEach(function(row){ _svData[row.section_key] = row.youtube_url || ''; }); }
+      form.innerHTML = _svSlots.map(function(slot) {
+        return '<div style="margin-bottom:20px;padding:16px;border:1px solid #e2e8f0;border-radius:10px;">'
+          + '<label style="display:block;font-weight:700;font-size:.85rem;color:#0d2a5e;margin-bottom:8px;">'
+          + slot.icon + ' ' + slot.label + '</label>'
+          + '<input id="sv_' + slot.key + '" type="url" '
+          + 'placeholder="' + (slot.placeholder || 'https://youtu.be/...') + '" '
+          + 'value="' + (_svData[slot.key] || '') + '" '
+          + 'style="width:100%;padding:10px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.85rem;color:#1e293b;outline:none;box-sizing:border-box;" />'
+          + '</div>';
+      }).join('');
+    }).catch(function(){
+      form.innerHTML = '<p style="color:#dc2626;font-size:.85rem;">Could not load video settings. Check Supabase connection.</p>';
+    });
+  }
+
+  function saveProcessVideos() {
+    var btn = (typeof event !== 'undefined' && event) ? event.target : null;
+    if (btn) btn.disabled = true;
+    var promises = _svSlots.map(function(slot) {
+      var el  = document.getElementById('sv_' + slot.key);
+      var url = el ? el.value.trim() : '';
+      return Promise.resolve(fetch(SUPA_URL + '/rest/v1/site_videos?section_key=eq.' + slot.key, {
+        method: 'PATCH',
+        headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON,
+                   'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ youtube_url: url || null, updated_at: new Date().toISOString() })
+      }));
+    });
+    Promise.all(promises).then(function(res) {
+      if (btn) btn.disabled = false;
+      var ok = res.every(function(r){ return r.ok; });
+      showAdminMsg('svMsg', ok
+        ? 'Videos saved! Refresh the Our Team page to see them live.'
+        : 'Some saves failed — please try again.');
+    }).catch(function(e) {
+      if (btn) btn.disabled = false;
+      showAdminMsg('svMsg', 'Network error: ' + e.message);
+    });
+  }
+
 </script>
 </body>
 </html>

@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team | ROYX DRIVE — Car Import Specialists</title>
+  <meta name="description" content="Meet the dedicated team behind ROYX DRIVE. Real people, real expertise, importing world-class vehicles to Ghana from USA, Canada and China." />
+  <link rel="icon" href="assets/logo/royx-drive-logo-white.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <style>
+    /* ───── TEAM PAGE SPECIFIC ───── */
+    .team-hero {
+      min-height: 82vh;
+      display: flex; align-items: center;
+      background: #051028;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Dark overlay so hero text stays readable over the photo */
+    .team-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(3, 8, 20, 0.68);
+      z-index: 1;
+    }
+    /* Gradient overlay sits above the dark layer */
+    .team-hero::before { z-index: 2; }
+    .team-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(26,77,158,.35) 0%, transparent 65%),
+                  radial-gradient(ellipse at 20% 80%, rgba(204,22,22,.18) 0%, transparent 55%);
+    }
+    .team-hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(26,77,158,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,77,158,.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .team-hero-content {
+      position: relative; z-index: 3;
+      max-width: 700px;
+    }
+    .team-hero .eyebrow {
+      display: inline-block;
+      background: rgba(204,22,22,.18);
+      border: 1px solid rgba(204,22,22,.35);
+      color: #ff6b6b;
+      font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px;
+      margin-bottom: 22px;
+    }
+    .team-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.12;
+      letter-spacing: -.5px;
+      margin-bottom: 22px;
+    }
+    .team-hero h1 span { color: #cc1616; }
+    .team-hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.72);
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+    .team-hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .team-hero-ctas .btn-chat {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: #cc1616; color: #fff;
+      font-weight: 700; font-size: .9rem; letter-spacing: .3px;
+      padding: 14px 28px; border-radius: 50px; border: none;
+      cursor: pointer; text-decoration: none;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 18px rgba(204,22,22,.4);
+    }
+    .team-hero-ctas .btn-chat:hover { background: #a91212; transform: translateY(-2px); }
+    .team-hero-ctas .btn-wa {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(255,255,255,.08); color: #fff;
+      font-weight: 600; font-size: .9rem;
+      padding: 14px 28px; border-radius: 50px; border: 1px solid rgba(255,255,255,.2);
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .team-hero-ctas .btn-wa:hover { background: rgba(255,255,255,.15); }
+
+    .hero-stats {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      margin-top: 52px; padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-stat-num { font-size: 2rem; font-weight: 900; color: #fff; line-height: 1; }
+    .hero-stat-lbl { font-size: .72rem; color: rgba(255,255,255,.45); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+    /* ───── TEAM SECTION ───── */
+    .team-section { padding: 100px 0; background: #fff; }
+    .team-section .section-eyebrow { color: #cc1616; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 56px;
+    }
+    /* ── Premium team card ── */
+    .team-card {
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 6px 28px rgba(13,42,94,.1);
+      transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s;
+      position: relative;
+      background: #fff;
+    }
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 56px rgba(13,42,94,.2);
+    }
+    /* Photo / avatar area */
+    .team-card-photo {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .team-card-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .team-card:hover .team-card-photo img { transform: scale(1.05); }
+
+    /* Avatar gradient card */
+    .team-avatar {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Decorative circles */
+    .team-avatar-deco {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .team-avatar-deco span {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .team-avatar-deco span:nth-child(1) { width:180px;height:180px; top:-50px; right:-50px; }
+    .team-avatar-deco span:nth-child(2) { width:120px;height:120px; bottom:-30px;left:-30px; }
+    .team-avatar-deco span:nth-child(3) { width:60px; height:60px;  top:20px;   left:20px; background:rgba(255,255,255,.05); }
+
+    /* Accent bar at top */
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      z-index: 5;
+    }
+
+    /* Initials circle */
+    .team-initials {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Arial Black', Impact, sans-serif;
+      font-size: 1.9rem; font-weight: 900;
+      color: rgba(255,255,255,.95);
+      background: rgba(255,255,255,.12);
+      border: 2.5px solid rgba(255,255,255,.35);
+      box-shadow: 0 8px 28px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.25);
+      position: relative; z-index: 1;
+      backdrop-filter: blur(6px);
+    }
+    .team-brand-badge {
+      margin-top: 12px;
+      font-size: .56rem; font-weight: 800; letter-spacing: 2px;
+      color: rgba(255,255,255,.4);
+      text-transform: uppercase;
+      position: relative; z-index: 1;
+    }
+
+    /* Card body */
+    .team-card-body { padding: 22px 22px 26px; }
+    .team-card-name {
+      font-size: 1.12rem; font-weight: 900;
+      color: #0d2a5e; margin-bottom: 3px;
+      letter-spacing: -.2px;
+    }
+    .team-card-role {
+      font-size: .68rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 1.3px;
+      margin-bottom: 14px;
+    }
+    .team-divider {
+      height: 1px;
+      background: linear-gradient(to right, #e2e8f0 0%, transparent 100%);
+      margin-bottom: 14px;
+    }
+    .team-card-bio {
+      font-size: .83rem; color: #64748b; line-height: 1.68;
+    }
+
+    /* ───── PROCESS SECTION ───── */
+    .process-section { padding: 100px 0; background: #f8fafc; }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0; margin-top: 60px; position: relative;
+    }
+    .process-grid::before {
+      content: '';
+      position: absolute; top: 44px; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, #cc1616, #1a4d9e, #cc1616);
+      opacity: .2;
+    }
+    .process-step { text-align: center; padding: 0 24px; position: relative; }
+    .process-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: #0d2a5e; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 900;
+      margin: 0 auto 22px;
+      position: relative; z-index: 1;
+      box-shadow: 0 0 0 6px #f8fafc;
+    }
+    .process-step.active .process-num { background: #cc1616; }
+    .process-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .process-title { font-size: .95rem; font-weight: 800; color: #0d2a5e; margin-bottom: 8px; }
+    .process-desc { font-size: .8rem; color: #64748b; line-height: 1.6; }
+
+    /* ───── OFFICES SECTION ───── */
+    .offices-section { padding: 100px 0; background: #fff; }
+    .offices-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px; margin-top: 54px;
+    }
+    .office-card {
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid #e2e8f0;
+      transition: box-shadow .3s;
+    }
+    .office-card:hover { box-shadow: 0 8px 32px rgba(13,42,94,.12); }
+    .office-card-header {
+      padding: 28px 24px 22px;
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .office-flag { font-size: 2.2rem; }
+    .office-country { font-size: .65rem; font-weight: 700; letter-spacing: 1.5px; color: #94a3b8; text-transform: uppercase; margin-bottom: 2px; }
+    .office-city { font-size: 1.1rem; font-weight: 800; color: #0d2a5e; }
+    .office-card-body { padding: 0 24px 24px; font-size: .83rem; color: #64748b; line-height: 1.7; }
+    .office-tag {
+      display: inline-block; margin-top: 14px;
+      background: #f1f5f9; color: #1a4d9e;
+      font-size: .68rem; font-weight: 700; letter-spacing: .5px;
+      padding: 4px 12px; border-radius: 100px;
+    }
+    .office-hq { background: #0d2a5e; }
+    .office-hq .office-country { color: rgba(255,255,255,.45); }
+    .office-hq .office-city { color: #fff; }
+    .office-hq .office-card-body { color: rgba(255,255,255,.7); }
+    .office-hq .office-tag { background: rgba(204,22,22,.2); color: #ff8888; }
+    .office-hours {
+      display: flex; align-items: center; gap: 7px;
+      margin-top: 12px;
+      font-size: .75rem; color: rgba(255,255,255,.6);
+    }
+    .office-hq .office-hours { color: rgba(255,255,255,.55); }
+
+    /* ───── AI CHAT PROMO ───── */
+    .ai-promo { padding: 100px 0; background: linear-gradient(135deg, #051028 0%, #0d2a5e 100%); }
+    .ai-promo-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .ai-promo-text .eyebrow { color: #ff8888; }
+    .ai-promo-text h2 { color: #fff; margin-bottom: 18px; }
+    .ai-promo-text p { color: rgba(255,255,255,.72); font-size: 1rem; line-height: 1.75; margin-bottom: 14px; }
+    .ai-features { list-style: none; padding: 0; margin: 24px 0 36px; display: flex; flex-direction: column; gap: 14px; }
+    .ai-features li { display: flex; align-items: flex-start; gap: 12px; font-size: .9rem; color: rgba(255,255,255,.8); }
+    .ai-features li::before { content: '✓'; color: #cc1616; font-weight: 900; margin-top: 1px; flex-shrink: 0; }
+    .btn-open-chat {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #cc1616; color: #fff;
+      font-weight: 700; font-size: .95rem;
+      padding: 15px 32px; border-radius: 50px;
+      border: none; cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 6px 22px rgba(204,22,22,.4);
+      text-decoration: none;
+    }
+    .btn-open-chat:hover { background: #a91212; transform: translateY(-2px); }
+
+    /* Chat preview mockup */
+    .ai-chat-preview {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.4);
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .acp-header {
+      background: #0d2a5e;
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .acp-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, #cc1616, #a91212);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: .8rem;
+    }
+    .acp-name { font-weight: 800; color: #fff; font-size: .9rem; }
+    .acp-status { font-size: .68rem; color: rgba(255,255,255,.5); display: flex; align-items: center; gap: 5px; }
+    .acp-dot { width: 6px; height: 6px; background: #22c55e; border-radius: 50%; }
+    .acp-messages { padding: 18px; display: flex; flex-direction: column; gap: 12px; background: #f8fafc; }
+    .acp-msg { padding: 10px 14px; border-radius: 14px; font-size: .82rem; line-height: 1.5; max-width: 88%; }
+    .acp-msg.bot { background: #fff; color: #334155; border-radius: 4px 14px 14px 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .acp-msg.user { background: #cc1616; color: #fff; margin-left: auto; border-radius: 14px 4px 14px 14px; }
+    .acp-typing { display: flex; gap: 4px; padding: 10px 14px; background: #fff; border-radius: 4px 14px 14px 14px; width: fit-content; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .acp-dot-t { width: 6px; height: 6px; background: #94a3b8; border-radius: 50%; animation: acpBounce .9s ease-in-out infinite; }
+    .acp-dot-t:nth-child(2) { animation-delay: .15s; }
+    .acp-dot-t:nth-child(3) { animation-delay: .3s; }
+    @keyframes acpBounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+    .acp-input { display: flex; gap: 0; border-top: 1px solid #e2e8f0; }
+    .acp-input input { flex: 1; padding: 14px 16px; border: none; outline: none; font-size: .82rem; color: #334155; }
+    .acp-input button { padding: 14px 16px; background: #cc1616; border: none; color: #fff; cursor: pointer; font-size: .9rem; }
+
+    /* ───── FLOATING CHAT WIDGET ───── */
+    .rxy-chat-bubble {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, #cc1616, #8b0f0f);
+      box-shadow: 0 6px 24px rgba(204,22,22,.45);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      border: none;
+    }
+    .rxy-chat-bubble:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(204,22,22,.55); }
+    .rxy-chat-bubble svg { transition: opacity .2s; }
+    .rxy-chat-bubble.open .icon-chat { opacity: 0; position: absolute; }
+    .rxy-chat-bubble.open .icon-close { opacity: 1; }
+    .rxy-chat-bubble .icon-close { opacity: 0; position: absolute; }
+    .chat-unread {
+      position: absolute; top: -3px; right: -3px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #22c55e; color: #fff;
+      font-size: .6rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #fff;
+      animation: pulse-badge 2s ease-in-out infinite;
+    }
+    @keyframes pulse-badge { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+    /* CHAT PANEL */
+    .rxy-chat-panel {
+      position: fixed; bottom: 100px; right: 28px; z-index: 9998;
+      width: 360px; max-width: calc(100vw - 40px);
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.22);
+      display: none; flex-direction: column;
+      max-height: 560px;
+      transform: translateY(20px); opacity: 0;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .rxy-chat-panel.open { display: flex; transform: translateY(0); opacity: 1; }
+    .rcp-header {
+      background: linear-gradient(135deg, #0d2a5e, #1a4d9e);
+      padding: 16px 18px;
+      display: flex; align-items: center; gap: 12px;
+      flex-shrink: 0;
+    }
+    .rcp-avatar-wrap { position: relative; }
+    .rcp-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#cc1616,#8b0f0f); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: .85rem; }
+    .rcp-online { position: absolute; bottom: 1px; right: 1px; width: 10px; height: 10px; background: #22c55e; border-radius: 50%; border: 2px solid #0d2a5e; }
+    .rcp-info { flex: 1; }
+    .rcp-name { font-weight: 800; color: #fff; font-size: .92rem; }
+    .rcp-subtitle { font-size: .68rem; color: rgba(255,255,255,.55); margin-top: 1px; }
+    .rcp-close { background: rgba(255,255,255,.1); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: background .15s; }
+    .rcp-close:hover { background: rgba(255,255,255,.2); }
+
+    .rcp-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #f8fafc; scroll-behavior: smooth; }
+    .rcp-msg { display: flex; gap: 8px; }
+    .rcp-msg.user { flex-direction: row-reverse; }
+    .rcp-msg-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#cc1616,#8b0f0f); display: flex; align-items: center; justify-content: center; font-size: .6rem; font-weight: 900; color: #fff; flex-shrink: 0; margin-top: 2px; }
+    .rcp-msg-bubble { max-width: 82%; padding: 10px 14px; font-size: .83rem; line-height: 1.55; white-space: pre-line; }
+    .rcp-msg.bot .rcp-msg-bubble { background: #fff; color: #334155; border-radius: 4px 14px 14px 14px; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+    .rcp-msg.user .rcp-msg-bubble { background: #cc1616; color: #fff; border-radius: 14px 4px 14px 14px; }
+    .rcp-msg.bot .rcp-msg-bubble b { color: #0d2a5e; }
+    .rcp-msg-time { font-size: .6rem; color: #94a3b8; margin-top: 3px; padding: 0 4px; }
+    .rcp-msg.user .rcp-msg-time { text-align: right; }
+
+    .rcp-typing { display: flex; gap: 5px; padding: 10px 14px; background: #fff; border-radius: 4px 14px 14px 14px; width: fit-content; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+    .rcp-t-dot { width: 7px; height: 7px; background: #94a3b8; border-radius: 50%; animation: rcpBounce 1s ease-in-out infinite; }
+    .rcp-t-dot:nth-child(2) { animation-delay: .15s; }
+    .rcp-t-dot:nth-child(3) { animation-delay: .3s; }
+    @keyframes rcpBounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+
+    .rcp-input-wrap { border-top: 1px solid #e2e8f0; padding: 12px 14px; display: flex; gap: 8px; flex-shrink: 0; }
+    .rcp-input { flex: 1; padding: 10px 14px; border: 1.5px solid #e2e8f0; border-radius: 50px; outline: none; font-size: .83rem; color: #334155; transition: border-color .2s; resize: none; }
+    .rcp-input:focus { border-color: #1a4d9e; }
+    .rcp-send { width: 40px; height: 40px; border-radius: 50%; background: #cc1616; border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s, transform .2s; flex-shrink: 0; }
+    .rcp-send:hover { background: #a91212; transform: scale(1.08); }
+
+    /* Quick replies */
+    .rcp-quick-replies { padding: 6px 14px 10px; display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
+    .rcp-qr { background: #f1f5f9; border: 1px solid #e2e8f0; color: #1a4d9e; font-size: .72rem; font-weight: 600; padding: 5px 12px; border-radius: 100px; cursor: pointer; transition: background .15s, border-color .15s; white-space: nowrap; }
+    .rcp-qr:hover { background: #1a4d9e; color: #fff; border-color: #1a4d9e; }
+
+    /* Escalation card */
+    .escalation-card {
+      margin: 8px 14px;
+      background: linear-gradient(135deg, #0d2a5e, #1a4d9e);
+      border-radius: 14px; padding: 16px;
+      color: #fff;
+    }
+    .esc-title { font-weight: 800; font-size: .88rem; margin-bottom: 6px; }
+    .esc-body { font-size: .78rem; color: rgba(255,255,255,.75); margin-bottom: 14px; line-height: 1.5; }
+    .esc-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .esc-btn { padding: 8px 14px; border-radius: 50px; font-size: .75rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .esc-wa { background: #25d366; color: #fff; }
+    .esc-email { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+
+    @media (max-width: 900px) {
+      .ai-promo-inner { grid-template-columns: 1fr; }
+      .ai-chat-preview { display: none; }
+      .process-grid::before { display: none; }
+    }
+    @media (max-width: 640px) {
+      .team-hero h1 { font-size: 2rem; }
+      .hero-stats { gap: 24px; }
+    }
+
+    /* ─── TESLA-STYLE DUAL CTA BAR ─── */
+    .tesla-cta-bar {
+      background: #050d1c;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .tesla-cta-bar .container {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .tesla-cta-bar .tcta-divider {
+      width: 1px; height: 32px;
+      background: rgba(255,255,255,.12);
+    }
+    .tcta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 30px; border-radius: 50px;
+      font-size: .86rem; font-weight: 700; letter-spacing: .4px;
+      cursor: pointer; text-decoration: none;
+      transition: background .22s, color .22s, border-color .22s, box-shadow .22s;
+      min-width: 190px; justify-content: center;
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,.32);
+    }
+    .tcta-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+    .tcta-btn.tcta-wa:hover { background: #25d366; border-color: #25d366; color: #fff; box-shadow: 0 4px 16px rgba(37,211,102,.35); }
+    .tcta-btn.tcta-order:hover { background: #cc1616; border-color: #cc1616; color: #fff; box-shadow: 0 4px 16px rgba(204,22,22,.35); }
+
+    /* ─── COMPANY TIMELINE ─── */
+    .timeline-section {
+      padding: 100px 0 80px;
+      background: linear-gradient(180deg, #f8faff 0%, #edf2ff 45%, #f4f7ff 100%);
+      position: relative; overflow: hidden;
+    }
+    .timeline-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(26,77,158,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,77,158,.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .timeline-section .section-eyebrow { color: #cc1616; }
+    .timeline-section .section-title   { color: #0d2a5e; }
+    .timeline-section .section-subtitle { color: #475569; }
+
+    .tl-track {
+      position: relative;
+      margin-top: 72px;
+      display: flex; gap: 0;
+      overflow-x: auto; padding-bottom: 16px;
+    }
+    .tl-track::before {
+      content: '';
+      position: absolute;
+      top: 38px; left: 60px; right: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, #1a4d9e 0%, #cc1616 50%, #22c55e 100%);
+      opacity: .28;
+    }
+    .tl-item {
+      flex: 1; min-width: 150px;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      padding: 0 14px; position: relative;
+    }
+    .tl-year {
+      font-size: .62rem; font-weight: 900; letter-spacing: 2px;
+      color: #94a3b8; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .tl-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #1a4d9e;
+      border: 3px solid #edf2ff;
+      box-shadow: 0 0 0 3px #1a4d9e;
+      position: relative; z-index: 1;
+      margin-bottom: 20px; flex-shrink: 0;
+      transition: transform .3s;
+    }
+    .tl-item:hover .tl-dot { transform: scale(1.3); }
+    .tl-item.tl-milestone .tl-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 3px #16a34a, 0 0 16px rgba(22,163,74,.25);
+    }
+    .tl-item.tl-active .tl-dot {
+      background: #cc1616;
+      box-shadow: 0 0 0 3px #cc1616, 0 0 20px rgba(204,22,22,.35);
+      width: 22px; height: 22px;
+    }
+    .tl-title {
+      font-size: .82rem; font-weight: 800; color: #0d2a5e;
+      margin-bottom: 6px; line-height: 1.3;
+    }
+    .tl-item.tl-active .tl-title { color: #cc1616; }
+    .tl-desc {
+      font-size: .7rem; color: #64748b; line-height: 1.55;
+    }
+    @media (max-width: 768px) {
+      .tl-track {
+        flex-direction: column; gap: 0;
+        align-items: flex-start; padding-left: 32px;
+      }
+      .tl-track::before {
+        top: 0; bottom: 0; left: 40px; right: auto;
+        width: 2px; height: auto;
+      }
+      .tl-item {
+        flex-direction: row; align-items: flex-start;
+        text-align: left; min-width: unset; width: 100%;
+        padding: 0 0 36px 24px; gap: 16px;
+      }
+      .tl-item .tl-dot { margin-bottom: 0; flex-shrink: 0; margin-top: 2px; }
+      .tl-year { margin-bottom: 0; margin-right: 0; }
+      .tl-track::before { top: 0; left: 8px; width: 2px; height: 100%; }
+    }
+    @media (max-width: 640px) {
+      .tesla-cta-bar .tcta-divider { display: none; }
+      .tcta-btn { min-width: unset; width: 100%; max-width: 320px; }
+    }
+
+  
+    /* ═══ PROCESS SECTION — light bg + image cards [OVERRIDE] ═══ */
+    .process-section { background: linear-gradient(180deg, #f8faff 0%, #edf2ff 45%, #f4f7ff 100%); position: relative; }
+    .process-section .section-eyebrow { color: #cc1616; }
+    .process-section .section-title   { color: #0d2a5e; }
+    .process-section .section-subtitle { color: #475569; }
+    .process-grid { gap: 24px; }
+    .process-grid::before { display: none; }
+    .process-step {
+      border-radius: 20px; overflow: hidden;
+      background: #fff; text-align: left; padding: 0;
+      box-shadow: 0 4px 20px rgba(13,42,94,.10);
+      border: 1px solid rgba(26,77,158,.08);
+      transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s;
+    }
+    .process-step:hover { transform: translateY(-10px); box-shadow: 0 18px 48px rgba(13,42,94,.18); }
+    .process-step-img-wrap { position: relative; height: 210px; overflow: hidden; }
+    .process-step-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+    .process-step:hover .process-step-img { transform: scale(1.06); }
+    .process-step-img-wrap::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.06) 25%, rgba(13,42,94,.70) 100%);
+    }
+    .process-num {
+      position: absolute; top:16px; left:16px; margin:0;
+      width:40px; height:40px; background:#cc1616; color:#fff;
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:.95rem; font-weight:900; z-index:2;
+      box-shadow:0 4px 14px rgba(204,22,22,.55);
+    }
+    .process-step.active .process-num { box-shadow:0 0 0 4px rgba(204,22,22,.2),0 4px 14px rgba(204,22,22,.55); }
+    .process-step-body { padding: 22px 22px 28px; }
+    .process-icon { font-size:1.5rem; margin-bottom:10px; }
+    .process-title { font-size:.97rem; font-weight:800; color:#0d2a5e; margin-bottom:8px; }
+    .process-desc { font-size:.8rem; color:#64748b; line-height:1.65; }
+
+    /* ═══ OFFICE CARDS — city photo headers [OVERRIDE] ═══ */
+    .office-card { transition: box-shadow .3s, transform .3s; }
+    .office-card:hover { box-shadow:0 14px 44px rgba(13,42,94,.18); transform:translateY(-7px); }
+    .office-card-img-wrap { position:relative; height:148px; overflow:hidden; }
+    .office-card-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+    .office-card:hover .office-card-img { transform:scale(1.06); }
+    .office-card-img-wrap::after { content:''; position:absolute; inset:0; background:rgba(5,16,40,.38); }
+    .office-hq .office-card-img-wrap::after { background:linear-gradient(135deg,rgba(13,42,94,.55),rgba(204,22,22,.22)); }
+
+    /* ═══ CONTACT CTA — car image background ═══ */
+    .team-cta-dark {
+      background: #051028 url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&h=900&fit=crop&q=80') center/cover no-repeat;
+      padding: 100px 0; position: relative;
+    }
+    .team-cta-dark::before {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(135deg, rgba(5,16,40,.82) 0%, rgba(13,42,94,.70) 55%, rgba(100,10,10,.58) 100%);
+    }
+    .team-cta-dark .container { position:relative; z-index:1; }
+    .team-cta-dark .section-eyebrow { color:#ff8888; }
+    .team-cta-dark .section-title { color:#fff; }
+    .team-cta-dark .cta-lead { color:rgba(255,255,255,.75); }
+    .team-cta-dark .btn-secondary {
+      color:#fff; border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.08);
+    }
+    .team-cta-dark .btn-secondary:hover { background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.6); }
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     VISUAL OVERHAUL v2 — Zero External Images · 100% CSS Visuals
+     Gorgeous themed gradients that work offline, always load.
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ── HERO: rich layered gradient replaces Unsplash URL ── */
+  .team-hero {
+    background: linear-gradient(160deg, #020c1f 0%, #051028 35%, #0a1a40 65%, #051028 100%) !important;
+  }
+  /* No photo to darken anymore — let the radial accents breathe */
+  .team-hero::after { background: none !important; }
+  /* Admin-set hero photo fades in over the gradient at 35% */
+  .team-hero .page-header-bg { z-index: 1; }
+  .team-hero .page-header-bg.ph-loaded { opacity: 0.35; }
+
+  /* ── PROCESS STEP VISUALS: themed gradient panels ── */
+  .process-step-img { display: none !important; }
+
+  .process-step-visual {
+    width: 100%; height: 100%;
+    position: relative; overflow: hidden;
+  }
+  /* Step 1 – Consultation: royal blue → deep purple */
+  .pv-consult { background: linear-gradient(135deg, #10215a 0%, #1a3a8e 45%, #2a1870 100%); }
+  /* Step 2 – Inspection: rich forest green → navy */
+  .pv-inspect { background: linear-gradient(135deg, #053a26 0%, #0a5038 42%, #0d2a5e 100%); }
+  /* Step 3 – Shipping: deep ocean midnight */
+  .pv-ship    { background: linear-gradient(135deg, #030f26 0%, #07285a 42%, #0d4070 100%); }
+  /* Step 4 – Keys: warm crimson → fire */
+  .pv-keys    { background: linear-gradient(135deg, #450707 0%, #7a1111 42%, #cc1616 100%); }
+
+  /* Top-left light shimmer on every step */
+  .pv-shine {
+    position: absolute; pointer-events: none; inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,.13) 0%, transparent 40%);
+  }
+  /* Decorative ring (top-right) */
+  .pv-deco-ring {
+    position: absolute; pointer-events: none;
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.12);
+    top: -65px; right: -65px;
+  }
+  /* Decorative blob (bottom-left) */
+  .pv-deco-blob {
+    position: absolute; pointer-events: none;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,.05);
+    bottom: -45px; left: -35px;
+  }
+  /* Video embed fills the card, sits below shine/ring overlays */
+  .pv-video-wrap { position:absolute; inset:0; z-index:0; overflow:hidden; }
+  .pv-video-wrap iframe {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%) scale(1.05);
+    width:200%; height:200%;
+    pointer-events:none; border:none; opacity:.9;
+  }
+
+  /* ── OFFICE CARD VISUALS: flag-inspired gradient panels ── */
+  .office-card-img { display: none !important; }
+
+  /* Sit above the img-wrap ::after tint so content is fully visible */
+  .office-card-visual {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%; overflow: hidden;
+  }
+  /* Ghana: green → blue → red (flag inspiration) */
+  .ocv-ghana  { background: linear-gradient(135deg, #00602b 0%, #1a4d9e 52%, #cc1616 100%); }
+  /* USA: stars & stripes — navy → crimson */
+  .ocv-usa    { background: linear-gradient(135deg, #00205b 0%, #003a8e 45%, #bf0a30 100%); }
+  /* Canada: maple red */
+  .ocv-canada { background: linear-gradient(135deg, #7a0000 0%, #cc0000 50%, #600000 100%); }
+  /* China: vermillion + gold warmth */
+  .ocv-china  { background: linear-gradient(135deg, #6a0000 0%, #cc1414 45%, #9a1800 100%); }
+
+  /* Gloss sheen on every office visual */
+  .office-card-visual::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(130deg, rgba(255,255,255,.13) 0%, transparent 48%);
+    pointer-events: none;
+  }
+  /* Decorative offset ring */
+  .office-card-visual::after {
+    content: '';
+    position: absolute; z-index: 0;
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.1);
+    top: -55px; left: -55px;
+    pointer-events: none;
+  }
+  /* Large watermark flag (bottom-right) */
+  .ocv-flag {
+    position: absolute; z-index: 1;
+    right: -8px; bottom: -14px;
+    font-size: 5.8rem; line-height: 1;
+    opacity: .28;
+    filter: drop-shadow(0 3px 12px rgba(0,0,0,.45));
+    pointer-events: none;
+  }
+  /* City pill label (top-left) */
+  .ocv-city-name {
+    position: absolute; z-index: 1;
+    left: 14px; top: 14px;
+    font-size: .48rem; font-weight: 900; letter-spacing: 2.2px;
+    text-transform: uppercase; color: rgba(255,255,255,.75);
+    padding: 3px 10px; border-radius: 100px;
+    background: rgba(0,0,0,.3);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── CTA DARK: car photo + branded gradient overlay ── */
+  .team-cta-dark::before {
+    background:
+      linear-gradient(135deg, rgba(5,16,40,.82) 0%, rgba(13,42,94,.70) 55%, rgba(100,10,10,.58) 100%),
+      radial-gradient(ellipse at 28% 50%, rgba(26,77,158,.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 42%, rgba(204,22,22,.18) 0%, transparent 52%) !important;
+  }
+
+  /* ── OFFICES SECTION: soft gradient background so cards pop ── */
+  .offices-section { background: linear-gradient(180deg, #f8fafc 0%, #edf2ff 100%) !important; }
+
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo/royx-drive-logo-white.svg" alt="ROYX DRIVE" class="nav-logo-icon" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">ROYX DRIVE</span>
+        <span class="nav-logo-sub">A ROYX LOGISTICS COMPANY</span>
+      </div>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu" id="navMenu" role="navigation">
+      <li><a href="index.html"         class="nav-link">Home</a></li>
+      <li><a href="inventory.html"     class="nav-link">Used Cars</a></li>
+      <li><a href="new-cars.html"      class="nav-link">New Cars</a></li>
+      <li><a href="special-order.html" class="nav-link">Special Order</a></li>
+      <li><a href="gallery.html"       class="nav-link">Gallery</a></li>
+      <li><a href="testimonials.html"  class="nav-link">Reviews</a></li>
+      <li><a href="team.html"          class="nav-link active">Our Team</a></li>
+      <li><a href="contact.html"       class="nav-link">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="team-hero page-header section-padding" data-page-key="team">
+  <div class="page-header-bg"></div>
+  <div class="team-hero-grid"></div>
+  <div class="container">
+    <div class="team-hero-content rxy-reveal">
+      <span class="eyebrow">Meet the Team</span>
+      <h1>The People Driving<br>Your <span>Vision</span> Forward</h1>
+      <p>Behind every car we deliver is a dedicated team of logistics specialists, customer advocates, and automobile experts who work tirelessly to make your import journey smooth, transparent, and stress-free.</p>
+      <div class="team-hero-ctas">
+        <button class="btn-chat" onclick="openChat()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+          Chat with RoxyAI
+        </button>
+        <a href="https://wa.me/233595213138" target="_blank" class="btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.845L0 24l6.29-1.497A11.936 11.936 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.77-.535-5.322-1.464l-.38-.228-3.739.89.939-3.63-.25-.394A9.942 9.942 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num" id="statCars">200+</div>
+          <div class="hero-stat-lbl">Cars Delivered</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-lbl">Source Countries</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">48hrs</div>
+          <div class="hero-stat-lbl">Avg Response Time</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-lbl">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- COMPANY TIMELINE -->
+<section class="timeline-section">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-header rxy-reveal" style="text-align:center;">
+      <div class="section-eyebrow">Our Journey</div>
+      <h2 class="section-title">Built on Trust, One Car at a Time</h2>
+      <p class="section-subtitle" style="max-width:530px;margin:0 auto;">From a bold idea in Accra to Ghana's most trusted vehicle import specialist — the milestones that shaped ROYX DRIVE.</p>
+    </div>
+    <div class="tl-track rxy-reveal">
+      <div class="tl-item">
+        <div class="tl-year">2021</div>
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-title">ROYX LOGISTICS Founded</div>
+          <div class="tl-desc">Established in Accra, Ghana with a mission to make quality imported vehicles accessible and transparent.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2022</div>
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-title">First USA Delivery</div>
+          <div class="tl-desc">Delivered our first vehicle from the United States — a clean title Toyota Camry — to a client in Kumasi.</div>
+        </div>
+      </div>
+      <div class="tl-item tl-milestone">
+        <div class="tl-year">2023</div>
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-title">50 Cars Delivered</div>
+          <div class="tl-desc">Hit the 50-car milestone and expanded sourcing to Canada with a dedicated partner network.</div>
+        </div>
+      </div>
+      <div class="tl-item tl-milestone">
+        <div class="tl-year">2024</div>
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-title">China Launch &amp; 200+ Cars</div>
+          <div class="tl-desc">Launched brand-new car imports from China (BYD, MG, Haval). Crossed 200 vehicles delivered nationwide.</div>
+        </div>
+      </div>
+      <div class="tl-item tl-active">
+        <div class="tl-year">2025</div>
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-title">ROYX DRIVE &amp; RoxyAI</div>
+          <div class="tl-desc">Rebranded as ROYX DRIVE. Launched our digital platform and AI assistant, serving clients 24/7.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026+</div>
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-title">West Africa Expansion</div>
+          <div class="tl-desc">Expanding our reach across West Africa. Your car, wherever you are. The story continues.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM MEMBERS -->
+<section class="team-section">
+  <div class="container">
+    <div class="section-header rxy-reveal" style="text-align:center;">
+      <div class="section-eyebrow">Our Team</div>
+      <h2 class="section-title">Real People. Real Expertise.</h2>
+      <p class="section-subtitle" style="max-width:560px;margin:0 auto;">Every member of the ROYX DRIVE team brings passion, expertise, and a commitment to making car imports seamless for every client.</p>
+    </div>
+    <div class="team-grid" id="teamGrid">
+      <!-- Populated by JS from Supabase; falls back to demo members below -->
+    </div>
+  </div>
+</section>
+
+
+<!-- TESLA-STYLE DUAL CTA – after team section -->
+<div class="tesla-cta-bar">
+  <div class="container">
+    <button class="tcta-btn" onclick="openChat()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+      Ask RoxyAI a Question
+    </button>
+    <div class="tcta-divider"></div>
+    <a href="https://wa.me/233595213138" target="_blank" class="tcta-btn tcta-wa">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.845L0 24l6.29-1.497A11.936 11.936 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.77-.535-5.322-1.464l-.38-.228-3.739.89.939-3.63-.25-.394A9.942 9.942 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp Our Team
+    </a>
+  </div>
+</div>
+
+<!-- HOW WE WORK -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-header rxy-reveal" style="text-align:center;">
+      <div class="section-eyebrow">Our Process</div>
+      <h2 class="section-title">From Search to Your Driveway</h2>
+      <p class="section-subtitle" style="max-width:540px;margin:0 auto;">A transparent, step-by-step process designed so you always know exactly where your car is.</p>
+    </div>
+    <div class="process-grid rxy-reveal">
+      <div class="process-step active">
+        <div class="process-step-img-wrap">
+          <div class="process-step-visual pv-consult" id="pvVis1"><div class="pv-video-wrap" id="pvWrap1"></div><div class="pv-shine"></div><div class="pv-deco-ring"></div><div class="pv-deco-blob"></div></div>
+          <div class="process-num">1</div>
+        </div>
+        <div class="process-step-body">
+          <div class="process-icon">🔍</div>
+          <div class="process-title">You Tell Us Your Dream</div>
+          <div class="process-desc">Share your preferred make, model, year, budget, and title type. We listen and source across USA, Canada, and China.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-img-wrap">
+          <div class="process-step-visual pv-inspect" id="pvVis2"><div class="pv-video-wrap" id="pvWrap2"></div><div class="pv-shine"></div><div class="pv-deco-ring"></div><div class="pv-deco-blob"></div></div>
+          <div class="process-num">2</div>
+        </div>
+        <div class="process-step-body">
+          <div class="process-icon">🔬</div>
+          <div class="process-title">We Inspect &amp; Report</div>
+          <div class="process-desc">Before any payment, you receive full photos, a video walkthrough, Carfax/inspection report, and a detailed condition summary.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-img-wrap">
+          <div class="process-step-visual pv-ship" id="pvVis3"><div class="pv-video-wrap" id="pvWrap3"></div><div class="pv-shine"></div><div class="pv-deco-ring"></div><div class="pv-deco-blob"></div></div>
+          <div class="process-num">3</div>
+        </div>
+        <div class="process-step-body">
+          <div class="process-icon">🚢</div>
+          <div class="process-title">We Ship &amp; Track</div>
+          <div class="process-desc">Once confirmed, we handle shipping, customs clearance, and keep you updated with tracking at every stage of the journey.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-img-wrap">
+          <div class="process-step-visual pv-keys" id="pvVis4"><div class="pv-video-wrap" id="pvWrap4"></div><div class="pv-shine"></div><div class="pv-deco-ring"></div><div class="pv-deco-blob"></div></div>
+          <div class="process-num">4</div>
+        </div>
+        <div class="process-step-body">
+          <div class="process-icon">🎉</div>
+          <div class="process-title">Keys in Your Hand</div>
+          <div class="process-desc">Your car arrives in Accra. We handle DVLA registration and deliver the car with all documentation. Your story begins.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR OFFICES / PRESENCE -->
+<section class="offices-section">
+  <div class="container">
+    <div class="section-header rxy-reveal" style="text-align:center;">
+      <div class="section-eyebrow">Our Presence</div>
+      <h2 class="section-title">Global Reach. Local Heart.</h2>
+      <p class="section-subtitle" style="max-width:540px;margin:0 auto;">We maintain trusted sourcing partnerships in the world's top automotive markets, delivering directly to Ghana.</p>
+    </div>
+    <div class="offices-grid rxy-reveal">
+      <div class="office-card office-hq">
+        <div class="office-card-img-wrap">
+          <div class="office-card-visual ocv-ghana"><span class="ocv-flag">🇬🇭</span><span class="ocv-city-name">Accra · Ghana</span></div>
+        </div>
+        <div class="office-card-header">
+          <div class="office-flag">🇬🇭</div>
+          <div>
+            <div class="office-country">Headquarters</div>
+            <div class="office-city">Accra, Ghana</div>
+          </div>
+        </div>
+        <div class="office-card-body">
+          Our main operations hub. This is where we manage customer relations, customs coordination, DVLA registration, and final vehicle delivery. We serve clients across all regions of Ghana.
+          <div class="office-hours">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            Mon – Sat &nbsp;|&nbsp; 8:00 AM – 7:00 PM GMT
+          </div>
+          <span class="office-tag">Main Operations</span>
+        </div>
+      </div>
+      <div class="office-card">
+        <div class="office-card-img-wrap">
+          <div class="office-card-visual ocv-usa"><span class="ocv-flag">🇺🇸</span><span class="ocv-city-name">Texas · USA</span></div>
+        </div>
+        <div class="office-card-header">
+          <div class="office-flag">🇺🇸</div>
+          <div>
+            <div class="office-country">Sourcing Hub</div>
+            <div class="office-city">Texas &amp; Georgia, USA</div>
+          </div>
+        </div>
+        <div class="office-card-body">
+          Our primary USA sourcing region. We work with trusted auction partners and independent dealers across Texas, Georgia, and California to source clean title and certified pre-owned vehicles.
+          <span class="office-tag">Used Cars | New</span>
+        </div>
+      </div>
+      <div class="office-card">
+        <div class="office-card-img-wrap">
+          <div class="office-card-visual ocv-canada"><span class="ocv-flag">🇨🇦</span><span class="ocv-city-name">Ontario · Canada</span></div>
+        </div>
+        <div class="office-card-header">
+          <div class="office-flag">🇨🇦</div>
+          <div>
+            <div class="office-country">Sourcing Partner</div>
+            <div class="office-city">Ontario, Canada</div>
+          </div>
+        </div>
+        <div class="office-card-body">
+          Our Canadian sourcing network specialises in low-mileage clean title vehicles. Canada's colder climate often means less rust and better-maintained cars at competitive prices.
+          <span class="office-tag">Used Cars</span>
+        </div>
+      </div>
+      <div class="office-card">
+        <div class="office-card-img-wrap">
+          <div class="office-card-visual ocv-china"><span class="ocv-flag">🇨🇳</span><span class="ocv-city-name">Shanghai · China</span></div>
+        </div>
+        <div class="office-card-header">
+          <div class="office-flag">🇨🇳</div>
+          <div>
+            <div class="office-country">New Cars Partner</div>
+            <div class="office-city">Guangdong &amp; Shanghai</div>
+          </div>
+        </div>
+        <div class="office-card-body">
+          Our China partnerships give us direct access to factory-fresh vehicles including BYD, Chery, MG, Haval, and more. New cars from China at prices 20–35% below European import rates.
+          <span class="office-tag">Brand New | EV</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESLA-STYLE DUAL CTA – after offices section -->
+<div class="tesla-cta-bar">
+  <div class="container">
+    <a href="special-order.html" class="tcta-btn tcta-order">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Start a Special Order
+    </a>
+    <div class="tcta-divider"></div>
+    <a href="https://wa.me/233595213138" target="_blank" class="tcta-btn tcta-wa">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.845L0 24l6.29-1.497A11.936 11.936 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.77-.535-5.322-1.464l-.38-.228-3.739.89.939-3.63-.25-.394A9.942 9.942 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Talk to Our Team
+    </a>
+  </div>
+</div>
+
+<!-- AI CHAT PROMO -->
+<section class="ai-promo">
+  <div class="container">
+    <div class="ai-promo-inner">
+      <div class="ai-promo-text rxy-reveal">
+        <div class="eyebrow" style="background:rgba(204,22,22,.2);border:1px solid rgba(204,22,22,.35);">AI Assistant</div>
+        <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Instant Answers, 24 Hours a Day</h2>
+        <p>RoxyAI is our intelligent assistant that knows everything about car importing to Ghana. Ask any question — from delivery timelines to customs processes — and get an instant, accurate answer.</p>
+        <p>When you're ready to speak to a human, RoxyAI connects you directly to our team and sends them a full summary of your conversation so you never have to repeat yourself.</p>
+        <ul class="ai-features">
+          <li>Answers 30+ common car import questions instantly</li>
+          <li>Explains clean title vs. salvage, costs, timelines</li>
+          <li>Connects you to the team with full conversation context</li>
+          <li>Available 24/7 — no waiting, no hold music</li>
+        </ul>
+        <button class="btn-open-chat" onclick="openChat()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+          Start Chatting Now
+        </button>
+      </div>
+      <div class="rxy-reveal" style="animation-delay:.2s;">
+        <div class="ai-chat-preview">
+          <div class="acp-header">
+            <div class="acp-avatar">RX</div>
+            <div>
+              <div class="acp-name">RoxyAI</div>
+              <div class="acp-status"><span class="acp-dot"></span> Online — ROYX DRIVE</div>
+            </div>
+          </div>
+          <div class="acp-messages">
+            <div class="acp-msg bot">Hello! I'm RoxyAI 👋 How can I help you import your dream car today?</div>
+            <div class="acp-msg user">How long does shipping from USA take?</div>
+            <div class="acp-typing">
+              <div class="acp-dot-t"></div>
+              <div class="acp-dot-t"></div>
+              <div class="acp-dot-t"></div>
+            </div>
+          </div>
+          <div class="acp-input">
+            <input type="text" placeholder="Ask anything about car imports..." />
+            <button>&#10148;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT THE TEAM CTA -->
+<section class="team-cta-dark">
+  <div class="container" style="text-align:center;">
+    <div class="rxy-reveal">
+      <div class="section-eyebrow">Ready to Start?</div>
+      <h2 class="section-title" style="margin-bottom:16px;">Let's Find Your Perfect Car</h2>
+      <p class="cta-lead" style="max-width:520px;margin:0 auto 36px;font-size:1rem;line-height:1.7;">Whether you know exactly what you want or need guidance, our team is ready to help. Reach us on WhatsApp, email, or right here through RoxyAI.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/233595213138" target="_blank" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:9px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.845L0 24l6.29-1.497A11.936 11.936 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.77-.535-5.322-1.464l-.38-.228-3.739.89.939-3.63-.25-.394A9.942 9.942 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="contact.html" class="btn btn-secondary">Send Us a Message</a>
+        <a href="inventory.html" class="btn btn-secondary">Browse Available Cars</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <img src="assets/logo/royx-drive-logo-white.svg" alt="ROYX DRIVE" class="footer-logo-icon" />
+          <div class="footer-logo-text">
+            <span class="footer-logo-name">ROYX DRIVE</span>
+            <span class="footer-logo-sub">A ROYX LOGISTICS COMPANY</span>
+          </div>
+        </div>
+        <p>A forward-thinking automobile logistics &amp; dealership company built to simplify how Africans acquire world-class vehicles. Sourcing from USA, Canada &amp; China.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/233595213138" target="_blank" class="f-soc" title="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.845L0 24l6.29-1.497A11.936 11.936 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.77-.535-5.322-1.464l-.38-.228-3.739.89.939-3.63-.25-.394A9.942 9.942 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="inventory.html">Used Cars</a></li>
+          <li><a href="new-cars.html">New Cars (China)</a></li>
+          <li><a href="special-order.html">Special Order</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="testimonials.html">Customer Reviews</a></li>
+          <li><a href="team.html">Our Team</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="inventory.html">Used Car Import (USA/Canada)</a></li>
+          <li><a href="new-cars.html">New Car Import (China)</a></li>
+          <li><a href="special-order.html">Special Order Service</a></li>
+          <li><a href="#">Customs Clearance</a></li>
+          <li><a href="#">DVLA Registration</a></li>
+          <li><a href="#">Vehicle Inspection</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><a href="https://wa.me/233595213138" target="_blank">&#128241; +233 595 213 138</a></li>
+          <li><a href="mailto:royxlogistics@gmail.com">&#9993; royxlogistics@gmail.com</a></li>
+          <li><a href="#">&#128205; Accra, Ghana</a></li>
+          <li style="color:rgba(255,255,255,.45);font-size:.8rem;margin-top:8px;">Mon – Sat: 8am – 7pm GMT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ROYX DRIVE — A ROYX LOGISTICS COMPANY. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ FLOATING CHAT BUBBLE ═══ -->
+<button class="rxy-chat-bubble" id="chatBubble" onclick="toggleChat()" title="Chat with RoxyAI" aria-label="Open chat">
+  <span class="chat-unread" id="chatUnread">1</span>
+  <span class="icon-chat">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+  </span>
+  <span class="icon-close" style="position:absolute;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M18 6 6 18M6 6l12 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </span>
+</button>
+
+<!-- ═══ CHAT PANEL ═══ -->
+<div class="rxy-chat-panel" id="chatPanel">
+  <div class="rcp-header">
+    <div class="rcp-avatar-wrap">
+      <div class="rcp-avatar">RX</div>
+      <div class="rcp-online"></div>
+    </div>
+    <div class="rcp-info">
+      <div class="rcp-name">RoxyAI</div>
+      <div class="rcp-subtitle">ROYX DRIVE Virtual Assistant</div>
+    </div>
+    <button class="rcp-close" onclick="toggleChat()">&#215;</button>
+  </div>
+
+  <div class="rcp-messages" id="rcpMessages"></div>
+
+  <div class="rcp-quick-replies" id="rcpQuickReplies"></div>
+
+  <div class="rcp-input-wrap">
+    <textarea class="rcp-input" id="rcpInput" placeholder="Ask anything about car imports..." rows="1"></textarea>
+    <button class="rcp-send" id="rcpSendBtn" onclick="sendUserMsg()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M22 2L11 13M22 2 15 22 11 13 2 9l20-7z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/main.js"></script>
+<script>
+// ─── SUPABASE CONFIG (active project — matches supabase-config.js) ──────
+var SUPA_URL  = 'https://zsixwqrvdupgkiqazdkc.supabase.co';
+var SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzaXh3cXJ2ZHVwZ2tpcWF6ZGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxMDczNjQsImV4cCI6MjA5OTY4MzM2NH0.BWaKwf7op_6l-MDIvBZgR4zgv_rNQN1I4rV4OWzy47g';
+
+// ─── REVEAL OBSERVER — makes all rxy-reveal elements visible on this page ─
+(function() {
+  function initReveal() {
+    var els = document.querySelectorAll('.rxy-reveal');
+    if (!els.length) return;
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('rxy-visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+    els.forEach(function(el) { obs.observe(el); });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReveal);
+  } else {
+    initReveal();
+  }
+})();
+// --- PROCESS CARD VIDEOS: loads YouTube URLs from Supabase site_videos table ---
+function extractYtId(url) {
+  if (!url) return null;
+  var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|watch\?v=|watch\?.+&v=))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function injectYtIframe(wrapId, ytId) {
+  var wrap = document.getElementById(wrapId);
+  if (!wrap || !ytId) return;
+  wrap.innerHTML = '<iframe src="https://www.youtube.com/embed/' + ytId
+    + '?autoplay=1&mute=1&loop=1&playlist=' + ytId
+    + '&controls=0&rel=0&iv_load_policy=3&modestbranding=1" '
+    + 'allow="autoplay;encrypted-media" allowfullscreen></iframe>';
+}
+function loadProcessVideos() {
+  Promise.resolve(fetch(SUPA_URL + '/rest/v1/site_videos?select=section_key,youtube_url&active=eq.true', {
+    headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON }
+  })).then(function(r){ return r.json(); }).then(function(data) {
+    if (!data || !Array.isArray(data)) return;
+    var map = { process_1:'pvWrap1', process_2:'pvWrap2', process_3:'pvWrap3', process_4:'pvWrap4' };
+    data.forEach(function(v) {
+      var ytId = extractYtId(v.youtube_url);
+      var wId  = map[v.section_key];
+      if (ytId && wId) injectYtIframe(wId, ytId);
+    });
+  }).catch(function(){ /* silent fail - CSS gradients remain */ });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', loadProcessVideos);
+} else { loadProcessVideos(); }
+
+// ─── TEAM HERO BACKGROUND IMAGE (reads from site_videos table) ────────────
+(function() {
+  function applyTeamHeroBg(url) {
+    if (!url) return;
+    var bg = document.querySelector('.team-hero .page-header-bg');
+    if (!bg) return;
+    var img = new Image();
+    img.onload = function() {
+      bg.style.backgroundImage = "url('" + url.replace(/'/g, "\\'") + "')";
+      bg.classList.add('ph-loaded');
+    };
+    img.src = url;
+  }
+  Promise.resolve(fetch(SUPA_URL + '/rest/v1/site_videos?select=youtube_url&section_key=eq.team_hero_img&limit=1', {
+    headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON }
+  })).then(function(r){ return r.json(); }).then(function(data) {
+    if (Array.isArray(data) && data.length && data[0].youtube_url) applyTeamHeroBg(data[0].youtube_url);
+  }).catch(function(){});
+})();
+
+
+function renderTeam(members) {
+  var grid = document.getElementById('teamGrid');
+  if (!grid) return;
+  grid.innerHTML = members.map(function(m, i) {
+    var bgColor  = m.color   || '#0d2a5e';
+    var accColor = m.accent  || m.color || '#cc1616';
+    var inits    = m.initials || (m.name||'').split(' ').map(function(n){return n[0];}).join('').toUpperCase().slice(0,2);
+
+    var photoSection;
+    if (m.photo_url) {
+      photoSection = '<img src="' + m.photo_url + '" alt="' + m.name + '" />';
+    } else {
+      photoSection =
+        '<div class="team-avatar" style="background:linear-gradient(145deg,' + bgColor + ' 0%,#051028 100%)">'
+          + '<div class="team-avatar-deco"><span></span><span></span><span></span></div>'
+          + '<div class="team-initials">' + inits + '</div>'
+          + '<div class="team-brand-badge">ROYX DRIVE</div>'
+        + '</div>';
+    }
+
+    return '<div class="team-card" style="--tc-accent:' + accColor + '">'
+      + '<style>.team-card:nth-child(' + (i+1) + ')::before{background:' + accColor + ';}.team-card:nth-child(' + (i+1) + ') .team-card-role{color:' + accColor + ';}</style>'
+      + '<div class="team-card-photo">' + photoSection + '</div>'
+      + '<div class="team-card-body">'
+      + '<div class="team-card-name">' + (m.name||'') + '</div>'
+      + '<div class="team-card-role">' + (m.role||'') + '</div>'
+      + '<div class="team-divider"></div>'
+      + '<div class="team-card-bio">' + (m.bio||'') + '</div>'
+      + '</div></div>';
+  }).join('');
+}
+
+// Load from Supabase, fall back to demo
+(function loadTeam() {
+  var url = SUPA_URL + '/rest/v1/team_members?select=name,role,bio,photo_url,color,initials&active=eq.true&order=sort_order.asc,id.asc';
+  Promise.resolve(fetch(url, { headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON } }))
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      renderTeam(data && data.length ? data : []);
+    })
+    .catch(function() { renderTeam([]); });
+})();
+
+// ─── CHAT ENGINE ──────────────────────────────────────────────────────────
+var chatHistory = [];
+var chatOpen = false;
+var unreadShown = true;
+
+var BOT_RESPONSES = [
+  { p: ['hello','hi','hey','good morning','good afternoon','good evening','greetings'],
+    r: 'Hello! Welcome to ROYX DRIVE 👋\n\nI\'m RoxyAI, your car import assistant. I can answer questions about shipping timelines, costs, titles, customs, and more.\n\nWhat would you like to know?' },
+  { p: ['how long','delivery time','shipping time','how many days','how many weeks','when will','arrives'],
+    r: 'Delivery timelines from order to Accra port:\n\n🇺🇸 **USA/Canada** — 45–75 days\n🇨🇳 **China (new cars)** — 35–55 days\n\nThis includes sourcing, inspection, shipping, and Ghana customs clearance. Once your car clears the port, we notify you immediately and arrange final delivery.' },
+  { p: ['how much','price','cost','fee','rate','charge','budget','expensive','cheap','affordable'],
+    r: 'Our pricing depends on the vehicle and origin country.\n\nAs a rough guide:\n• **Used from USA/Canada** — Car price + approx $1,500–$3,000 for shipping & logistics\n• **New from China** — Often 20–35% below local dealer prices\n\nTell us the make, model, year, and your budget, and we\'ll give you a full transparent breakdown — no hidden fees.' },
+  { p: ['clean title','salvage','rebuilt','difference between'],
+    r: 'Great question!\n\n✅ **Clean Title** — Never been written off. Full value, easy to insure, straightforward for DVLA. Premium price.\n\n🔧 **Salvage/Rebuilt** — Was written off, professionally repaired. Typically 20–35% cheaper. We provide full inspection reports and documentation for these.\n\nBoth are legitimate options. Many of our clients choose salvage rebuilt for a premium car at a lower price.' },
+  { p: ['inspect','photos','video','condition report','see the car','carfax'],
+    r: 'Absolutely — we share full documentation before any payment:\n\n📸 High-res exterior & interior photos\n🎥 Video of the running engine\n📋 Carfax / accident history report (USA/Canada cars)\n🔍 Independent mechanical inspection\n\nYou confirm everything before you transfer a single pesewa. No surprises.' },
+  { p: ['payment','pay','deposit','transfer','how do i pay'],
+    r: 'Our payment process:\n\n1. We find your ideal car and send full documentation\n2. You review and confirm\n3. You pay a deposit to secure the vehicle\n4. We ship and handle customs\n5. Final balance before delivery\n\nWe accept local and international bank transfers. All transactions are documented and receipted.' },
+  { p: ['track','tracking','where is my','status','shipment update'],
+    r: 'Yes! Once your car is on the vessel:\n\n📦 We provide the shipping line tracking number\n📅 Estimated port arrival date\n📱 Regular WhatsApp updates throughout the journey\n\nYou will never be left wondering where your car is.' },
+  { p: ['dvla','registration','number plates','customs clearance','documents'],
+    r: 'We handle the complete Ghana customs clearance process and can assist with DVLA registration. Once your car arrives at the Accra port, our team manages all the paperwork.\n\nYou receive your Ghana number plates and full documentation — ready to drive.' },
+  { p: ['warranty','guarantee','after sale','support after','problem with','fault'],
+    r: 'We stand behind every car we deliver:\n\n• Pre-shipment inspection guarantee\n• Full documentation provided for all vehicles\n• Post-delivery support via WhatsApp\n• For new Chinese cars, manufacturer warranty applies\n\nWe\'re here long after delivery — your satisfaction is our reputation.' },
+  { p: ['special order','specific car','custom order','i want a specific','particular model','can you find'],
+    r: 'Yes! Our Special Order service is exactly for this.\n\nTell us:\n• Make, model, and year\n• Preferred colour and specifications\n• Your budget\n\nWe\'ll source it from USA, Canada, or China and give you a full quote within 48 hours. Visit our Special Order page to get started.' },
+  { p: ['location','office','address','where are you','accra','ghana','kumasi','takoradi'],
+    r: 'Our main operations are based in **Accra, Ghana**, with sourcing partners in:\n\n🇺🇸 Texas & Georgia, USA\n🇨🇦 Ontario, Canada\n🇨🇳 Guangdong & Shanghai, China\n\nWe currently operate online and by appointment. Contact us on WhatsApp to arrange a meeting.' },
+  { p: ['whatsapp','phone number','call','contact number','how to reach'],
+    r: 'You can reach us directly on WhatsApp:\n\n📱 **+233 595 213 138**\n\nOur team responds within 1–2 hours during business hours (Mon–Sat, 8am–7pm GMT).\n\nYou can also email us at royxlogistics@gmail.com or fill in our Contact page form.' },
+  { p: ['legitimate','legit','real','trust','scam','safe','reliable','proof'],
+    r: 'We completely understand — the car import space has bad actors. Here\'s why ROYX DRIVE is different:\n\n✅ Full Carfax & inspection reports before any payment\n✅ Shipping tracking numbers provided\n✅ Real customer reviews on our Reviews page\n✅ Physical presence in Accra, Ghana\n✅ Receipts for every transaction\n\nFeel free to chat with our team directly — we have nothing to hide.' },
+  { p: ['available cars','inventory','stock','what cars','which cars','what do you have'],
+    r: 'Our inventory changes regularly as we source new vehicles. You can see all currently available cars on our Inventory page.\n\nWe also take Special Orders — so if you have a specific car in mind, just tell us the make, model, and year and we\'ll find it for you.\n\nWhat type of car are you looking for?' },
+  { p: ['new car','byd','chery','mg','haval','electric','ev','china car'],
+    r: 'New cars from China are one of our most popular services!\n\nWe regularly source:\n🚗 **BYD** Seal, Atto 3, Han — Excellent EVs\n🚙 **Chery, Haval, MG** — Quality SUVs & sedans\n🚘 **Toyota & Honda** — From Chinese factories\n\nNew China cars typically arrive 20–35% below European or local dealer prices. Very strong value. Interested?' },
+  { p: ['finance','loan','hire purchase','installment','monthly payment'],
+    r: 'We don\'t currently offer direct financing, but we work across different budget ranges:\n\n• Clean title premium vehicles\n• Budget-friendly salvage rebuilt cars\n• Brand new Chinese vehicles at competitive prices\n\nTell us your budget and we\'ll show you the best options available. No pressure.' },
+  { p: ['thank','thanks','thank you','ok','okay','great','perfect','wonderful','appreciate'],
+    r: 'You\'re very welcome! 😊\n\nIf you\'re ready to start your car search or have more questions, I\'m here. You can also reach our team directly on WhatsApp at +233 595 213 138.' },
+  { p: ['human','person','agent','speak to someone','talk to a person','real person','your team','staff member'],
+    r: null, escalate: true }
+];
+
+var INITIAL_QUICK_REPLIES = [
+  'How long does shipping take?',
+  'How much does it cost?',
+  'Do you handle DVLA?',
+  'Are you legitimate?'
+];
+
+function formatTime() {
+  var d = new Date();
+  return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+
+function scrollToBottom() {
+  var m = document.getElementById('rcpMessages');
+  if (m) setTimeout(function() { m.scrollTop = m.scrollHeight; }, 50);
+}
+
+function appendMsg(role, text, escalate) {
+  var msgs = document.getElementById('rcpMessages');
+  if (!msgs) return;
+  var wrapper = document.createElement('div');
+  wrapper.className = 'rcp-msg ' + role;
+
+  if (role === 'bot') {
+    var av = '<div class="rcp-msg-avatar">RX</div>';
+    var bubble = '<div><div class="rcp-msg-bubble">' + text.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>') + '</div><div class="rcp-msg-time">' + formatTime() + '</div></div>';
+    wrapper.innerHTML = av + bubble;
+  } else {
+    wrapper.innerHTML = '<div><div class="rcp-msg-bubble">' + text + '</div><div class="rcp-msg-time">' + formatTime() + '</div></div>';
+  }
+  msgs.appendChild(wrapper);
+
+  if (escalate) {
+    var escCard = document.createElement('div');
+    escCard.className = 'escalation-card';
+    var convoText = chatHistory.map(function(m) { return (m.role==='user'?'Customer':'RoxyAI') + ': ' + m.text; }).join('\n');
+    var waMsg = encodeURIComponent('Hello ROYX DRIVE! I was chatting with RoxyAI and need to speak with your team.\n\n--- Conversation Summary ---\n' + convoText.slice(-600));
+    var emailBody = encodeURIComponent('Hello ROYX DRIVE Team,\n\nI was chatting with RoxyAI and would like to speak with someone.\n\n--- Chat History ---\n' + convoText);
+    escCard.innerHTML = '<div class="esc-title">&#128101; Connecting You to Our Team</div>'
+      + '<div class="esc-body">I\'m sending your conversation to our team so they can help you right away — no repeating yourself.</div>'
+      + '<div class="esc-btns">'
+      + '<a class="esc-btn esc-wa" href="https://wa.me/233595213138?text=' + waMsg + '" target="_blank">&#128241; WhatsApp</a>'
+      + '<a class="esc-btn esc-email" href="mailto:royxlogistics@gmail.com?subject=Customer Chat Enquiry&body=' + emailBody + '">&#9993; Email Team</a>'
+      + '</div>';
+    msgs.appendChild(escCard);
+  }
+
+  scrollToBottom();
+}
+
+function showTyping(cb) {
+  var msgs = document.getElementById('rcpMessages');
+  var t = document.createElement('div');
+  t.className = 'rcp-msg bot';
+  t.id = 'typingIndicator';
+  t.innerHTML = '<div class="rcp-msg-avatar">RX</div><div class="rcp-typing"><div class="rcp-t-dot"></div><div class="rcp-t-dot"></div><div class="rcp-t-dot"></div></div>';
+  msgs.appendChild(t);
+  scrollToBottom();
+  setTimeout(function() {
+    var ti = document.getElementById('typingIndicator');
+    if (ti) ti.remove();
+    cb();
+  }, 1100 + Math.random() * 500);
+}
+
+function showQuickReplies(replies) {
+  var qr = document.getElementById('rcpQuickReplies');
+  if (!qr) return;
+  qr.innerHTML = '';
+  (replies || []).forEach(function(label) {
+    var btn = document.createElement('button');
+    btn.className = 'rcp-qr';
+    btn.textContent = label;
+    btn.onclick = function() { processUserInput(label); };
+    qr.appendChild(btn);
+  });
+}
+
+function getBotResponse(input) {
+  var lower = input.toLowerCase();
+  for (var i = 0; i < BOT_RESPONSES.length; i++) {
+    var item = BOT_RESPONSES[i];
+    for (var j = 0; j < item.p.length; j++) {
+      if (lower.indexOf(item.p[j]) >= 0) {
+        return item;
+      }
+    }
+  }
+  return null;
+}
+
+function processUserInput(text) {
+  if (!text.trim()) return;
+  var qr = document.getElementById('rcpQuickReplies');
+  if (qr) qr.innerHTML = '';
+
+  chatHistory.push({ role: 'user', text: text });
+  appendMsg('user', text);
+
+  showTyping(function() {
+    var match = getBotResponse(text);
+    if (match) {
+      if (match.escalate) {
+        var escalateMsg = 'Of course! I\'ll connect you with our team right now.\n\nI\'m preparing a summary of our conversation so they can help you without starting from scratch.';
+        chatHistory.push({ role: 'bot', text: escalateMsg });
+        appendMsg('bot', escalateMsg, true);
+      } else {
+        chatHistory.push({ role: 'bot', text: match.r });
+        appendMsg('bot', match.r);
+        showQuickReplies(['Tell me more', 'How much does it cost?', 'Speak to a person']);
+      }
+    } else {
+      var fallback = 'That\'s a great question! I want to make sure you get the right answer.\n\nFor this one, let me connect you directly with our team — they\'ll have the exact details you need.';
+      chatHistory.push({ role: 'bot', text: fallback });
+      appendMsg('bot', fallback, true);
+    }
+  });
+
+  var inp = document.getElementById('rcpInput');
+  if (inp) { inp.value = ''; inp.style.height = 'auto'; }
+}
+
+function sendUserMsg() {
+  var inp = document.getElementById('rcpInput');
+  if (inp && inp.value.trim()) processUserInput(inp.value.trim());
+}
+
+function openChat() {
+  var panel = document.getElementById('chatPanel');
+  var bubble = document.getElementById('chatBubble');
+  var unread = document.getElementById('chatUnread');
+  if (!chatOpen) {
+    chatOpen = true;
+    if (panel) { panel.style.display = 'flex'; setTimeout(function() { panel.classList.add('open'); }, 10); }
+    if (bubble) bubble.classList.add('open');
+    if (unread) unread.style.display = 'none';
+    // Send welcome message if first time
+    if (chatHistory.length === 0) {
+      showTyping(function() {
+        var welcome = 'Hello! Welcome to ROYX DRIVE 👋\n\nI\'m RoxyAI, your car import assistant. Ask me anything about sourcing, shipping, costs, or customs — I\'m here to help 24/7.\n\nWhat would you like to know?';
+        chatHistory.push({ role: 'bot', text: welcome });
+        appendMsg('bot', welcome);
+        showQuickReplies(INITIAL_QUICK_REPLIES);
+      });
+    }
+  }
+}
+
+function closeChat() {
+  var panel = document.getElementById('chatPanel');
+  var bubble = document.getElementById('chatBubble');
+  chatOpen = false;
+  if (panel) { panel.classList.remove('open'); setTimeout(function() { panel.style.display = 'none'; }, 300); }
+  if (bubble) bubble.classList.remove('open');
+}
+
+function toggleChat() {
+  if (chatOpen) closeChat(); else openChat();
+}
+
+// Enter key to send
+var inp = document.getElementById('rcpInput');
+if (inp) {
+  inp.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendUserMsg(); }
+  });
+  inp.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+  });
+}
+</script>
+</body>
+</html>

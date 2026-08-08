@@ -44,6 +44,7 @@
         <li><a href="special-order.html"   class="nav-link">Special Order</a></li>
         <li><a href="gallery.html"         class="nav-link">Gallery</a></li>
         <li><a href="testimonials.html"    class="nav-link">Reviews</a></li>
+        <li><a href="team.html"          class="nav-link">Our Team</a></li>
         <li><a href="index.html#about"     class="nav-link">About Us</a></li>
         <li><a href="contact.html"         class="nav-link">Contact</a></li>
       </ul>
@@ -379,32 +380,35 @@
        ============================================================ */
     if (!carId) {
       showNotFound();
-    } else {
-      function findAndLoad(cars) {
-        const car = (cars || []).find(c => c.id === carId);
-        if (car) loadCar(car);
-      }
-
-      if (window.FIREBASE_READY) {
-        // Try inventory first, then new_cars
-        window.RoyxDB.ref('inventory/' + carId).once('value', snap => {
-          if (snap.exists()) { loadCar(snap.val()); }
-          else {
-            window.RoyxDB.ref('new_cars/' + carId).once('value', snap2 => {
-              if (snap2.exists()) { loadCar(snap2.val()); }
-              else { showNotFound(); }
-            });
+    } else if (window.SUPABASE_READY) {
+      var table = carType === 'new' ? 'new_cars' : 'inventory';
+      window.RoyxSB.from(table).select('*').eq('id', carId).single()
+        .then(function(res) {
+          if (res.data) {
+            var row = res.data;
+            var img = row.images;
+            row.images = Array.isArray(img) ? img : (img ? [img] : []);
+            row.dateAdded = row.date_added;
+            loadCar(row);
+          } else {
+            // Try the other table
+            var other = table === 'inventory' ? 'new_cars' : 'inventory';
+            window.RoyxSB.from(other).select('*').eq('id', carId).single()
+              .then(function(res2) {
+                if (res2.data) {
+                  var row2 = res2.data;
+                  var img2 = row2.images;
+                  row2.images = Array.isArray(img2) ? img2 : (img2 ? [img2] : []);
+                  row2.dateAdded = row2.date_added;
+                  loadCar(row2);
+                } else {
+                  showNotFound();
+                }
+              });
           }
         });
-      } else {
-        // localStorage fallback
-        try {
-          const inv  = JSON.parse(localStorage.getItem('royx_inventory') || '[]');
-          const newC = JSON.parse(localStorage.getItem('royx_new_cars')  || '[]');
-          const car  = [...inv, ...newC].find(c => c.id === carId);
-          if (car) loadCar(car); else showNotFound();
-        } catch { showNotFound(); }
-      }
+    } else {
+      showNotFound();
     }
 
     /* Back to top */

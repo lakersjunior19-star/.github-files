@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 <style>
   a.nav-logo { display:flex; align-items:center; gap:9px; text-decoration:none; flex-shrink:0; }
   .nav-logo-icon { height:40px; width:auto; flex-shrink:0; }
@@ -25,7 +25,7 @@
 </head>
 <body>
 
-  <nav class="navbar solid" id="navbar">
+  <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-logo">
         <img src="assets/logo/royx-drive-logo-white.svg" alt="ROYX DRIVE" class="nav-logo-icon" />
@@ -42,6 +42,7 @@
         <li><a href="special-order.html" class="nav-link">Special Order</a></li>
         <li><a href="gallery.html"       class="nav-link">Gallery</a></li>
         <li><a href="testimonials.html"  class="nav-link">Reviews</a></li>
+        <li><a href="team.html"          class="nav-link">Our Team</a></li>
         <li><a href="index.html#about"   class="nav-link">About Us</a></li>
         <li><a href="contact.html"       class="nav-link">Contact</a></li>
         <li><a href="special-order.html" class="nav-link nav-cta">Get Your Car</a></li>
@@ -50,9 +51,11 @@
   </nav>
 
   <!-- PAGE HEADER -->
-  <div class="page-header">
+  <div class="page-header" data-page-key="new-cars" style="min-height:680px;padding:160px 0 140px;">
     <div class="page-header-bg"></div>
+    <div class="page-header-glow"></div>
     <div class="container page-header-content">
+      <div class="ph-badge"><div class="ph-badge-dot"></div>ROYX DRIVE — New Cars</div>
       <div class="breadcrumb">
         <a href="index.html">Home</a>
         <span class="breadcrumb-sep">›</span>
@@ -216,7 +219,7 @@
     </div>
     <div class="container">
       <div class="footer-bottom">
-        <p>&copy; 2025 ROYX DRIVE. All rights reserved.</p>
+        <p>&copy; 2026 ROYX DRIVE. All rights reserved.</p>
         <div class="footer-bottom-links">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>
