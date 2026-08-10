@@ -1307,6 +1307,13 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   }
   .nav-menu.open { opacity: 1; pointer-events: all; }
   .nav-link { font-size: 1.1rem; padding: 13px 20px; width: 100%; }
+  /* Force white text in open mobile menu regardless of navbar scroll state */
+  .nav-menu.open .nav-link,
+  .navbar.scrolled .nav-menu.open .nav-link,
+  .navbar.solid .nav-menu.open .nav-link { color: #fff; }
+  .nav-menu.open .nav-link:hover,
+  .nav-menu.open .nav-link.active { color: #fff; background: rgba(255,255,255,.12); }
+  .nav-menu.open .nav-link.nav-cta { background: var(--red); color: #fff; }
   .nav-toggle { display: flex; }
   .hero-content { padding-top: 110px; padding-bottom: 70px; }
   .hero-stats   { gap: 28px; }
