@@ -757,7 +757,15 @@
             </div>
           </div>
           <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Media URL (Photo or Video)</label>
+            <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Photo Upload</label>
+            <div id="csUploadZone" onclick="document.getElementById('csFileInput').click()" ondragover="event.preventDefault()" ondrop="event.preventDefault();csUploadFile(event.dataTransfer.files[0])" style="border:2px dashed #c7d9f7;border-radius:10px;padding:18px;text-align:center;cursor:pointer;background:#f8faff;transition:all .2s;">
+              <input id="csFileInput" type="file" accept="image/*" style="display:none;" onchange="csUploadFile(this.files[0])" />
+              <div id="csUploadIcon" style="font-size:1.8rem;margin-bottom:6px;">📷</div>
+              <div id="csUploadText" style="font-size:.78rem;color:#64748b;">Click to upload a photo from your device</div>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:5px;">Or paste image / video URL</label>
             <input type="url" id="csNewUrl" placeholder="https://..." style="width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.88rem;box-sizing:border-box;" />
           </div>
           <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;">
@@ -1315,6 +1323,38 @@ const HeroVideo = (function () {
         '</div>' +
       '</div>';
     }).join('');
+  }
+
+  function csUploadFile(file) {
+    if (!file) return;
+    var icon  = document.getElementById('csUploadIcon');
+    var label = document.getElementById('csUploadText');
+    var zone  = document.getElementById('csUploadZone');
+    if (icon)  icon.textContent = '⏳';
+    if (label) label.textContent = 'Processing ' + file.name + '…';
+    if (zone)  { zone.style.borderColor = '#1a4d9e'; zone.style.background = '#eff6ff'; }
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var maxW = 1200, w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        var urlInput = document.getElementById('csNewUrl');
+        if (urlInput) urlInput.value = dataUrl;
+        var typeSelect = document.getElementById('csNewType');
+        if (typeSelect) typeSelect.value = 'image';
+        if (icon)  icon.innerHTML = '<img src="' + dataUrl + '" style="height:52px;width:auto;border-radius:6px;object-fit:cover;" />';
+        if (label) label.textContent = '✅ Photo ready — fill in the details and click Add Story.';
+        if (zone)  { zone.style.borderColor = '#22c55e'; zone.style.background = '#f0fdf4'; }
+      };
+      img.onerror = function() { if (label) label.textContent = '❌ Invalid image. Try another file.'; };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
   }
 
   function addCustomerStory() {

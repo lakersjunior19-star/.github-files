@@ -347,9 +347,9 @@
        ============================================================ */
         .cs-section { padding: 90px 0; background: #f8fafc; }
     .cs-header { text-align: center; margin-bottom: 56px; }
-    .cs-eyebrow { display:inline-block;background:rgba(204,22,22,.1);color:#cc1616;font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:100px;margin-bottom:14px; }
-    .cs-header h2 { font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:900;color:#0d2a5e;margin-bottom:12px; }
-    .cs-header p  { color:#64748b;max-width:520px;margin:0 auto;font-size:.95rem;line-height:1.7; }
+    .cs-eyebrow { display:inline-block;background:rgba(26,77,158,.09);color:#1a4d9e;font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:100px;margin-bottom:14px; }
+    .cs-header h2 { font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:900;color:#111827;margin-bottom:12px; }
+    .cs-header p  { color:#6b7280;max-width:520px;margin:0 auto;font-size:.95rem;line-height:1.7; }
     .cs-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px; }
     /* ── Overlay card ── */
     .cs-card {
@@ -1060,8 +1060,7 @@
     ];
 
     function loadRealOrDemo(realData) {
-      var data = (realData && realData.length) ? realData : demoStories;
-      renderStories(data);
+      renderStories((realData && realData.length) ? realData : []);
     }
 
     if (window.RoyxSB) {
