@@ -1298,7 +1298,8 @@ textarea.form-control { resize: vertical; min-height: 130px; }
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     background: var(--blue-dark);
     flex-direction: column;
-    justify-content: center;
+    overflow-y: auto;
+    justify-content: flex-start;
     gap: 6px;
     opacity: 0; pointer-events: none;
     transition: opacity .3s ease;
