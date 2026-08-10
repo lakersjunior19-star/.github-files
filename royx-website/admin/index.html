@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.css?v=5" />
 <style>
   a.nav-logo { display:flex; align-items:center; gap:9px; text-decoration:none; flex-shrink:0; }
   .nav-logo-icon { height:40px; width:auto; flex-shrink:0; }
@@ -44,6 +44,9 @@
       <div class="sidebar-section-label">Main</div>
       <a class="nav-item active" data-tab="dashboard" href="#">
         <span class="ni">📊</span> Dashboard
+      </a>
+      <a class="nav-item" data-tab="galleryImagesTab" href="#">
+        <span class="ni">&#128247;</span> Gallery Images
       </a>
       <a class="nav-item" data-tab="usedCarsTab" href="#">
         <span class="ni">🚗</span> Used Cars
@@ -842,6 +845,118 @@
         </div>
       </div>
 
+      <!-- ── GALLERY IMAGES TAB ── -->
+      <div id="galleryImagesTab" class="tab-panel" style="display:none;">
+        <div class="tab-header"><h2>&#128247; Gallery Images</h2><p>Add, view, and delete photos shown on the Gallery page. Images you add here appear live on the site instantly.</p></div>
+        <div id="giMsg" style="display:none;padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:.88rem;background:rgba(16,185,129,.1);color:#059669;border:1px solid rgba(16,185,129,.25);"></div>
+
+        <!-- Add form -->
+        <div class="admin-card" style="margin-bottom:20px;">
+          <div class="admin-card-head"><h3>Add New Gallery Image</h3></div>
+          <div class="admin-card-body">
+
+            <!-- Upload area -->
+            <div id="giUploadZone" onclick="document.getElementById('giFileInput').click()"
+              style="border:2px dashed #c7d9f7;border-radius:12px;padding:28px 20px;text-align:center;cursor:pointer;background:#f8faff;margin-bottom:16px;transition:border-color .2s,background .2s;">
+              <input id="giFileInput" type="file" accept="image/*" style="display:none;" onchange="uploadGalleryFile(this.files[0])" />
+              <div id="giUploadIcon" style="font-size:2.2rem;margin-bottom:8px;">&#128444;</div>
+              <div id="giUploadText" style="font-size:.88rem;font-weight:600;color:#0d2a5e;margin-bottom:4px;">Click to upload a photo from your device</div>
+              <div style="font-size:.76rem;color:#94a3b8;">JPG, PNG, WEBP — photo is compressed and saved automatically</div>
+            </div>
+
+            <!-- OR divider -->
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+              <div style="flex:1;height:1px;background:#e2e8f0;"></div>
+              <span style="font-size:.75rem;color:#94a3b8;font-weight:600;">OR paste a direct image URL</span>
+              <div style="flex:1;height:1px;background:#e2e8f0;"></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div style="grid-column:span 2;">
+                <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:4px;">Image URL *</label>
+                <input id="gi_url" type="url" placeholder="https://i.imgur.com/xxxxx.jpg  or  https://images.unsplash.com/..." style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.85rem;box-sizing:border-box;" oninput="previewGiUrl(this.value)" />
+                <div id="giUrlPreview" style="display:none;margin-top:8px;border-radius:8px;overflow:hidden;background:#f1f5f9;text-align:center;">
+                  <img id="giUrlPreviewImg" src="" alt="URL preview" style="max-height:120px;max-width:100%;object-fit:contain;" onerror="this.parentNode.innerHTML='<p style=\'color:#dc2626;font-size:.78rem;padding:10px;\'>&#10060; This URL does not load as an image. Use a direct image link (ending in .jpg, .png, .webp).</p>'" />
+                </div>
+              </div>
+              <div style="grid-column:span 2;">
+                <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:4px;">Label (text shown on hover)</label>
+                <input id="gi_label" type="text" placeholder="e.g. Toyota Camry — USA Import" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.85rem;box-sizing:border-box;" />
+              </div>
+              <div>
+                <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:4px;">Category</label>
+                <select id="gi_category" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.85rem;box-sizing:border-box;">
+                  <option value="sedan">Sedan</option>
+                  <option value="suv">SUV</option>
+                  <option value="pickup">Pickup</option>
+                  <option value="new">Brand New</option>
+                  <option value="delivery">Delivery</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:4px;">Tag (e.g. USA, Canada, China)</label>
+                <input id="gi_origin" type="text" placeholder="e.g. USA" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.85rem;box-sizing:border-box;" />
+              </div>
+              <div>
+                <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:4px;">Layout</label>
+                <select id="gi_layout" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.85rem;box-sizing:border-box;">
+                  <option value="normal">Normal (1×1)</option>
+                  <option value="wide">Wide (spans 2 columns)</option>
+                  <option value="tall">Tall (spans 2 rows)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:flex-end;">
+                <button class="btn btn-blue btn-sm" onclick="addGalleryImage()" style="width:100%;padding:10px 0;">&#43; Add Image</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image grid -->
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>Current Gallery Images</h3>
+            <span style="font-size:.8rem;color:var(--gray-400);" id="giCount"></span>
+          </div>
+          <div id="giList"><p style="color:#94a3b8;font-size:.85rem;padding:16px;">Loading&#8230;</p></div>
+        </div>
+
+        <!-- Storage setup hint -->
+        <div class="admin-card" style="margin-top:20px;background:#f0fff4;border:1px solid #bbf7d0;">
+          <h3 style="font-size:.88rem;color:#15803d;margin-bottom:10px;">&#128247; First time uploading? Create the Storage bucket</h3>
+          <p style="font-size:.82rem;color:#475569;margin-bottom:8px;">Do this ONCE in your <strong>Supabase dashboard</strong>:</p>
+          <ol style="font-size:.82rem;color:#475569;line-height:1.9;padding-left:18px;margin-bottom:0;">
+            <li>Go to <strong>Storage</strong> in the left sidebar</li>
+            <li>Click <strong>New bucket</strong></li>
+            <li>Name it exactly: <code style="background:#dcfce7;padding:1px 5px;border-radius:3px;">gallery</code></li>
+            <li>Toggle <strong>Public bucket</strong> ON</li>
+            <li>Click <strong>Save</strong></li>
+          </ol>
+        </div>
+
+        <!-- SQL setup hint -->
+        <div class="admin-card" style="margin-top:12px;background:#f0f7ff;border:1px solid #c7d9f7;">
+          <h3 style="font-size:.88rem;color:#0d2a5e;margin-bottom:10px;">&#128161; First time? Create the Supabase table</h3>
+          <p style="font-size:.82rem;color:#475569;margin-bottom:8px;">Run this SQL once in your Supabase dashboard &#8594; SQL Editor:</p>
+          <pre style="background:#1e293b;color:#e2e8f0;padding:14px;border-radius:8px;font-size:.75rem;overflow-x:auto;line-height:1.7;">CREATE TABLE gallery_images (
+  id BIGSERIAL PRIMARY KEY,
+  image_url TEXT NOT NULL,
+  label TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT 'sedan',
+  origin TEXT NOT NULL DEFAULT '',
+  layout TEXT NOT NULL DEFAULT 'normal',
+  sort_order INT NOT NULL DEFAULT 0,
+  active BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE gallery_images ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "public read"  ON gallery_images FOR SELECT USING (true);
+CREATE POLICY "anon insert"  ON gallery_images FOR INSERT WITH CHECK (true);
+CREATE POLICY "anon update"  ON gallery_images FOR UPDATE USING (true);
+CREATE POLICY "anon delete"  ON gallery_images FOR DELETE USING (true);</pre>
+        </div>
+      </div>
+
   </main>
 </div><!-- /admin-wrap -->
 
@@ -938,7 +1053,8 @@ const HeroVideo = (function () {
     importExportTab: 'Backup & Restore',
     settingsTab:     'Settings',
     heroManagerTab:  'Hero Images',
-    testimonialsTab: 'Customer Reviews',
+    testimonialsTab:    'Customer Reviews',
+    galleryImagesTab:   'Gallery Images',
   };
   document.querySelectorAll('.nav-item[data-tab]').forEach(function(item) {
     item.addEventListener('click', function() {
@@ -949,9 +1065,32 @@ const HeroVideo = (function () {
       if (tabId === 'heroSlidesTab')       setTimeout(loadHeroSlides, 30);
       if (tabId === 'customerStoriesTab')  setTimeout(loadCustomerStories, 30);
     if (tabId === 'teamMembersTab')  setTimeout(loadTeamMembers, 30);
-    if (tabId === 'siteVideosTab')   setTimeout(loadSiteVideos, 30);
+    if (tabId === 'siteVideosTab')       setTimeout(loadSiteVideos, 30);
+    if (tabId === 'galleryImagesTab')    setTimeout(loadGalleryImages, 30);
+      // Close sidebar on mobile after selecting a tab
+      if (window.innerWidth <= 900) closeSidebar();
     });
   });
+
+  // Mobile sidebar open/close
+  function openSidebar() {
+    document.getElementById('adminSidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    document.getElementById('adminSidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('sidebarToggle').addEventListener('click', function() {
+    if (document.getElementById('adminSidebar').classList.contains('open')) {
+      closeSidebar();
+    } else {
+      openSidebar();
+    }
+  });
+  document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
 
   /* ============================================================
      HERO MANAGER
@@ -1361,6 +1500,139 @@ const HeroVideo = (function () {
     }).catch(function(){
       form.innerHTML = '<p style="color:#dc2626;font-size:.85rem;">Could not load video settings. Check Supabase connection.</p>';
     });
+  }
+
+  /* ============================================================
+     GALLERY IMAGES
+     ============================================================ */
+  var _giData = [];
+
+  /* ── URL PREVIEW ── */
+  function previewGiUrl(val) {
+    var box = document.getElementById('giUrlPreview');
+    var img = document.getElementById('giUrlPreviewImg');
+    if (!val || !val.startsWith('http')) { if (box) box.style.display = 'none'; return; }
+    if (box) box.style.display = 'block';
+    if (img) { img.src = ''; img.src = val; }
+  }
+
+  /* ── GALLERY FILE UPLOAD — canvas compress, no storage needed ── */
+  function uploadGalleryFile(file) {
+    if (!file) return;
+    var zone  = document.getElementById('giUploadZone');
+    var icon  = document.getElementById('giUploadIcon');
+    var label = document.getElementById('giUploadText');
+
+    if (icon)  icon.textContent = '⏳';
+    if (label) label.textContent = 'Processing ' + file.name + '…';
+    if (zone)  { zone.style.borderColor = '#1a4d9e'; zone.style.background = '#eff6ff'; }
+
+    var reader = new FileReader();
+    reader.onerror = function() { showAdminMsg('giMsg', '❌ Could not read file. Try again.'); resetUploadZone(); };
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onerror = function() { showAdminMsg('giMsg', '❌ File is not a valid image.'); resetUploadZone(); };
+      img.onload = function() {
+        var maxW = 1200;
+        var w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+        var urlInput = document.getElementById('gi_url');
+        if (urlInput) urlInput.value = dataUrl;
+
+        var prev = document.getElementById('giUrlPreview');
+        var prevImg = document.getElementById('giUrlPreviewImg');
+        if (prev) prev.style.display = 'block';
+        if (prevImg) prevImg.src = dataUrl;
+
+        if (icon)  icon.innerHTML = '<img src="' + dataUrl + '" style="height:64px;width:auto;border-radius:6px;object-fit:cover;" />';
+        if (label) label.textContent = '✅ Photo ready — fill in the details below and click Add Image.';
+        if (zone)  { zone.style.borderColor = '#22c55e'; zone.style.background = '#f0fdf4'; }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetUploadZone() {
+    var zone  = document.getElementById('giUploadZone');
+    var icon  = document.getElementById('giUploadIcon');
+    var label = document.getElementById('giUploadText');
+    if (zone)  { zone.style.borderColor = '#c7d9f7'; zone.style.background = '#f8faff'; }
+    if (icon)  icon.textContent = '🖼';
+    if (label) label.textContent = 'Click to upload a photo from your device';
+  }
+
+  function loadGalleryImages() {
+    var el = document.getElementById('giList');
+    if (!el) return;
+    el.innerHTML = '<p style="color:#94a3b8;font-size:.85rem;padding:16px;">Loading&#8230;</p>';
+    fetch(SUPA_URL + '/rest/v1/gallery_images?select=id,image_url,label,category,origin,layout,sort_order&order=sort_order.asc,id.asc', {
+      headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON }
+    }).then(function(r){ return r.json(); }).then(function(data) {
+      _giData = Array.isArray(data) ? data : [];
+      var cnt = document.getElementById('giCount');
+      if (cnt) cnt.textContent = _giData.length + ' image' + (_giData.length !== 1 ? 's' : '');
+      if (!_giData.length) {
+        el.innerHTML = '<p style="color:#94a3b8;font-size:.85rem;padding:16px;">No gallery images yet. Add one above, or run the SQL to create the table first.</p>';
+        return;
+      }
+      el.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding:4px;">'
+        + _giData.map(function(img) {
+          return '<div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">'
+            + '<div style="position:relative;aspect-ratio:4/3;background:#f1f5f9;">'
+            + '<img src="' + img.image_url + '" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentNode.style.background=\'#e2e8f0\'" />'
+            + '<span style="position:absolute;top:7px;left:7px;background:rgba(26,77,158,.85);color:#fff;font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:3px 8px;border-radius:999px;">'
+            + (img.category || '') + (img.origin ? ' &mdash; ' + img.origin : '') + '</span>'
+            + '<span style="position:absolute;top:7px;right:7px;background:rgba(0,0,0,.45);color:#fff;font-size:.63rem;padding:3px 7px;border-radius:4px;">'
+            + (img.layout === 'wide' ? 'Wide' : img.layout === 'tall' ? 'Tall' : 'Normal') + '</span>'
+            + '</div>'
+            + '<div style="padding:10px 12px;">'
+            + '<p style="font-size:.78rem;font-weight:600;color:#1e293b;margin:0 0 8px;line-height:1.4;">' + (img.label || '&mdash;') + '</p>'
+            + '<button onclick="deleteGalleryImage(' + img.id + ')" style="font-size:.73rem;background:#fee2e2;color:#dc2626;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:600;">&#128465; Delete</button>'
+            + '</div></div>';
+        }).join('')
+        + '</div>';
+    }).catch(function() {
+      el.innerHTML = '<p style="color:#dc2626;font-size:.85rem;padding:16px;">Could not load. Ensure the <code>gallery_images</code> table exists in Supabase (see SQL hint below).</p>';
+    });
+  }
+
+  function addGalleryImage() {
+    var url      = (document.getElementById('gi_url')      || {}).value  ? document.getElementById('gi_url').value.trim()      : '';
+    var label    = (document.getElementById('gi_label')    || {}).value  ? document.getElementById('gi_label').value.trim()    : '';
+    var category = (document.getElementById('gi_category') || {}).value  ? document.getElementById('gi_category').value        : 'sedan';
+    var origin   = (document.getElementById('gi_origin')   || {}).value  ? document.getElementById('gi_origin').value.trim()   : '';
+    var layout   = (document.getElementById('gi_layout')   || {}).value  ? document.getElementById('gi_layout').value          : 'normal';
+    if (!url) { showAdminMsg('giMsg', 'Please enter an image URL first.'); return; }
+    fetch(SUPA_URL + '/rest/v1/gallery_images', {
+      method: 'POST',
+      headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ image_url: url, label: label, category: category, origin: origin, layout: layout, sort_order: _giData.length, active: true })
+    }).then(function(r) {
+      if (r.ok) {
+        showAdminMsg('giMsg', '✅ Image added! It will appear on the Gallery page immediately.');
+        document.getElementById('gi_url').value = '';
+        document.getElementById('gi_label').value = '';
+        document.getElementById('gi_origin').value = '';
+        loadGalleryImages();
+      } else { r.text().then(function(t){ showAdminMsg('giMsg', 'Error: ' + t); }); }
+    }).catch(function(e){ showAdminMsg('giMsg', 'Network error: ' + e.message); });
+  }
+
+  function deleteGalleryImage(id) {
+    if (!confirm('Delete this gallery image? This cannot be undone.')) return;
+    fetch(SUPA_URL + '/rest/v1/gallery_images?id=eq.' + id, {
+      method: 'DELETE',
+      headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON }
+    }).then(function(r) {
+      if (r.ok) { showAdminMsg('giMsg', 'Image deleted.'); loadGalleryImages(); }
+      else { showAdminMsg('giMsg', 'Delete failed — please try again.'); }
+    }).catch(function(e){ showAdminMsg('giMsg', 'Network error: ' + e.message); });
   }
 
   function saveProcessVideos() {

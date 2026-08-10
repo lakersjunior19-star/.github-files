@@ -11,11 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=4" />
   <style>
-    .gallery-full { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .gallery-full .gi { border-radius: var(--radius-md); overflow: hidden; position: relative; cursor: pointer; aspect-ratio: 4/3; }
-    .gallery-full .gi.wide { grid-column: span 2; aspect-ratio: 16/7; }
-    .gallery-full .gi.tall { grid-row: span 2; aspect-ratio: unset; }
-    .gallery-full .gi img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; display: block; }
+    .gallery-full { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+    .gallery-full .gi { border-radius: var(--radius-md); overflow: hidden; position: relative; cursor: pointer; background: #0d1f3c; }
+    .gallery-full .gi.wide { grid-column: span 2; }
+    .gallery-full .gi img { width: 100%; height: auto; display: block; transition: transform .45s ease; }
     .gallery-full .gi:hover img { transform: scale(1.06); }
     .gi-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,42,94,.72), transparent 55%); opacity: 0; transition: opacity .3s; display: flex; align-items: flex-end; padding: 16px; }
     .gi:hover .gi-overlay { opacity: 1; }
@@ -104,91 +103,9 @@
         <button class="ftab" data-filter="delivery">Deliveries</button>
       </div>
 
-      <!-- MAIN GALLERY GRID -->
+      <!-- MAIN GALLERY GRID — populated dynamically from Supabase -->
       <div class="gallery-full" id="galleryGrid">
-
-        <!-- Row 1 -->
-        <div class="gi wide fade-up" data-cat="sedan">
-          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=80&auto=format" alt="Toyota Camry imported from USA" loading="lazy" />
-          <div class="gi-category">Sedan — USA</div>
-          <div class="gi-overlay"><span class="gi-label">Toyota Camry — Clean Title, USA Import</span></div>
-        </div>
-        <div class="gi tall fade-up delay-1" data-cat="suv">
-          <img src="https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?w=800&q=80&auto=format" alt="Toyota RAV4 imported from USA" loading="lazy" />
-          <div class="gi-category">SUV — USA</div>
-          <div class="gi-overlay"><span class="gi-label">Toyota RAV4 XLE — USA Import</span></div>
-        </div>
-
-        <!-- Row 2 -->
-        <div class="gi fade-up delay-2" data-cat="sedan">
-          <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80&auto=format" alt="Honda Accord" loading="lazy" />
-          <div class="gi-category">Sedan — Canada</div>
-          <div class="gi-overlay"><span class="gi-label">Honda Accord Sport — Canada Import</span></div>
-        </div>
-        <div class="gi fade-up delay-3" data-cat="sedan">
-          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80&auto=format" alt="Toyota Corolla" loading="lazy" />
-          <div class="gi-category">Sedan — Canada</div>
-          <div class="gi-overlay"><span class="gi-label">Toyota Corolla LE — Canada Import</span></div>
-        </div>
-
-        <!-- Row 3 -->
-        <div class="gi fade-up" data-cat="suv">
-          <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80&auto=format" alt="Ford Escape SUV" loading="lazy" />
-          <div class="gi-category">SUV — USA</div>
-          <div class="gi-overlay"><span class="gi-label">Ford Escape SEL — USA Import</span></div>
-        </div>
-        <div class="gi wide fade-up delay-1" data-cat="pickup">
-          <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200&q=80&auto=format" alt="Toyota Hilux pickup" loading="lazy" />
-          <div class="gi-category">Pickup — New</div>
-          <div class="gi-overlay"><span class="gi-label">Toyota Hilux GR Sport — Brand New from China</span></div>
-        </div>
-
-        <!-- Row 4 -->
-        <div class="gi tall fade-up delay-2" data-cat="new">
-          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80&auto=format" alt="Electric vehicle" loading="lazy" />
-          <div class="gi-category">EV — New</div>
-          <div class="gi-overlay"><span class="gi-label">BYD Atto 3 Electric — Brand New</span></div>
-        </div>
-        <div class="gi fade-up delay-3" data-cat="sedan">
-          <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?w=800&q=80&auto=format" alt="Affordable sedan" loading="lazy" />
-          <div class="gi-category">Sedan — USA</div>
-          <div class="gi-overlay"><span class="gi-label">Hyundai Sonata — Budget Friendly</span></div>
-        </div>
-        <div class="gi fade-up delay-4" data-cat="suv">
-          <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?w=800&q=80&auto=format" alt="Crossover SUV" loading="lazy" />
-          <div class="gi-category">SUV — USA</div>
-          <div class="gi-overlay"><span class="gi-label">Chevrolet Equinox — Clean Title</span></div>
-        </div>
-
-        <!-- Row 5 -->
-        <div class="gi fade-up" data-cat="delivery">
-          <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80&auto=format" alt="Car at port" loading="lazy" />
-          <div class="gi-category">Delivery</div>
-          <div class="gi-overlay"><span class="gi-label">Arrival at Tema Port, Ghana</span></div>
-        </div>
-        <div class="gi fade-up delay-1" data-cat="sedan">
-          <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80&auto=format" alt="Car showroom" loading="lazy" />
-          <div class="gi-category">Showroom</div>
-          <div class="gi-overlay"><span class="gi-label">ROYX DRIVE — Quality Selection</span></div>
-        </div>
-        <div class="gi fade-up delay-2" data-cat="new">
-          <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80&auto=format" alt="Brand new car" loading="lazy" />
-          <div class="gi-category">New — China</div>
-          <div class="gi-overlay"><span class="gi-label">Honda CR-V — Brand New Import</span></div>
-        </div>
-
-        <!-- Row 6 -->
-        <div class="gi wide fade-up delay-3" data-cat="suv">
-          <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&q=80&auto=format" alt="SUV fleet" loading="lazy" />
-          <div class="gi-category">SUV Fleet</div>
-          <div class="gi-overlay"><span class="gi-label">Quality SUVs — Ready for Ghana Roads</span></div>
-        </div>
-        <div class="gi fade-up delay-4" data-cat="delivery">
-          <img src="https://images.unsplash.com/photo-1534093607318-f025413f49cb?w=800&q=80&auto=format" alt="Car delivery" loading="lazy" />
-          <div class="gi-category">Delivery</div>
-          <div class="gi-overlay"><span class="gi-label">Customer Delivery — Accra</span></div>
-        </div>
-
+        <div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--gray-400);">Loading gallery&#8230;</div>
       </div><!-- /gallery-full -->
 
       <div style="text-align:center;margin-top:48px;" class="fade-up">
@@ -275,19 +192,67 @@
 
   <script src="js/main.js"></script>
   <script>
-    // Gallery filter tabs
-    const tabs = document.querySelectorAll('.ftab');
-    const items = document.querySelectorAll('.gi');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const filter = tab.dataset.filter;
-        items.forEach(item => {
-          const cat = item.dataset.cat;
-          item.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+    var _GALLERY_URL  = 'https://zsixwqrvdupgkiqazdkc.supabase.co';
+    var _GALLERY_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzaXh3cXJ2ZHVwZ2tpcWF6ZGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxMDczNjQsImV4cCI6MjA5OTY4MzM2NH0.BWaKwf7op_6l-MDIvBZgR4zgv_rNQN1I4rV4OWzy47g';
+
+    // Static fallback shown when Supabase gallery_images table is empty
+    var _GALLERY_FALLBACK = [
+      { image_url:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=80&auto=format', label:'Toyota Camry — Clean Title, USA Import',           category:'sedan',    origin:'USA',    layout:'wide' },
+      { image_url:'https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?w=800&q=80&auto=format',  label:'Toyota RAV4 XLE — USA Import',                   category:'suv',      origin:'USA',    layout:'tall' },
+      { image_url:'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80&auto=format',  label:'Honda Accord Sport — Canada Import',              category:'sedan',    origin:'Canada', layout:'normal' },
+      { image_url:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80&auto=format',    label:'Toyota Corolla LE — Canada Import',               category:'sedan',    origin:'Canada', layout:'normal' },
+      { image_url:'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80&auto=format',    label:'Ford Escape SEL — USA Import',                    category:'suv',      origin:'USA',    layout:'normal' },
+      { image_url:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200&q=80&auto=format', label:'Toyota Hilux GR Sport — Brand New from China',   category:'pickup',   origin:'China',  layout:'wide' },
+      { image_url:'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80&auto=format',  label:'BYD Atto 3 Electric — Brand New',                category:'new',      origin:'China',  layout:'tall' },
+      { image_url:'https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?w=800&q=80&auto=format',  label:'Hyundai Sonata — Budget Friendly',               category:'sedan',    origin:'USA',    layout:'normal' },
+      { image_url:'https://images.unsplash.com/photo-1551830820-330a71b99659?w=800&q=80&auto=format',    label:'Chevrolet Equinox — Clean Title',                 category:'suv',      origin:'USA',    layout:'normal' },
+      { image_url:'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80&auto=format',  label:'Arrival at Tema Port, Ghana',                    category:'delivery', origin:'',       layout:'normal' },
+      { image_url:'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80&auto=format',  label:'ROYX DRIVE — Quality Selection',                 category:'sedan',    origin:'',       layout:'normal' },
+      { image_url:'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80&auto=format',  label:'Honda CR-V — Brand New Import',                  category:'new',      origin:'China',  layout:'normal' },
+      { image_url:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&q=80&auto=format', label:'Quality SUVs — Ready for Ghana Roads',           category:'suv',      origin:'',       layout:'wide' },
+      { image_url:'https://images.unsplash.com/photo-1534093607318-f025413f49cb?w=800&q=80&auto=format',  label:'Customer Delivery — Accra',                      category:'delivery', origin:'',       layout:'normal' }
+    ];
+
+    function initFilterTabs() {
+      var tabs  = document.querySelectorAll('.ftab');
+      var grid  = document.getElementById('galleryGrid');
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          tabs.forEach(function(t){ t.classList.remove('active'); });
+          tab.classList.add('active');
+          var filter = tab.dataset.filter;
+          grid.querySelectorAll('.gi').forEach(function(item) {
+            item.style.display = (filter === 'all' || item.dataset.cat === filter) ? '' : 'none';
+          });
         });
       });
+    }
+
+    function renderGallery(images) {
+      var grid = document.getElementById('galleryGrid');
+      if (!images || !images.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--gray-400);">No gallery images yet.</div>';
+        return;
+      }
+      grid.innerHTML = images.map(function(img, i) {
+        var cls = 'gi fade-up in' + (img.layout === 'wide' ? ' wide' : img.layout === 'tall' ? ' tall' : '');
+        var tag = (img.category || '') + (img.origin ? ' — ' + img.origin : '');
+        return '<div class="' + cls + '" data-cat="' + (img.category || 'all') + '">'
+          + '<img src="' + img.image_url + '" alt="' + (img.label || '') + '" loading="lazy" />'
+          + (tag ? '<div class="gi-category">' + tag + '</div>' : '')
+          + (img.label ? '<div class="gi-overlay"><span class="gi-label">' + img.label + '</span></div>' : '')
+          + '</div>';
+      }).join('');
+      initFilterTabs();
+    }
+
+    // Load from Supabase; fall back to static images if table is empty or unreachable
+    fetch(_GALLERY_URL + '/rest/v1/gallery_images?select=image_url,label,category,origin,layout,sort_order&order=sort_order.asc,id.asc', {
+      headers: { apikey: _GALLERY_ANON, Authorization: 'Bearer ' + _GALLERY_ANON }
+    }).then(function(r){ return r.json(); }).then(function(data) {
+      renderGallery(Array.isArray(data) && data.length ? data : _GALLERY_FALLBACK);
+    }).catch(function() {
+      renderGallery(_GALLERY_FALLBACK);
     });
   </script>
 </body>

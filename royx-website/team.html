@@ -12,7 +12,7 @@
     .team-hero {
       min-height: 82vh;
       display: flex; align-items: center;
-      background: #051028;
+      background: #0d2a5e;
       position: relative;
       overflow: hidden;
     }
@@ -270,7 +270,7 @@
     .office-hq .office-hours { color: rgba(255,255,255,.55); }
 
     /* ───── AI CHAT PROMO ───── */
-    .ai-promo { padding: 100px 0; background: linear-gradient(135deg, #051028 0%, #0d2a5e 100%); }
+    .ai-promo { padding: 100px 0; background: linear-gradient(135deg, #0d2a5e 0%, #1a3d84 100%); }
     .ai-promo-inner {
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 64px; align-items: center;
@@ -439,7 +439,7 @@
 
     /* ─── TESLA-STYLE DUAL CTA BAR ─── */
     .tesla-cta-bar {
-      background: #050d1c;
+      background: linear-gradient(135deg, #0d2a5e 0%, #1a3d84 100%);
       padding: 18px 0;
       border-top: 1px solid rgba(255,255,255,.06);
       border-bottom: 1px solid rgba(255,255,255,.06);
@@ -472,14 +472,7 @@
       background: linear-gradient(180deg, #f8faff 0%, #edf2ff 45%, #f4f7ff 100%);
       position: relative; overflow: hidden;
     }
-    .timeline-section::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(26,77,158,.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26,77,158,.06) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
+    .timeline-section::before { display: none; }
     .timeline-section .section-eyebrow { color: #cc1616; }
     .timeline-section .section-title   { color: #0d2a5e; }
     .timeline-section .section-subtitle { color: #475569; }
@@ -580,7 +573,7 @@
     .process-step:hover .process-step-img { transform: scale(1.06); }
     .process-step-img-wrap::after {
       content:''; position:absolute; inset:0;
-      background: linear-gradient(to bottom, rgba(0,0,0,.06) 25%, rgba(13,42,94,.70) 100%);
+      background: linear-gradient(to bottom, transparent 60%, rgba(13,42,94,.10) 100%);
     }
     .process-num {
       position: absolute; top:16px; left:16px; margin:0;
@@ -630,7 +623,7 @@
 
   /* ── HERO: rich layered gradient replaces Unsplash URL ── */
   .team-hero {
-    background: linear-gradient(160deg, #020c1f 0%, #051028 35%, #0a1a40 65%, #051028 100%) !important;
+    background: linear-gradient(135deg, #0d2a5e 0%, #1a3d84 100%) !important;
   }
   /* No photo to darken anymore — let the radial accents breathe */
   .team-hero::after { background: none !important; }
@@ -645,34 +638,18 @@
     width: 100%; height: 100%;
     position: relative; overflow: hidden;
   }
-  /* Step 1 – Consultation: royal blue → deep purple */
-  .pv-consult { background: linear-gradient(135deg, #10215a 0%, #1a3a8e 45%, #2a1870 100%); }
-  /* Step 2 – Inspection: rich forest green → navy */
-  .pv-inspect { background: linear-gradient(135deg, #053a26 0%, #0a5038 42%, #0d2a5e 100%); }
-  /* Step 3 – Shipping: deep ocean midnight */
-  .pv-ship    { background: linear-gradient(135deg, #030f26 0%, #07285a 42%, #0d4070 100%); }
-  /* Step 4 – Keys: warm crimson → fire */
-  .pv-keys    { background: linear-gradient(135deg, #450707 0%, #7a1111 42%, #cc1616 100%); }
+  /* Step 1 – Consultation: soft blue */
+  .pv-consult { background: linear-gradient(135deg, #e8f0ff 0%, #dbeafe 55%, #eff6ff 100%); }
+  /* Step 2 – Inspection: soft green */
+  .pv-inspect { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 55%, #e8f5ef 100%); }
+  /* Step 3 – Shipping: soft sky */
+  .pv-ship    { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 55%, #e8f4fd 100%); }
+  /* Step 4 – Keys: soft rose */
+  .pv-keys    { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 55%, #fdf2f4 100%); }
 
-  /* Top-left light shimmer on every step */
-  .pv-shine {
-    position: absolute; pointer-events: none; inset: 0;
-    background: linear-gradient(120deg, rgba(255,255,255,.13) 0%, transparent 40%);
-  }
-  /* Decorative ring (top-right) */
-  .pv-deco-ring {
-    position: absolute; pointer-events: none;
-    width: 200px; height: 200px; border-radius: 50%;
-    border: 1.5px solid rgba(255,255,255,.12);
-    top: -65px; right: -65px;
-  }
-  /* Decorative blob (bottom-left) */
-  .pv-deco-blob {
-    position: absolute; pointer-events: none;
-    width: 140px; height: 140px; border-radius: 50%;
-    background: rgba(255,255,255,.05);
-    bottom: -45px; left: -35px;
-  }
+  .pv-shine     { display: none; }
+  .pv-deco-ring { display: none; }
+  .pv-deco-blob { display: none; }
   /* Video embed fills the card, sits below shine/ring overlays */
   .pv-video-wrap { position:absolute; inset:0; z-index:0; overflow:hidden; }
   .pv-video-wrap iframe {
@@ -772,8 +749,9 @@
       <li><a href="gallery.html"       class="nav-link">Gallery</a></li>
       <li><a href="testimonials.html"  class="nav-link">Reviews</a></li>
       <li><a href="team.html"          class="nav-link active">Our Team</a></li>
+      <li><a href="index.html#about"   class="nav-link">About Us</a></li>
       <li><a href="contact.html"       class="nav-link">Contact</a></li>
-      <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+      <li><a href="special-order.html" class="nav-link nav-cta">Get Your Car</a></li>
     </ul>
   </div>
 </nav>
@@ -799,20 +777,20 @@
       </div>
       <div class="hero-stats">
         <div>
-          <div class="hero-stat-num" id="statCars">200+</div>
-          <div class="hero-stat-lbl">Cars Delivered</div>
+          <div class="hero-stat-num" data-count="200" data-suffix="+">200+</div>
+          <div class="hero-stat-lbl">Vehicles Imported</div>
         </div>
         <div>
-          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-num" data-count="3">3</div>
           <div class="hero-stat-lbl">Source Countries</div>
         </div>
         <div>
-          <div class="hero-stat-num">48hrs</div>
-          <div class="hero-stat-lbl">Avg Response Time</div>
+          <div class="hero-stat-num" data-count="100" data-suffix="%">100%</div>
+          <div class="hero-stat-lbl">Verified Vehicles</div>
         </div>
         <div>
-          <div class="hero-stat-num">98%</div>
-          <div class="hero-stat-lbl">Client Satisfaction</div>
+          <div class="hero-stat-num" data-count="24" data-suffix="/7">24/7</div>
+          <div class="hero-stat-lbl">Customer Support</div>
         </div>
       </div>
     </div>
@@ -979,10 +957,10 @@
     <div class="offices-grid rxy-reveal">
       <div class="office-card office-hq">
         <div class="office-card-img-wrap">
-          <div class="office-card-visual ocv-ghana"><span class="ocv-flag">🇬🇭</span><span class="ocv-city-name">Accra · Ghana</span></div>
+          <div class="office-card-visual ocv-ghana"><span class="ocv-flag"><img src="https://flagcdn.com/w80/gh.png" alt="Ghana" style="height:5rem;width:auto;opacity:.28;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45));"></span><span class="ocv-city-name">Accra · Ghana</span></div>
         </div>
         <div class="office-card-header">
-          <div class="office-flag">🇬🇭</div>
+          <div class="office-flag"><img src="https://flagcdn.com/w40/gh.png" srcset="https://flagcdn.com/w80/gh.png 2x" alt="Ghana" style="height:1.8rem;width:auto;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.2);"></div>
           <div>
             <div class="office-country">Headquarters</div>
             <div class="office-city">Accra, Ghana</div>
@@ -999,10 +977,10 @@
       </div>
       <div class="office-card">
         <div class="office-card-img-wrap">
-          <div class="office-card-visual ocv-usa"><span class="ocv-flag">🇺🇸</span><span class="ocv-city-name">Texas · USA</span></div>
+          <div class="office-card-visual ocv-usa"><span class="ocv-flag"><img src="https://flagcdn.com/w80/us.png" alt="USA" style="height:5rem;width:auto;opacity:.28;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45));"></span><span class="ocv-city-name">Texas · USA</span></div>
         </div>
         <div class="office-card-header">
-          <div class="office-flag">🇺🇸</div>
+          <div class="office-flag"><img src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" alt="USA" style="height:1.8rem;width:auto;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.2);"></div>
           <div>
             <div class="office-country">Sourcing Hub</div>
             <div class="office-city">Texas &amp; Georgia, USA</div>
@@ -1015,10 +993,10 @@
       </div>
       <div class="office-card">
         <div class="office-card-img-wrap">
-          <div class="office-card-visual ocv-canada"><span class="ocv-flag">🇨🇦</span><span class="ocv-city-name">Ontario · Canada</span></div>
+          <div class="office-card-visual ocv-canada"><span class="ocv-flag"><img src="https://flagcdn.com/w80/ca.png" alt="Canada" style="height:5rem;width:auto;opacity:.28;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45));"></span><span class="ocv-city-name">Ontario · Canada</span></div>
         </div>
         <div class="office-card-header">
-          <div class="office-flag">🇨🇦</div>
+          <div class="office-flag"><img src="https://flagcdn.com/w40/ca.png" srcset="https://flagcdn.com/w80/ca.png 2x" alt="Canada" style="height:1.8rem;width:auto;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.2);"></div>
           <div>
             <div class="office-country">Sourcing Partner</div>
             <div class="office-city">Ontario, Canada</div>
@@ -1031,10 +1009,10 @@
       </div>
       <div class="office-card">
         <div class="office-card-img-wrap">
-          <div class="office-card-visual ocv-china"><span class="ocv-flag">🇨🇳</span><span class="ocv-city-name">Shanghai · China</span></div>
+          <div class="office-card-visual ocv-china"><span class="ocv-flag"><img src="https://flagcdn.com/w80/cn.png" alt="China" style="height:5rem;width:auto;opacity:.28;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45));"></span><span class="ocv-city-name">Shanghai · China</span></div>
         </div>
         <div class="office-card-header">
-          <div class="office-flag">🇨🇳</div>
+          <div class="office-flag"><img src="https://flagcdn.com/w40/cn.png" srcset="https://flagcdn.com/w80/cn.png 2x" alt="China" style="height:1.8rem;width:auto;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.2);"></div>
           <div>
             <div class="office-country">New Cars Partner</div>
             <div class="office-city">Guangdong &amp; Shanghai</div>
@@ -1263,10 +1241,10 @@ function extractYtId(url) {
 function injectYtIframe(wrapId, ytId) {
   var wrap = document.getElementById(wrapId);
   if (!wrap || !ytId) return;
-  wrap.innerHTML = '<iframe src="https://www.youtube.com/embed/' + ytId
+  wrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + ytId
     + '?autoplay=1&mute=1&loop=1&playlist=' + ytId
-    + '&controls=0&rel=0&iv_load_policy=3&modestbranding=1" '
-    + 'allow="autoplay;encrypted-media" allowfullscreen></iframe>';
+    + '&controls=0&rel=0&iv_load_policy=3&modestbranding=1&enablejsapi=1" '
+    + 'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
 }
 function loadProcessVideos() {
   Promise.resolve(fetch(SUPA_URL + '/rest/v1/site_videos?select=section_key,youtube_url&active=eq.true', {
