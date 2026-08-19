@@ -435,4 +435,12 @@
     initHomeFeatured();
   });
 
+  window.addEventListener('pageshow', function(e) {
+    if (e.persisted) {
+      initInventoryPage();
+      initNewCarsPage();
+      initHomeFeatured();
+    }
+  });
+
 })();

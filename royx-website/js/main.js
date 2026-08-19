@@ -54,6 +54,14 @@
         document.body.style.overflow = '';
       });
     });
+
+    window.addEventListener('pageshow', function(e) {
+      if (e.persisted) {
+        toggle.classList.remove('active');
+        menu.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
   }
 
   /* --- SCROLL ANIMATIONS (Intersection Observer) --- */
