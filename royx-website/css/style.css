@@ -855,7 +855,7 @@ textarea.form-control { resize: vertical; min-height: 130px; }
   opacity: 0;
   transition: opacity 1.4s ease;
 }
-.page-header-bg.ph-loaded { opacity: 0.20; }
+.page-header-bg.ph-loaded { opacity: 0.55; }
 .page-header-glow {
   position: absolute; inset: 0;
   background:
