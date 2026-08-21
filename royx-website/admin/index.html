@@ -24,6 +24,76 @@
 </head>
 <body>
 
+<!-- ── ADMIN AUTH GATE ─────────────────────────────────────────────────── -->
+<div id="_rAdmGate" style="position:fixed;inset:0;background:linear-gradient(135deg,#0a1a3e 0%,#0d2a5e 100%);z-index:99999;display:flex;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:18px;padding:44px 40px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;">
+    <div style="font-size:2.4rem;margin-bottom:10px;">🔐</div>
+    <div style="font-family:'Arial Black',sans-serif;font-weight:900;font-size:1.25rem;letter-spacing:2px;color:#0d2a5e;margin-bottom:4px;">ROYX DRIVE</div>
+    <div style="font-size:.78rem;color:#6b7280;letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;">Admin Portal</div>
+    <div id="_rAdmSetupNote" style="display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:10px 14px;font-size:.78rem;color:#92400e;margin-bottom:18px;text-align:left;">
+      🔑 <strong>First-time setup:</strong> Set your admin password below. This is stored securely on this device only.
+    </div>
+    <input id="_rAdmPw" type="password" placeholder="Enter admin password"
+      style="width:100%;box-sizing:border-box;padding:12px 16px;border:2px solid #e5e7eb;border-radius:10px;font-size:.95rem;outline:none;margin-bottom:12px;transition:border .15s;"
+      onfocus="this.style.borderColor='#1a4d9e'" onblur="this.style.borderColor='#e5e7eb'" />
+    <button onclick="window._rAdmLogin()"
+      style="width:100%;padding:12px;background:#0d2a5e;color:#fff;border:none;border-radius:10px;font-weight:800;font-size:.95rem;cursor:pointer;letter-spacing:.5px;transition:background .2s;"
+      onmouseover="this.style.background='#1a4d9e'" onmouseout="this.style.background='#0d2a5e'">Enter Admin Panel</button>
+    <p id="_rAdmErr" style="color:#dc2626;font-size:.8rem;margin:10px 0 0;min-height:1em;"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var gate    = document.getElementById('_rAdmGate');
+  var input   = document.getElementById('_rAdmPw');
+  var errEl   = document.getElementById('_rAdmErr');
+  var noteEl  = document.getElementById('_rAdmSetupNote');
+
+  /* Already authenticated this browser session */
+  if (sessionStorage.getItem('_rAdm') === '1') { gate.remove(); return; }
+
+  var storedHash = localStorage.getItem('_rAdmH');
+  if (!storedHash) noteEl.style.display = 'block'; /* First-time setup */
+
+  function sha256(str) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str))
+      .then(function (buf) {
+        return Array.from(new Uint8Array(buf))
+          .map(function (b) { return b.toString(16).padStart(2, '0'); })
+          .join('');
+      });
+  }
+
+  window._rAdmLogin = function () {
+    var pw = input.value;
+    if (!pw) { errEl.textContent = 'Enter a password.'; return; }
+    errEl.textContent = '';
+    sha256(pw).then(function (hex) {
+      if (!storedHash) {
+        /* First-time setup: save this password as the admin password */
+        localStorage.setItem('_rAdmH', hex);
+        storedHash = hex;
+        noteEl.style.display = 'none';
+        sessionStorage.setItem('_rAdm', '1');
+        gate.remove();
+      } else if (hex === storedHash) {
+        sessionStorage.setItem('_rAdm', '1');
+        gate.remove();
+      } else {
+        errEl.textContent = 'Wrong password. Try again.';
+        input.value = '';
+        input.focus();
+      }
+    });
+  };
+
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') window._rAdmLogin(); });
+  setTimeout(function () { input.focus(); }, 100);
+})();
+</script>
+<!-- ── END ADMIN AUTH GATE ──────────────────────────────────────────────── -->
+
 <div class="admin-overlay" id="sidebarOverlay"></div>
 <div class="admin-wrap">
 
@@ -703,8 +773,15 @@
     <div id="heroManagerTab" class="tab-panel" style="display:none;">
       <div style="max-width:860px;">
         <div style="margin-bottom:28px;">
-          <h2 style="font-size:1.25rem;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">Page Hero Images</h2>
-          <p style="font-size:.88rem;color:var(--gray-500);">Set a background photo for each page's hero section. Paste any image URL (Unsplash, Google Drive, Imgur, etc.). Changes appear live on the website instantly.</p>
+          <h2 style="font-size:1.25rem;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">Page Hero Images &amp; Videos</h2>
+          <p style="font-size:.88rem;color:var(--gray-500);">Each page has a <strong>Poster Image</strong> that loads instantly, and an optional <strong>Background Video</strong> that crossfades in on top. Both can be set together for a professional look.</p>
+        </div>
+
+        <!-- SQL setup hint for video_url column -->
+        <div style="background:#f0f7ff;border:1px solid #c7d9f7;border-radius:12px;padding:18px;margin-bottom:24px;">
+          <div style="font-size:.88rem;font-weight:700;color:#0d2a5e;margin-bottom:8px;">🗄️ First time using Video heroes? Run this SQL once</div>
+          <p style="font-size:.78rem;color:#475569;margin-bottom:10px;">Go to your <strong>Supabase dashboard → SQL Editor</strong> and run:</p>
+          <pre style="background:#1e293b;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-size:.73rem;overflow-x:auto;line-height:1.7;margin:0;">ALTER TABLE page_heroes ADD COLUMN IF NOT EXISTS video_url TEXT NOT NULL DEFAULT '';</pre>
         </div>
 
         <div id="heroCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px;">
@@ -1104,13 +1181,14 @@ const HeroVideo = (function () {
      HERO MANAGER
      ============================================================ */
   var heroPages = [
-    { key: 'team',          label: 'Our Team Page',      icon: '👥' },
-    { key: 'testimonials',  label: 'Reviews Page',       icon: '⭐' },
-    { key: 'inventory',     label: 'Used Cars Page',      icon: '🚗' },
-    { key: 'new-cars',      label: 'New Cars Page',       icon: '🏭' },
-    { key: 'gallery',       label: 'Gallery Page',        icon: '🖼️' },
-    { key: 'special-order', label: 'Special Order Page',  icon: '📋' },
-    { key: 'contact',       label: 'Contact Page',        icon: '📞' }
+    { key: 'team',             label: 'Our Team Page',        icon: '👥' },
+    { key: 'testimonials',     label: 'Reviews Page',         icon: '⭐' },
+    { key: 'inventory',        label: 'Used Cars Page',       icon: '🚗' },
+    { key: 'new-cars',         label: 'New Cars Page',        icon: '🏭' },
+    { key: 'gallery',          label: 'Gallery Page',         icon: '🖼️' },
+    { key: 'special-order',    label: 'Special Order Page',   icon: '📋' },
+    { key: 'contact',          label: 'Contact Page',         icon: '📞' },
+    { key: 'duty-calculator',  label: 'Duty Calculator Page', icon: '🧮' }
   ];
 
   var heroDefaults = {
@@ -1134,11 +1212,13 @@ const HeroVideo = (function () {
       return;
     }
     /* Wrap in Promise.resolve so .catch() works on Supabase's thenable */
-    Promise.resolve(window.RoyxSB.from('page_heroes').select('page_key,image_url'))
+    Promise.resolve(window.RoyxSB.from('page_heroes').select('page_key,image_url,video_url'))
       .then(function(res) {
         heroLoaded = true;
         if (res && res.data) {
-          res.data.forEach(function(r) { heroData[r.page_key] = r.image_url; });
+          res.data.forEach(function(r) {
+            heroData[r.page_key] = { image_url: r.image_url || '', video_url: r.video_url || '' };
+          });
         }
         renderHeroCards();
       })
@@ -1152,32 +1232,45 @@ const HeroVideo = (function () {
     var grid = document.getElementById('heroCardsGrid');
     if (!grid) return;
     grid.innerHTML = heroPages.map(function(p) {
-      var url = heroData[p.key] || heroDefaults[p.key] || '';
+      var data   = heroData[p.key] || {};
+      var imgUrl = data.image_url || '';
+      var vidUrl = data.video_url || '';
+      var previewUrl = imgUrl || heroDefaults[p.key] || '';
+
       return '<div style="background:#fff;border-radius:14px;border:1px solid #e5e7eb;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);">' +
-        /* Preview */
+        /* Preview thumbnail */
         '<div style="position:relative;height:140px;background:linear-gradient(135deg,#0d2a5e,#1a4d9e);overflow:hidden;">' +
-          (url ? '<img src="' + url + '" style="width:100%;height:100%;object-fit:cover;opacity:.25;" onerror="this.style.display=\'none\'" />' : '') +
+          (previewUrl ? '<img src="' + previewUrl + '" style="width:100%;height:100%;object-fit:cover;opacity:.25;" onerror="this.style.display=\'none\'" />' : '') +
           '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;">' +
             '<div style="font-size:2rem;">' + p.icon + '</div>' +
             '<div style="color:#fff;font-weight:800;font-size:.88rem;letter-spacing:.5px;">' + p.label + '</div>' +
+            '<div style="display:flex;gap:5px;">' +
+              '<span style="background:rgba(255,255,255,.18);color:#fff;font-size:.63rem;font-weight:700;padding:3px 10px;border-radius:100px;border:1px solid rgba(255,255,255,.3);">📷 ' + (imgUrl ? 'Custom' : 'Default') + '</span>' +
+              (vidUrl ? '<span style="background:rgba(255,255,255,.18);color:#fff;font-size:.63rem;font-weight:700;padding:3px 10px;border-radius:100px;border:1px solid rgba(255,255,255,.3);">🎥 Video</span>' : '') +
+            '</div>' +
           '</div>' +
         '</div>' +
         /* Body */
         '<div style="padding:18px;">' +
-          '<label style="display:block;font-size:.78rem;font-weight:700;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Image URL</label>' +
-          '<input id="heroInput_' + p.key + '" type="url" value="' + (url || '') + '" placeholder="https://images.unsplash.com/photo-..." ' +
+          /* Poster image field */
+          '<label style="display:block;font-size:.78rem;font-weight:700;color:#374151;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;">📷 Poster Image</label>' +
+          '<p style="font-size:.74rem;color:#6b7280;margin:0 0 6px;">Shows instantly while the video loads. Paste any image URL.</p>' +
+          '<input id="heroImgInput_' + p.key + '" type="url" value="' + imgUrl + '" placeholder="https://images.unsplash.com/photo-..." ' +
             'style="width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:.83rem;color:#1f2937;outline:none;transition:border .15s;" ' +
             'onfocus="this.style.borderColor=\'#1a4d9e\'" onblur="this.style.borderColor=\'#e5e7eb\'" />' +
-          '<div style="display:flex;gap:8px;margin-top:10px;">' +
+          /* Video field */
+          '<label style="display:block;font-size:.78rem;font-weight:700;color:#374151;margin:14px 0 5px;text-transform:uppercase;letter-spacing:.5px;">🎥 Background Video <span style="font-weight:400;color:#9ca3af;">(optional)</span></label>' +
+          '<p style="font-size:.74rem;color:#6b7280;margin:0 0 6px;">Paste a YouTube link or direct .mp4 URL. Leave blank for image only.</p>' +
+          '<input id="heroVidInput_' + p.key + '" type="url" value="' + vidUrl + '" placeholder="https://youtu.be/xxxxx  or  https://...mp4" ' +
+            'style="width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:.83rem;color:#1f2937;outline:none;transition:border .15s;" ' +
+            'onfocus="this.style.borderColor=\'#1a4d9e\'" onblur="this.style.borderColor=\'#e5e7eb\'" />' +
+          '<div style="display:flex;gap:8px;margin-top:12px;">' +
             '<button onclick="saveHero(\'' + p.key + '\')" ' +
               'style="flex:1;padding:9px;background:#0d2a5e;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;transition:background .2s;" ' +
               'onmouseover="this.style.background=\'#1a4d9e\'" onmouseout="this.style.background=\'#0d2a5e\'">Save</button>' +
-            '<button onclick="previewHero(\'' + p.key + '\')" ' +
-              'style="padding:9px 14px;background:#f3f4f6;color:#374151;border:none;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;" ' +
-              'title="Preview image">👁</button>' +
             '<button onclick="resetHero(\'' + p.key + '\')" ' +
               'style="padding:9px 14px;background:#f3f4f6;color:#374151;border:none;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;" ' +
-              'title="Reset to default">↺</button>' +
+              'title="Reset to default image, clear video">↺</button>' +
           '</div>' +
           '<div id="heroMsg_' + p.key + '" style="font-size:.78rem;margin-top:6px;min-height:1em;"></div>' +
         '</div>' +
@@ -1186,34 +1279,34 @@ const HeroVideo = (function () {
   }
 
   window.saveHero = function(key) {
-    var input = document.getElementById('heroInput_' + key);
-    var msg   = document.getElementById('heroMsg_' + key);
-    if (!input || !window.RoyxSB) return;
-    var url = input.value.trim();
-    msg.style.color = '#6b7280'; msg.textContent = 'Saving…';
+    var imgInput = document.getElementById('heroImgInput_' + key);
+    var vidInput = document.getElementById('heroVidInput_' + key);
+    var msgEl    = document.getElementById('heroMsg_' + key);
+    if (!imgInput || !window.RoyxSB) return;
+    var imgUrl = imgInput.value.trim();
+    var vidUrl = vidInput ? vidInput.value.trim() : '';
+    msgEl.style.color = '#6b7280'; msgEl.textContent = 'Saving…';
     window.RoyxSB.from('page_heroes')
-      .upsert({ page_key: key, image_url: url, updated_at: new Date().toISOString() }, { onConflict: 'page_key' })
+      .upsert({ page_key: key, image_url: imgUrl, video_url: vidUrl, updated_at: new Date().toISOString() }, { onConflict: 'page_key' })
       .then(function(res) {
         if (res.error) {
-          msg.style.color = '#dc2626'; msg.textContent = 'Error: ' + res.error.message;
+          msgEl.style.color = '#dc2626'; msgEl.textContent = 'Error: ' + res.error.message;
         } else {
-          heroData[key] = url;
-          msg.style.color = '#16a34a'; msg.textContent = '✓ Saved — live on website';
-          setTimeout(function() { msg.textContent = ''; }, 3000);
+          if (!heroData[key]) heroData[key] = {};
+          heroData[key].image_url = imgUrl;
+          heroData[key].video_url = vidUrl;
+          msgEl.style.color = '#16a34a'; msgEl.textContent = '✓ Saved — live on website';
+          setTimeout(function() { msgEl.textContent = ''; }, 3000);
           renderHeroCards();
         }
       });
   };
 
-  window.previewHero = function(key) {
-    var input = document.getElementById('heroInput_' + key);
-    if (!input || !input.value.trim()) return;
-    window.open(input.value.trim(), '_blank');
-  };
-
   window.resetHero = function(key) {
-    var input = document.getElementById('heroInput_' + key);
-    if (input && heroDefaults[key]) { input.value = heroDefaults[key]; }
+    var imgInput = document.getElementById('heroImgInput_' + key);
+    var vidInput = document.getElementById('heroVidInput_' + key);
+    if (imgInput && heroDefaults[key]) imgInput.value = heroDefaults[key];
+    if (vidInput) vidInput.value = '';
   };
 
   /* ============================================================

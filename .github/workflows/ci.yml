@@ -1,0 +1,122 @@
+name: CI — Security & Quality Check
+
+# Runs on every push to any branch.
+# Does NOT deploy — you control when to drag-and-drop to Netlify.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [master]
+
+jobs:
+  security-and-quality:
+    name: Security Scan & File Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ── 1. Secret leak detection ─────────────────────────────────────────
+      - name: Scan for accidentally committed secrets
+        run: |
+          echo "🔍 Scanning for secrets..."
+          FAIL=0
+
+          # Supabase service role key (never belongs in client code)
+          if grep -rn "service_role" royx-website/ --include="*.js" --include="*.html" 2>/dev/null; then
+            echo "::error::Supabase service_role key found in client-side files — remove it immediately!"
+            FAIL=1
+          fi
+
+          # Firebase private key
+          if grep -rn "PRIVATE KEY" royx-website/ --include="*.js" --include="*.html" --include="*.json" 2>/dev/null; then
+            echo "::error::Private key found in website files!"
+            FAIL=1
+          fi
+
+          # .env files accidentally committed into website folder
+          if find royx-website/ -name ".env*" 2>/dev/null | grep -q .; then
+            echo "::error::.env file found inside royx-website/ — do not commit env files!"
+            FAIL=1
+          fi
+
+          if [ $FAIL -eq 0 ]; then
+            echo "✅ No secrets detected"
+          else
+            exit 1
+          fi
+
+      # ── 2. Critical file presence check ──────────────────────────────────
+      - name: Verify critical files exist
+        run: |
+          echo "📋 Checking critical files..."
+          FAIL=0
+          FILES=(
+            "royx-website/index.html"
+            "royx-website/inventory.html"
+            "royx-website/new-cars.html"
+            "royx-website/gallery.html"
+            "royx-website/contact.html"
+            "royx-website/team.html"
+            "royx-website/testimonials.html"
+            "royx-website/duty-calculator.html"
+            "royx-website/js/main.js"
+            "royx-website/js/supabase-config.js"
+            "royx-website/js/chatbot.js"
+            "royx-website/js/duty-calc.js"
+            "royx-website/css/style.css"
+            "royx-website/netlify.toml"
+            "royx-website/admin/index.html"
+          )
+          for f in "${FILES[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Missing critical file: $f"
+              FAIL=1
+            fi
+          done
+          if [ $FAIL -eq 0 ]; then
+            echo "✅ All critical files present"
+          else
+            exit 1
+          fi
+
+      # ── 3. Security headers check ─────────────────────────────────────────
+      - name: Verify security headers in netlify.toml
+        run: |
+          echo "🛡️  Checking security headers..."
+          FAIL=0
+          HEADERS=("X-Frame-Options" "X-Content-Type-Options" "Strict-Transport-Security" "Content-Security-Policy")
+          for h in "${HEADERS[@]}"; do
+            if ! grep -q "$h" royx-website/netlify.toml; then
+              echo "::warning::Security header missing from netlify.toml: $h"
+              FAIL=1
+            fi
+          done
+          if [ $FAIL -eq 0 ]; then
+            echo "✅ Security headers present"
+          fi
+
+      # ── 4. Check JS files are not empty ──────────────────────────────────
+      - name: Verify JS files are not empty
+        run: |
+          echo "📦 Checking JS file sizes..."
+          FAIL=0
+          for f in royx-website/js/*.js; do
+            SIZE=$(wc -c < "$f")
+            if [ "$SIZE" -lt 50 ]; then
+              echo "::error::JS file looks empty or corrupt: $f (${SIZE} bytes)"
+              FAIL=1
+            fi
+          done
+          if [ $FAIL -eq 0 ]; then
+            echo "✅ All JS files have content"
+          else
+            exit 1
+          fi
+
+      - name: CI passed — ready for manual Netlify deploy
+        run: |
+          echo ""
+          echo "✅ All checks passed."
+          echo "🚀 Deploy manually by dragging royx-website/ to Netlify when you're ready."

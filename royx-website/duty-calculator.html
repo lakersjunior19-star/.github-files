@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free Ghana import duty calculator. Find out exactly how much you will pay to import any car into Ghana — instant, accurate estimates." />
+  <title>Ghana Car Import Duty Calculator | ROYX DRIVE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/royx-c1.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <style>
+    a.nav-logo { display:flex; align-items:center; gap:9px; text-decoration:none; flex-shrink:0; }
+    .nav-logo-icon { height:40px; width:auto; flex-shrink:0; }
+  </style>
+  <script>try{var _vk='royx_hero_vid_duty-calculator';if(!localStorage.getItem(_vk)){var _u=localStorage.getItem('royx_hero_duty-calculator');if(_u){var _s=document.createElement('style');_s.textContent='.page-header-bg{background-image:url("'+_u.replace(/["'<>]/g,'')+'")} .page-header-bg{opacity:.55!important;transition:none!important}';window._phPreloadStyle=_s;document.head.appendChild(_s);}}}catch(e){}</script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo/royx-drive-logo-white.svg" alt="ROYX DRIVE" class="nav-logo-icon" />
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">ROYX DRIVE</span>
+          <span class="nav-logo-sub">A ROYX LOGISTICS COMPANY</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu" role="navigation">
+        <li><a href="index.html"              class="nav-link">Home</a></li>
+        <li><a href="inventory.html"          class="nav-link">Used Cars</a></li>
+        <li><a href="new-cars.html"           class="nav-link">New Cars</a></li>
+        <li><a href="special-order.html"      class="nav-link">Special Order</a></li>
+        <li><a href="gallery.html"            class="nav-link">Gallery</a></li>
+        <li><a href="testimonials.html"       class="nav-link">Reviews</a></li>
+        <li><a href="team.html"               class="nav-link">Our Team</a></li>
+        <li><a href="index.html#about"        class="nav-link">About Us</a></li>
+        <li><a href="contact.html"            class="nav-link">Contact</a></li>
+        <li><a href="duty-calculator.html"    class="nav-link active">🧮 Duty Calc</a></li>
+        <li><a href="special-order.html"      class="nav-link nav-cta">Get Your Car</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-header" data-page-key="duty-calculator" style="min-height:520px;padding:140px 0 100px;">
+    <div class="page-header-bg"></div>
+    <div class="page-header-glow"></div>
+    <div class="container page-header-content">
+      <div class="ph-badge"><div class="ph-badge-dot"></div>ROYX DRIVE — Import Duty Calculator</div>
+      <h1 class="page-header-title">Ghana Car Import<br>Duty Calculator</h1>
+      <p class="page-header-sub">Find out exactly how much you will pay in import duties before buying any vehicle. Instant, automatic estimates.</p>
+      <div class="page-header-actions">
+        <a href="#calculator" class="btn btn-red" style="display:inline-block;padding:14px 34px;font-size:1rem;border-radius:10px;text-decoration:none;font-weight:800;">Calculate Duty Now →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section style="background:#fff;padding:48px 0 36px;">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:32px;">
+        <h2 style="font-size:1.5rem;font-weight:900;color:#0d2a5e;margin-bottom:8px;">How It Works</h2>
+        <p style="color:#6b7280;font-size:.95rem;">Three simple steps to get your duty estimate</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:720px;margin:0 auto;">
+        <div style="text-align:center;padding:24px 16px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0d2a5e,#1a4d9e);color:#fff;font-size:1.3rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">1</div>
+          <h4 style="font-weight:800;color:#0d2a5e;margin-bottom:6px;">Enter Vehicle Details</h4>
+          <p style="font-size:.83rem;color:#6b7280;margin:0;line-height:1.6;">Search by Make &amp; Model or paste your VIN number</p>
+        </div>
+        <div style="text-align:center;padding:24px 16px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0d2a5e,#1a4d9e);color:#fff;font-size:1.3rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">2</div>
+          <h4 style="font-weight:800;color:#0d2a5e;margin-bottom:6px;">Click Search</h4>
+          <p style="font-size:.83rem;color:#6b7280;margin:0;line-height:1.6;">Our system silently fetches the latest customs data for you</p>
+        </div>
+        <div style="text-align:center;padding:24px 16px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#cc1616,#a91212);color:#fff;font-size:1.3rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">3</div>
+          <h4 style="font-weight:800;color:#0d2a5e;margin-bottom:6px;">See Your Duty</h4>
+          <p style="font-size:.83rem;color:#6b7280;margin:0;line-height:1.6;">Get the CIF value and total duty amount in Ghana Cedis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="duty-calc-section" id="calculator">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:28px;">
+        <h2 style="font-size:1.5rem;font-weight:900;color:#0d2a5e;margin-bottom:8px;">Import Duty Calculator</h2>
+        <p style="color:#6b7280;font-size:.9rem;">Enter the vehicle details — we handle the rest instantly</p>
+      </div>
+      <div class="duty-calc-card">
+        <div class="duty-calc-card-head">
+          <div>
+            <h3>Vehicle Duty Search</h3>
+            <p>Enter your vehicle's Make, Model and Year to get an instant duty estimate</p>
+          </div>
+        </div>
+        <form class="duty-standalone-form" id="dcForm">
+          <div class="duty-form-row">
+            <div class="duty-form-field">
+              <label for="dcMake">Make (Brand)</label>
+              <input type="text" id="dcMake" placeholder="e.g. Toyota" autocomplete="off" required />
+            </div>
+            <div class="duty-form-field">
+              <label for="dcModel">Model</label>
+              <input type="text" id="dcModel" placeholder="e.g. Corolla" autocomplete="off" required />
+            </div>
+            <div class="duty-form-field">
+              <label for="dcYear">Year of Manufacture</label>
+              <input type="number" id="dcYear" placeholder="e.g. 2020" min="2010" max="2025" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-red duty-calc-submit">Calculate Duty →</button>
+        </form>
+        <div id="dcResult" class="duty-page-result" style="display:none;"></div>
+        <div class="duty-calc-foot">
+          Results are estimates only — actual duty depends on vehicle condition and assessment date
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT DUTY INCLUDES -->
+  <section class="duty-info-section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:8px;">
+        <h2 style="font-size:1.4rem;font-weight:900;color:#0d2a5e;margin-bottom:8px;">What Does Import Duty Include?</h2>
+        <p style="color:#6b7280;font-size:.9rem;max-width:560px;margin:0 auto;">Ghana customs duty on vehicles is made up of several components. Here's what you're paying for:</p>
+      </div>
+      <div class="duty-info-grid">
+        <div class="duty-info-card">
+          <div class="duty-info-card-icon">🚢</div>
+          <h4>CIF Value</h4>
+          <p>Cost, Insurance &amp; Freight — the base value of the vehicle including shipping to Ghana.</p>
+        </div>
+        <div class="duty-info-card">
+          <div class="duty-info-card-icon">📦</div>
+          <h4>Import Duty</h4>
+          <p>Typically 5–20% of the CIF value depending on engine size and vehicle type.</p>
+        </div>
+        <div class="duty-info-card">
+          <div class="duty-info-card-icon">🧾</div>
+          <h4>VAT (15%)</h4>
+          <p>Value Added Tax applied on the CIF + import duty value of the vehicle.</p>
+        </div>
+        <div class="duty-info-card">
+          <div class="duty-info-card-icon">🏥</div>
+          <h4>NHIL &amp; GETFund</h4>
+          <p>National Health Insurance Levy (2.5%) and Ghana Education Trust Fund Levy (2.5%).</p>
+        </div>
+        <div class="duty-info-card">
+          <div class="duty-info-card-icon">🌍</div>
+          <h4>ECOWAS Levy</h4>
+          <p>A 0.5% levy for the Economic Community of West African States trade fund.</p>
+        </div>
+        <div class="duty-info-card">
+          <div class="duty-info-card-icon">💼</div>
+          <h4>Other Levies</h4>
+          <p>African Union levy (0.2%), EXIM (0.5%), and processing fees may also apply.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:linear-gradient(135deg,#060e1f,#0d2a5e);padding:64px 0;text-align:center;color:#fff;">
+    <div class="container">
+      <h2 style="font-size:1.7rem;font-weight:900;margin-bottom:12px;">Ready to Import Your Car?</h2>
+      <p style="color:rgba(255,255,255,.75);font-size:1rem;max-width:520px;margin:0 auto 28px;">Let ROYX DRIVE handle everything — sourcing, shipping, customs clearance, and delivery to your door. We make importing simple.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="special-order.html" class="btn btn-red" style="display:inline-block;padding:14px 32px;font-size:.95rem;font-weight:800;border-radius:10px;text-decoration:none;">Place a Special Order</a>
+        <a href="contact.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;font-size:.95rem;font-weight:700;border-radius:10px;border:2px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;">Contact Us →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:#f8faff;padding:60px 0;">
+    <div class="container" style="max-width:720px;">
+      <h2 style="font-size:1.4rem;font-weight:900;color:#0d2a5e;margin-bottom:28px;text-align:center;">Frequently Asked Questions</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <details style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px;">
+          <summary style="font-weight:700;color:#0d2a5e;cursor:pointer;list-style:none;display:flex;justify-content:space-between;">How accurate is this duty estimate? <span>+</span></summary>
+          <p style="margin:12px 0 0;font-size:.88rem;color:#6b7280;line-height:1.7;">The figures are based on current HDV (Home Delivery Value) benchmarks from Ghana Customs Authority. The estimate is accurate but final duty may vary slightly based on the vehicle's actual condition and assessment date.</p>
+        </details>
+        <details style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px;">
+          <summary style="font-weight:700;color:#0d2a5e;cursor:pointer;list-style:none;display:flex;justify-content:space-between;">Do I need a VIN to calculate duty? <span>+</span></summary>
+          <p style="margin:12px 0 0;font-size:.88rem;color:#6b7280;line-height:1.7;">No — you can search by Make, Model, and Year of Manufacture. VIN search is available if you have it and gives more precise results.</p>
+        </details>
+        <details style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px;">
+          <summary style="font-weight:700;color:#0d2a5e;cursor:pointer;list-style:none;display:flex;justify-content:space-between;">Can ROYX DRIVE pay the duty on my behalf? <span>+</span></summary>
+          <p style="margin:12px 0 0;font-size:.88rem;color:#6b7280;line-height:1.7;">Yes. We offer full customs clearance as part of our all-inclusive import service. Contact us for a complete landed cost quote that includes vehicle price, shipping, duty, and delivery.</p>
+        </details>
+        <details style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px;">
+          <summary style="font-weight:700;color:#0d2a5e;cursor:pointer;list-style:none;display:flex;justify-content:space-between;">What year vehicles can I import into Ghana? <span>+</span></summary>
+          <p style="margin:12px 0 0;font-size:.88rem;color:#6b7280;line-height:1.7;">Ghana restricts imports to vehicles not older than 10 years from their year of manufacture. Our team will advise you on eligibility for any vehicle you're considering.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="assets/logo/royx-drive-logo-white.svg" alt="ROYX DRIVE" class="footer-logo-icon" />
+            <div class="footer-logo-text">
+              <span class="footer-logo-name">ROYX DRIVE</span>
+              <span class="footer-logo-sub">A ROYX LOGISTICS COMPANY</span>
+            </div>
+          </div>
+          <p>Forward-thinking automobile logistics importing quality vehicles from USA, Canada &amp; China to Ghana.</p>
+          <div class="footer-social">
+            <a href="https://wa.me/233595213138" target="_blank" class="f-soc">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Quick Links</div>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="inventory.html">Used Cars</a>
+            <a href="new-cars.html">New Cars</a>
+            <a href="special-order.html">Special Order</a>
+            <a href="duty-calculator.html">Duty Calculator</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Services</div>
+          <div class="footer-links">
+            <a href="#">Car Sourcing</a>
+            <a href="#">International Shipping</a>
+            <a href="#">Customs Clearance</a>
+            <a href="#">Doorstep Delivery</a>
+            <a href="special-order.html">Special Orders</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Contact</div>
+          <div class="footer-ci"><span class="footer-ci-icon">📞</span><div><a href="tel:+233595213138">+233 595 213 138</a></div></div>
+          <div class="footer-ci"><span class="footer-ci-icon">📧</span><div><a href="mailto:royxlogistics@gmail.com">royxlogistics@gmail.com</a></div></div>
+          <div class="footer-ci"><span class="footer-ci-icon">📍</span><div><span>Accra, Ghana</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 ROYX DRIVE. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="float-btns">
+    <button class="btt-btn" id="bttBtn"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg></button>
+    <a href="tel:+233595213138" class="call-btn"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></a>
+    <a href="https://wa.me/233595213138" target="_blank" class="wa-btn">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js?v=3"></script>
+  <script src="js/main.js?v=8"></script>
+  <script src="js/chatbot.js?v=2"></script>
+  <script>
+    document.querySelectorAll('details').forEach(d => {
+      d.addEventListener('toggle', function() {
+        var span = this.querySelector('summary span');
+        if (span) span.textContent = this.open ? '−' : '+';
+      });
+    });
+  </script>
+  <script>
+  (function () {
+    var API = 'https://zsixwqrvdupgkiqazdkc.supabase.co/functions/v1/duty-calc';
+
+    function fmtGHS(v) {
+      var n = parseFloat(v);
+      return isNaN(n) ? v : 'GH₵ ' + n.toLocaleString('en-GH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtUSD(v) {
+      var n = parseFloat(v);
+      return isNaN(n) ? v : '$' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+
+    function showLoading(el) {
+      el.style.display = 'block';
+      el.innerHTML = '<div class="duty-loading"><div class="duty-spinner"></div><p>Looking up duty data…</p></div>';
+    }
+    function showError(el, msg) {
+      el.innerHTML = '<div class="duty-error"><span>⚠️</span><p>' + msg + '</p></div>';
+    }
+    var _pg = { rows: [], page: 0, per: 10, label: '', el: null };
+
+    function renderPage() {
+      var rows  = _pg.rows, page = _pg.page, per = _pg.per;
+      var total = rows.length, start = page * per, end = Math.min(start + per, total), pages = Math.ceil(total / per);
+      var html = '<div class="duty-results">';
+      html += '<p class="duty-results-note">Showing ' + (start+1) + '–' + end + ' of <strong>' + total + '</strong> results for <strong>' + _pg.label + '</strong></p>';
+      html += '<div class="duty-table-wrap"><table class="duty-table">';
+      html += '<thead><tr><th>#</th><th>Trim</th><th>CIF (USD)</th><th>CIF (GHS)</th><th>Total Duty</th><th>Date</th></tr></thead>';
+      html += '<tbody>';
+      rows.slice(start, end).forEach(function (r, i) {
+        html += '<tr>';
+        html += '<td>' + (start + i + 1) + '</td>';
+        html += '<td><strong>' + (r.trim || '—') + '</strong></td>';
+        html += '<td>' + fmtUSD(r.hdvUsd) + '</td>';
+        html += '<td>' + fmtGHS(r.cifGhs) + '</td>';
+        html += '<td class="duty-td-total">' + fmtGHS(r.totalTaxGhs) + '</td>';
+        html += '<td>' + (r.assessmentDate || '—') + '</td>';
+        html += '</tr>';
+      });
+      html += '</tbody></table></div>';
+      if (pages > 1) {
+        html += '<div class="duty-pagination">';
+        html += '<button class="duty-pg-btn" ' + (page===0?'disabled':'') + ' onclick="window._pgNav(-1)">← Prev</button>';
+        html += '<span>' + (page+1) + ' / ' + pages + '</span>';
+        html += '<button class="duty-pg-btn" ' + (end>=total?'disabled':'') + ' onclick="window._pgNav(1)">Next →</button>';
+        html += '</div>';
+      }
+      html += '<p class="duty-results-disclaimer">Estimates based on official customs benchmarks. Actual duty depends on vehicle condition and final assessment.</p>';
+      html += '</div>';
+      _pg.el.innerHTML = html;
+    }
+
+    window._pgNav = function(dir) { _pg.page += dir; renderPage(); };
+
+    function showResults(el, data) {
+      _pg.rows  = data.results;
+      _pg.page  = 0;
+      _pg.label = data.year + ' ' + data.make + ' ' + data.model;
+      _pg.el    = el;
+      renderPage();
+    }
+
+    document.getElementById('dcForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var make  = document.getElementById('dcMake').value.trim();
+      var model = document.getElementById('dcModel').value.trim();
+      var year  = document.getElementById('dcYear').value.trim();
+      var resultEl = document.getElementById('dcResult');
+      showLoading(resultEl);
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 20000);
+      fetch(API + '?make=' + encodeURIComponent(make) + '&model=' + encodeURIComponent(model) + '&year=' + encodeURIComponent(year), {
+        signal: ctrl.signal
+      })
+        .then(function (r) { clearTimeout(timer); return r.json(); })
+        .then(function (data) {
+          if (data.error) { showError(resultEl, data.error); return; }
+          if (!data.results || !data.results.length) { showError(resultEl, 'No duty data found for this vehicle. Try a different model name or contact us for a manual estimate.'); return; }
+          showResults(resultEl, data);
+        })
+        .catch(function (err) {
+          clearTimeout(timer);
+          showError(resultEl, err && err.name === 'AbortError' ? 'Request timed out. Please check your connection and try again.' : 'Could not reach the duty lookup service. Please try again.');
+        });
+    });
+  })();
+  </script>
+</body>
+</html>

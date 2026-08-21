@@ -299,7 +299,7 @@
 
 })();
 
-/* ── PAGE HERO IMAGE LOADER (loads from Supabase page_heroes table) ── */
+/* ── PAGE HERO LOADER — image (poster) + optional video from Supabase page_heroes ── */
 (function () {
   var header = document.querySelector('.page-header[data-page-key]');
   if (!header) return;
@@ -307,36 +307,165 @@
   var bg  = header.querySelector('.page-header-bg');
   if (!bg) return;
 
-  /* Default fallback images per page (shown instantly if Supabase is slow) */
   var defaults = {
     'inventory':     'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&h=700&fit=crop&q=75',
     'new-cars':      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1920&h=700&fit=crop&q=75',
     'gallery':       'https://images.unsplash.com/photo-1562141961-b9fa93d12f6a?w=1920&h=700&fit=crop&q=75',
     'special-order': 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=700&fit=crop&q=75',
-    'contact':       'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1920&h=700&fit=crop&q=75'
+    'contact':       'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1920&h=700&fit=crop&q=75',
+    'team':          'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&h=700&fit=crop&q=75',
+    'testimonials':    'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&h=700&fit=crop&q=75',
+    'duty-calculator': 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1920&h=700&fit=crop&q=75'
   };
 
+  var lsImgKey = 'royx_hero_' + key;
+  var lsVidKey = 'royx_hero_vid_' + key;
+  /* true once a video has actually started playing — stops the poster re-appearing */
+  var _videoPlaying = false;
+
+  /* Show image as poster; blocked after video starts playing */
   function applyImg(url) {
     if (!url) return;
     var img = new Image();
     img.onload = function () {
+      if (_videoPlaying) return;
       bg.style.backgroundImage = "url('" + url + "')";
+      bg.style.opacity = '';
       bg.classList.add('ph-loaded');
     };
     img.src = url;
   }
 
-  /* Apply default immediately so there's no blank wait */
-  if (defaults[key]) applyImg(defaults[key]);
+  function getYouTubeId(url) {
+    var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    return m ? m[1] : null;
+  }
 
-  /* Then try Supabase for any admin override */
+  /* Called the moment a video (iframe or <video>) actually starts playing.
+     Fades the video in and the poster image out simultaneously. */
+  function showVideoOver(el, isIframe) {
+    _videoPlaying = true;
+    if (isIframe) el.style.opacity = '0.75';
+    else el.classList.add('ph-vid-ready');
+    if (window._phPreloadStyle) { window._phPreloadStyle.remove(); window._phPreloadStyle = null; }
+    bg.style.transition = 'opacity 0.9s ease';
+    bg.style.opacity = '0';
+    setTimeout(function () { bg.style.backgroundImage = 'none'; bg.classList.remove('ph-loaded'); }, 900);
+  }
+
+  function applyYouTube(videoId) {
+    removeVideo();
+    var wrap = document.createElement('div');
+    wrap.setAttribute('data-ph-vid', '');
+    wrap.style.cssText = 'position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none;';
+    var iframe = document.createElement('iframe');
+    /* enablejsapi=1 lets YouTube post onStateChange so we know exactly when playback starts */
+    iframe.src = 'https://www.youtube.com/embed/' + videoId +
+      '?autoplay=1&mute=1&loop=1&playlist=' + videoId +
+      '&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1&enablejsapi=1';
+    /* scale(1.28) crops the edges where the YouTube title and logo appear */
+    iframe.style.cssText = 'position:absolute;top:50%;left:50%;' +
+      'width:100vw;height:56.25vw;min-height:100%;min-width:177.78vh;' +
+      'transform:translate(-50%,-50%) scale(1.28);' +
+      'border:none;opacity:0;transition:opacity 0.9s ease;';
+    iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    iframe.setAttribute('allowfullscreen', '');
+    wrap.appendChild(iframe);
+    header.insertBefore(wrap, header.firstChild);
+
+    function onYTMsg(e) {
+      if (e.origin !== 'https://www.youtube.com') return;
+      try {
+        var d = JSON.parse(e.data);
+        if (d.event === 'onStateChange' && d.info === 1) {
+          window.removeEventListener('message', onYTMsg);
+          clearTimeout(fallback);
+          showVideoOver(iframe, true);
+        }
+      } catch (err) {}
+    }
+    window.addEventListener('message', onYTMsg);
+    var fallback = setTimeout(function () {
+      window.removeEventListener('message', onYTMsg);
+      showVideoOver(iframe, true);
+    }, 3000);
+  }
+
+  function applyVideo(url) {
+    if (!url) return;
+    var ytId = getYouTubeId(url);
+    if (ytId) { applyYouTube(ytId); return; }
+    removeVideo();
+    var vid = document.createElement('video');
+    vid.className = 'ph-video';
+    vid.setAttribute('autoplay', '');
+    vid.setAttribute('muted', '');
+    vid.setAttribute('loop', '');
+    vid.setAttribute('playsinline', '');
+    vid.setAttribute('data-ph-vid', '');
+    vid.muted = true;
+    vid.volume = 0;
+    var src = document.createElement('source');
+    src.src = url; src.type = 'video/mp4';
+    vid.appendChild(src);
+    vid.addEventListener('canplay', function () {
+      clearTimeout(mp4Fallback);
+      showVideoOver(vid, false);
+    }, { once: true });
+    var mp4Fallback = setTimeout(function () { showVideoOver(vid, false); }, 3000);
+    header.insertBefore(vid, header.firstChild);
+    vid.play().catch(function () {});
+  }
+
+  function removeVideo() {
+    _videoPlaying = false;
+    var v = header.querySelector('[data-ph-vid]');
+    if (v) v.remove();
+  }
+
+  var cachedImg = null;
+  var cachedVid = null;
+  try { cachedImg = localStorage.getItem(lsImgKey); cachedVid = localStorage.getItem(lsVidKey); } catch(e) {}
+
+  /* Always show poster image first — instant on repeat visits, default on first */
+  if (cachedImg) { applyImg(cachedImg); }
+  else { applyImg(defaults[key]); }
+
+  /* Then silently load video on top — crossfades in when it's actually playing */
+  if (cachedVid) { applyVideo(cachedVid); }
+
   if (window.RoyxSB) {
     window.RoyxSB.from('page_heroes')
-      .select('image_url')
+      .select('image_url, video_url')
       .eq('page_key', key)
       .maybeSingle()
       .then(function (res) {
-        if (res.data && res.data.image_url) applyImg(res.data.image_url);
+        /* If there was a DB/network error, preserve cached data rather than wiping it */
+        if (res.error) return;
+        if (!res.data) {
+          try { localStorage.removeItem(lsImgKey); localStorage.removeItem(lsVidKey); } catch(e) {}
+          removeVideo();
+          return;
+        }
+        var vidUrl = res.data.video_url || null;
+        var imgUrl = res.data.image_url || null;
+
+        /* Update poster image cache independently of video */
+        if (imgUrl) {
+          try { localStorage.setItem(lsImgKey, imgUrl); } catch(e) {}
+          if (imgUrl !== cachedImg) applyImg(imgUrl);
+        } else {
+          try { localStorage.removeItem(lsImgKey); } catch(e) {}
+        }
+
+        /* Update video cache independently of image */
+        if (vidUrl) {
+          try { localStorage.setItem(lsVidKey, vidUrl); } catch(e) {}
+          if (vidUrl !== cachedVid) applyVideo(vidUrl);
+        } else {
+          try { localStorage.removeItem(lsVidKey); } catch(e) {}
+          if (cachedVid) removeVideo();
+        }
       });
   }
 })();

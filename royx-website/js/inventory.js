@@ -103,12 +103,12 @@
      LOCAL STORAGE FALLBACK HELPERS
      ========================================== */
   function lsGetInventory() {
-    try { const d = localStorage.getItem('royx_inventory'); return d ? JSON.parse(d) : DEFAULT_INVENTORY; }
-    catch { return DEFAULT_INVENTORY; }
+    try { const d = localStorage.getItem('royx_inventory'); return d ? JSON.parse(d) : []; }
+    catch { return []; }
   }
   function lsGetNewCars() {
-    try { const d = localStorage.getItem('royx_new_cars'); return d ? JSON.parse(d) : DEFAULT_NEW_CARS; }
-    catch { return DEFAULT_NEW_CARS; }
+    try { const d = localStorage.getItem('royx_new_cars'); return d ? JSON.parse(d) : []; }
+    catch { return []; }
   }
   function lsSaveInventory(data) { try { localStorage.setItem('royx_inventory', JSON.stringify(data)); } catch(e){} }
   function lsSaveNewCars(data)   { try { localStorage.setItem('royx_new_cars',  JSON.stringify(data)); } catch(e){} }
@@ -168,6 +168,7 @@
             <a class="btn btn-blue btn-sm" href="car-detail.html?id=${car.id}">View Details</a>
             <button class="btn btn-outline btn-sm" onclick="RoyxInventory.openInquiry('${car.id}')">Quick Inquire</button>
           </div>
+          <button class="btn-duty" type="button" style="width:100%;margin-top:8px;" data-duty-make="${(car.brand||'').replace(/"/g,'&quot;')}" data-duty-model="${(car.model||'').replace(/"/g,'&quot;')}" data-duty-year="${car.year||''}">📋 Check Estimated Duty</button>
         </div>
       </div>`;
   }
@@ -219,7 +220,17 @@
     if (window.SUPABASE_READY) {
       window.RoyxSB.from('inventory').select(SLIM_SELECT).order('id', { ascending: false })
         .then(function(res) {
-          _cachedInventory = (res.data || []).map(fromRow);
+          if (!res.error && res.data && res.data.length) {
+            _cachedInventory = res.data.map(fromRow);
+            lsSaveInventory(_cachedInventory);
+          } else {
+            /* Supabase returned error or empty — keep existing cache */
+            if (!_cachedInventory.length) _cachedInventory = lsGetInventory();
+          }
+          callback(_cachedInventory);
+        })
+        .catch(function() {
+          if (!_cachedInventory.length) _cachedInventory = lsGetInventory();
           callback(_cachedInventory);
         });
     } else {
@@ -232,7 +243,16 @@
     if (window.SUPABASE_READY) {
       window.RoyxSB.from('new_cars').select(SLIM_SELECT).order('id', { ascending: false })
         .then(function(res) {
-          _cachedNewCars = (res.data || []).map(fromRow);
+          if (!res.error && res.data && res.data.length) {
+            _cachedNewCars = res.data.map(fromRow);
+            lsSaveNewCars(_cachedNewCars);
+          } else {
+            if (!_cachedNewCars.length) _cachedNewCars = lsGetNewCars();
+          }
+          callback(_cachedNewCars);
+        })
+        .catch(function() {
+          if (!_cachedNewCars.length) _cachedNewCars = lsGetNewCars();
           callback(_cachedNewCars);
         });
     } else {
@@ -352,6 +372,10 @@
     const grid = document.getElementById('inventoryGrid');
     if (!grid) return;
 
+    /* Show cached cars instantly while Supabase fetches */
+    var instant = lsGetInventory().filter(function(c){ return c.type !== 'new'; });
+    if (instant.length) renderCars(instant, 'inventoryGrid');
+
     listenInventory(cars => {
       const usedCars = cars.filter(c => c.type !== 'new');
       _cachedInventory = usedCars;
@@ -395,12 +419,16 @@
   /* New cars page */
   function initNewCarsPage() {
     if (!document.getElementById('newCarsGrid')) return;
+    var instantNew = lsGetNewCars();
+    if (instantNew.length) renderCars(instantNew, 'newCarsGrid');
     listenNewCars(cars => renderCars(cars, 'newCarsGrid'));
   }
 
   /* Homepage featured section */
   function initHomeFeatured() {
     if (!document.getElementById('featuredGrid')) return;
+    var instantFeat = lsGetInventory().filter(function(c){ return c.featured && c.available !== false; }).slice(0, 3);
+    if (instantFeat.length) renderCars(instantFeat, 'featuredGrid');
     listenInventory(cars => {
       const featured = cars.filter(c => c.featured && c.available !== false).slice(0, 3);
       renderCars(featured, 'featuredGrid');
@@ -427,19 +455,79 @@
   };
 
   /* ==========================================
+     INSTANT CACHE RENDER
+     Renders from localStorage synchronously — no Supabase wait.
+     Called on every page restore so the grid is never empty.
+     ========================================== */
+  function renderFromCache() {
+    var inv = document.getElementById('inventoryGrid');
+    if (inv) {
+      var cached = lsGetInventory().filter(function(c){ return c.type !== 'new'; });
+      if (cached.length) renderCars(cached, 'inventoryGrid');
+    }
+    var newG = document.getElementById('newCarsGrid');
+    if (newG) {
+      var cachedNew = lsGetNewCars();
+      if (cachedNew.length) renderCars(cachedNew, 'newCarsGrid');
+    }
+    var feat = document.getElementById('featuredGrid');
+    if (feat) {
+      var cachedFeat = lsGetInventory().filter(function(c){ return c.featured && c.available !== false; }).slice(0, 3);
+      if (cachedFeat.length) renderCars(cachedFeat, 'featuredGrid');
+    }
+  }
+
+  /* ==========================================
      AUTO-INIT
      ========================================== */
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', function() {
     initInventoryPage();
     initNewCarsPage();
     initHomeFeatured();
   });
 
   window.addEventListener('pageshow', function(e) {
+    /* Detect Back navigation two ways:
+       1. e.persisted = true  → bfcache restore (common on iOS Safari / mobile)
+       2. performance.navigation.type === 2 → back_forward full reload (common on desktop Chrome
+          when bfcache is disabled by an open Supabase WebSocket connection)
+       Both cases need us to re-render cars. */
+    var navType = (typeof performance !== 'undefined' && performance.navigation)
+                  ? performance.navigation.type : -1;
+    var isBackNav = e.persisted || navType === 2;
+
+    if (!isBackNav) return;
+
+    /* Step 1: show cached cars from localStorage instantly — zero network wait */
+    renderFromCache();
+
+    /* Step 2: if bfcache (DOMContentLoaded did NOT re-fire), run full re-init.
+       For non-bfcache back_forward, DOMContentLoaded already ran so Supabase
+       is already fetching — renderFromCache() above is enough. */
     if (e.persisted) {
       initInventoryPage();
       initNewCarsPage();
       initHomeFeatured();
+    }
+
+    /* Step 3: safety net — if grid still empty after 2.5s (Supabase failed,
+       timed out, or localStorage was empty), force a full page reload.
+       Cap at 2 reloads to prevent an infinite loop on very slow connections. */
+    var hasGrid = document.getElementById('inventoryGrid') ||
+                  document.getElementById('newCarsGrid');
+    if (hasGrid) {
+      setTimeout(function() {
+        var hasCars = document.querySelector('#inventoryGrid .car-card, #newCarsGrid .car-card');
+        if (!hasCars) {
+          var attempts = parseInt(sessionStorage.getItem('_rxReload') || '0');
+          if (attempts < 2) {
+            sessionStorage.setItem('_rxReload', attempts + 1);
+            location.reload();
+          }
+        } else {
+          sessionStorage.removeItem('_rxReload');
+        }
+      }, 2500);
     }
   });
 

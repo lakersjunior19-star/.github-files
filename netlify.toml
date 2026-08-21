@@ -1,0 +1,3 @@
+[build]
+  publish = "royx-website"
+  functions = "netlify/functions"

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -20,7 +20,7 @@
     .team-hero::after {
       content: '';
       position: absolute; inset: 0;
-      background: rgba(3, 8, 20, 0.68);
+      background: rgba(3, 8, 20, 0.42);
       z-index: 1;
     }
     /* Gradient overlay sits above the dark layer */
@@ -621,15 +621,11 @@
      Gorgeous themed gradients that work offline, always load.
      ═══════════════════════════════════════════════════════════════ */
 
-  /* ── HERO: rich layered gradient replaces Unsplash URL ── */
-  .team-hero {
-    background: linear-gradient(135deg, #0d2a5e 0%, #1a3d84 100%) !important;
-  }
-  /* No photo to darken anymore — let the radial accents breathe */
-  .team-hero::after { background: none !important; }
-  /* Admin-set hero photo fades in over the gradient at 35% */
+  /* ── HERO background ── */
+  .team-hero { background: #0a1628; }
+  /* Photo fades in at proper opacity */
   .team-hero .page-header-bg { z-index: 1; }
-  .team-hero .page-header-bg.ph-loaded { opacity: 0.35; }
+  .team-hero .page-header-bg.ph-loaded { opacity: 0.75; }
 
   /* ── PROCESS STEP VISUALS: themed gradient panels ── */
   .process-step-img { display: none !important; }
@@ -638,13 +634,13 @@
     width: 100%; height: 100%;
     position: relative; overflow: hidden;
   }
-  /* Step 1 – Consultation: soft blue */
+  /* Step 1 — Consultation: soft blue */
   .pv-consult { background: linear-gradient(135deg, #e8f0ff 0%, #dbeafe 55%, #eff6ff 100%); }
-  /* Step 2 – Inspection: soft green */
+  /* Step 2 — Inspection: soft green */
   .pv-inspect { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 55%, #e8f5ef 100%); }
-  /* Step 3 – Shipping: soft sky */
+  /* Step 3 — Shipping: soft sky */
   .pv-ship    { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 55%, #e8f4fd 100%); }
-  /* Step 4 – Keys: soft rose */
+  /* Step 4 — Keys: soft rose */
   .pv-keys    { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 55%, #fdf2f4 100%); }
 
   .pv-shine     { display: none; }
@@ -751,7 +747,8 @@
       <li><a href="team.html"          class="nav-link active">Our Team</a></li>
       <li><a href="index.html#about"   class="nav-link">About Us</a></li>
       <li><a href="contact.html"       class="nav-link">Contact</a></li>
-      <li><a href="special-order.html" class="nav-link nav-cta">Get Your Car</a></li>
+      <li><a href="duty-calculator.html" class="nav-link">🧮 Duty Calc</a></li>
+        <li><a href="special-order.html" class="nav-link nav-cta">Get Your Car</a></li>
     </ul>
   </div>
 </nav>
@@ -766,10 +763,6 @@
       <h1>The People Driving<br>Your <span>Vision</span> Forward</h1>
       <p>Behind every car we deliver is a dedicated team of logistics specialists, customer advocates, and automobile experts who work tirelessly to make your import journey smooth, transparent, and stress-free.</p>
       <div class="team-hero-ctas">
-        <button class="btn-chat" onclick="openChat()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
-          Chat with RoxyAI
-        </button>
         <a href="https://wa.me/233595213138" target="_blank" class="btn-wa">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.845L0 24l6.29-1.497A11.936 11.936 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.77-.535-5.322-1.464l-.38-.228-3.739.89.939-3.63-.25-.394A9.942 9.942 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
           WhatsApp Us
@@ -843,7 +836,7 @@
         <div class="tl-year">2025</div>
         <div class="tl-dot"></div>
         <div>
-          <div class="tl-title">ROYX DRIVE &amp; RoxyAI</div>
+          <div class="tl-title">ROYX DRIVE AI Assistant</div>
           <div class="tl-desc">Rebranded as ROYX DRIVE. Launched our digital platform and AI assistant, serving clients 24/7.</div>
         </div>
       </div>
@@ -874,12 +867,12 @@
 </section>
 
 
-<!-- TESLA-STYLE DUAL CTA – after team section -->
+<!-- TESLA-STYLE DUAL CTA — after team section -->
 <div class="tesla-cta-bar">
   <div class="container">
     <button class="tcta-btn" onclick="openChat()">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
-      Ask RoxyAI a Question
+      Chat with Our AI Assistant
     </button>
     <div class="tcta-divider"></div>
     <a href="https://wa.me/233595213138" target="_blank" class="tcta-btn tcta-wa">
@@ -970,7 +963,7 @@
           Our main operations hub. This is where we manage customer relations, customs coordination, DVLA registration, and final vehicle delivery. We serve clients across all regions of Ghana.
           <div class="office-hours">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
-            Mon – Sat &nbsp;|&nbsp; 8:00 AM – 7:00 PM GMT
+            Mon — Sat &nbsp;|&nbsp; 8:00 AM — 7:00 PM GMT
           </div>
           <span class="office-tag">Main Operations</span>
         </div>
@@ -1019,7 +1012,7 @@
           </div>
         </div>
         <div class="office-card-body">
-          Our China partnerships give us direct access to factory-fresh vehicles including BYD, Chery, MG, Haval, and more. New cars from China at prices 20–35% below European import rates.
+          Our China partnerships give us direct access to factory-fresh vehicles including BYD, Chery, MG, Haval, and more. New cars from China at prices 20—35% below European import rates.
           <span class="office-tag">Brand New | EV</span>
         </div>
       </div>
@@ -1028,7 +1021,7 @@
 </section>
 
 
-<!-- TESLA-STYLE DUAL CTA – after offices section -->
+<!-- TESLA-STYLE DUAL CTA — after offices section -->
 <div class="tesla-cta-bar">
   <div class="container">
     <a href="special-order.html" class="tcta-btn tcta-order">
@@ -1048,17 +1041,16 @@
   <div class="container">
     <div class="ai-promo-inner">
       <div class="ai-promo-text rxy-reveal">
-        <div class="eyebrow" style="background:rgba(204,22,22,.2);border:1px solid rgba(204,22,22,.35);">AI Assistant</div>
         <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Instant Answers, 24 Hours a Day</h2>
-        <p>RoxyAI is our intelligent assistant that knows everything about car importing to Ghana. Ask any question — from delivery timelines to customs processes — and get an instant, accurate answer.</p>
-        <p>When you're ready to speak to a human, RoxyAI connects you directly to our team and sends them a full summary of your conversation so you never have to repeat yourself.</p>
+        <p>Our AI assistant knows everything about car importing to Ghana. Ask any question — from delivery timelines to customs processes — and get an instant, accurate answer.</p>
+        <p>When you're ready to speak to a human, it connects you directly to our team so you never have to repeat yourself.</p>
         <ul class="ai-features">
           <li>Answers 30+ common car import questions instantly</li>
           <li>Explains clean title vs. salvage, costs, timelines</li>
           <li>Connects you to the team with full conversation context</li>
           <li>Available 24/7 — no waiting, no hold music</li>
         </ul>
-        <button class="btn-open-chat" onclick="openChat()">
+        <button class="btn-open-chat" onclick="window.rxToggleChat()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
           Start Chatting Now
         </button>
@@ -1068,12 +1060,12 @@
           <div class="acp-header">
             <div class="acp-avatar">RX</div>
             <div>
-              <div class="acp-name">RoxyAI</div>
+              <div class="acp-name">ROYX DRIVE</div>
               <div class="acp-status"><span class="acp-dot"></span> Online — ROYX DRIVE</div>
             </div>
           </div>
           <div class="acp-messages">
-            <div class="acp-msg bot">Hello! I'm RoxyAI 👋 How can I help you import your dream car today?</div>
+            <div class="acp-msg bot">Hello! Welcome to ROYX DRIVE. How can I help you import your dream car today?</div>
             <div class="acp-msg user">How long does shipping from USA take?</div>
             <div class="acp-typing">
               <div class="acp-dot-t"></div>
@@ -1097,7 +1089,7 @@
     <div class="rxy-reveal">
       <div class="section-eyebrow">Ready to Start?</div>
       <h2 class="section-title" style="margin-bottom:16px;">Let's Find Your Perfect Car</h2>
-      <p class="cta-lead" style="max-width:520px;margin:0 auto 36px;font-size:1rem;line-height:1.7;">Whether you know exactly what you want or need guidance, our team is ready to help. Reach us on WhatsApp, email, or right here through RoxyAI.</p>
+      <p class="cta-lead" style="max-width:520px;margin:0 auto 36px;font-size:1rem;line-height:1.7;">Whether you know exactly what you want or need guidance, our team is ready to help. Reach us on WhatsApp, email, or right here through our AI assistant.</p>
       <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
         <a href="https://wa.me/233595213138" target="_blank" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:9px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.845L0 24l6.29-1.497A11.936 11.936 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.954 0-3.77-.535-5.322-1.464l-.38-.228-3.739.89.939-3.63-.25-.394A9.942 9.942 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
@@ -1158,7 +1150,7 @@
           <li><a href="https://wa.me/233595213138" target="_blank">&#128241; +233 595 213 138</a></li>
           <li><a href="mailto:royxlogistics@gmail.com">&#9993; royxlogistics@gmail.com</a></li>
           <li><a href="#">&#128205; Accra, Ghana</a></li>
-          <li style="color:rgba(255,255,255,.45);font-size:.8rem;margin-top:8px;">Mon – Sat: 8am – 7pm GMT</a></li>
+          <li style="color:rgba(255,255,255,.45);font-size:.8rem;margin-top:8px;">Mon — Sat: 8am — 7pm GMT</a></li>
         </ul>
       </div>
     </div>
@@ -1168,48 +1160,12 @@
   </div>
 </footer>
 
-<!-- ═══ FLOATING CHAT BUBBLE ═══ -->
-<button class="rxy-chat-bubble" id="chatBubble" onclick="toggleChat()" title="Chat with RoxyAI" aria-label="Open chat">
-  <span class="chat-unread" id="chatUnread">1</span>
-  <span class="icon-chat">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
-  </span>
-  <span class="icon-close" style="position:absolute;">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M18 6 6 18M6 6l12 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
-  </span>
-</button>
-
-<!-- ═══ CHAT PANEL ═══ -->
-<div class="rxy-chat-panel" id="chatPanel">
-  <div class="rcp-header">
-    <div class="rcp-avatar-wrap">
-      <div class="rcp-avatar">RX</div>
-      <div class="rcp-online"></div>
-    </div>
-    <div class="rcp-info">
-      <div class="rcp-name">RoxyAI</div>
-      <div class="rcp-subtitle">ROYX DRIVE Virtual Assistant</div>
-    </div>
-    <button class="rcp-close" onclick="toggleChat()">&#215;</button>
-  </div>
-
-  <div class="rcp-messages" id="rcpMessages"></div>
-
-  <div class="rcp-quick-replies" id="rcpQuickReplies"></div>
-
-  <div class="rcp-input-wrap">
-    <textarea class="rcp-input" id="rcpInput" placeholder="Ask anything about car imports..." rows="1"></textarea>
-    <button class="rcp-send" id="rcpSendBtn" onclick="sendUserMsg()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M22 2L11 13M22 2 15 22 11 13 2 9l20-7z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-    </button>
-  </div>
-</div>
 
 <!-- ═══ SCRIPTS ═══ -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js"></script>
-<script src="js/main.js"></script>
-<script src="js/chatbot.js"></script>
+<script src="js/supabase-config.js?v=3"></script>
+<script src="js/main.js?v=8"></script>
+<script src="js/chatbot.js?v=2"></script>
 <script>
 // ─── SUPABASE CONFIG (active project — matches supabase-config.js) ──────
 var SUPA_URL  = 'https://zsixwqrvdupgkiqazdkc.supabase.co';
@@ -1264,25 +1220,6 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', loadProcessVideos);
 } else { loadProcessVideos(); }
 
-// ─── TEAM HERO BACKGROUND IMAGE (reads from site_videos table) ────────────
-(function() {
-  function applyTeamHeroBg(url) {
-    if (!url) return;
-    var bg = document.querySelector('.team-hero .page-header-bg');
-    if (!bg) return;
-    var img = new Image();
-    img.onload = function() {
-      bg.style.backgroundImage = "url('" + url.replace(/'/g, "\\'") + "')";
-      bg.classList.add('ph-loaded');
-    };
-    img.src = url;
-  }
-  Promise.resolve(fetch(SUPA_URL + '/rest/v1/site_videos?select=youtube_url&section_key=eq.team_hero_img&limit=1', {
-    headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON }
-  })).then(function(r){ return r.json(); }).then(function(data) {
-    if (Array.isArray(data) && data.length && data[0].youtube_url) applyTeamHeroBg(data[0].youtube_url);
-  }).catch(function(){});
-})();
 
 
 function renderTeam(members) {
@@ -1337,11 +1274,11 @@ var BOT_RESPONSES = [
   { p: ['hello','hi','hey','good morning','good afternoon','good evening','greetings'],
     r: 'Hello! Welcome to ROYX DRIVE 👋\n\nI\'m RoxyAI, your car import assistant. I can answer questions about shipping timelines, costs, titles, customs, and more.\n\nWhat would you like to know?' },
   { p: ['how long','delivery time','shipping time','how many days','how many weeks','when will','arrives'],
-    r: 'Delivery timelines from order to Accra port:\n\n🇺🇸 **USA/Canada** — 45–75 days\n🇨🇳 **China (new cars)** — 35–55 days\n\nThis includes sourcing, inspection, shipping, and Ghana customs clearance. Once your car clears the port, we notify you immediately and arrange final delivery.' },
+    r: 'Delivery timelines from order to Accra port:\n\n🇺🇸 **USA/Canada** — 45—75 days\n🇨🇳 **China (new cars)** — 35—55 days\n\nThis includes sourcing, inspection, shipping, and Ghana customs clearance. Once your car clears the port, we notify you immediately and arrange final delivery.' },
   { p: ['how much','price','cost','fee','rate','charge','budget','expensive','cheap','affordable'],
-    r: 'Our pricing depends on the vehicle and origin country.\n\nAs a rough guide:\n• **Used from USA/Canada** — Car price + approx $1,500–$3,000 for shipping & logistics\n• **New from China** — Often 20–35% below local dealer prices\n\nTell us the make, model, year, and your budget, and we\'ll give you a full transparent breakdown — no hidden fees.' },
+    r: 'Our pricing depends on the vehicle and origin country.\n\nAs a rough guide:\n• **Used from USA/Canada** — Car price + approx $1,500—$3,000 for shipping & logistics\n• **New from China** — Often 20—35% below local dealer prices\n\nTell us the make, model, year, and your budget, and we\'ll give you a full transparent breakdown — no hidden fees.' },
   { p: ['clean title','salvage','rebuilt','difference between'],
-    r: 'Great question!\n\n✅ **Clean Title** — Never been written off. Full value, easy to insure, straightforward for DVLA. Premium price.\n\n🔧 **Salvage/Rebuilt** — Was written off, professionally repaired. Typically 20–35% cheaper. We provide full inspection reports and documentation for these.\n\nBoth are legitimate options. Many of our clients choose salvage rebuilt for a premium car at a lower price.' },
+    r: 'Great question!\n\n✅ **Clean Title** — Never been written off. Full value, easy to insure, straightforward for DVLA. Premium price.\n\n🔧 **Salvage/Rebuilt** — Was written off, professionally repaired. Typically 20—35% cheaper. We provide full inspection reports and documentation for these.\n\nBoth are legitimate options. Many of our clients choose salvage rebuilt for a premium car at a lower price.' },
   { p: ['inspect','photos','video','condition report','see the car','carfax'],
     r: 'Absolutely — we share full documentation before any payment:\n\n📸 High-res exterior & interior photos\n🎥 Video of the running engine\n📋 Carfax / accident history report (USA/Canada cars)\n🔍 Independent mechanical inspection\n\nYou confirm everything before you transfer a single pesewa. No surprises.' },
   { p: ['payment','pay','deposit','transfer','how do i pay'],
@@ -1357,13 +1294,13 @@ var BOT_RESPONSES = [
   { p: ['location','office','address','where are you','accra','ghana','kumasi','takoradi'],
     r: 'Our main operations are based in **Accra, Ghana**, with sourcing partners in:\n\n🇺🇸 Texas & Georgia, USA\n🇨🇦 Ontario, Canada\n🇨🇳 Guangdong & Shanghai, China\n\nWe currently operate online and by appointment. Contact us on WhatsApp to arrange a meeting.' },
   { p: ['whatsapp','phone number','call','contact number','how to reach'],
-    r: 'You can reach us directly on WhatsApp:\n\n📱 **+233 595 213 138**\n\nOur team responds within 1–2 hours during business hours (Mon–Sat, 8am–7pm GMT).\n\nYou can also email us at royxlogistics@gmail.com or fill in our Contact page form.' },
+    r: 'You can reach us directly on WhatsApp:\n\n📱 **+233 595 213 138**\n\nOur team responds within 1—2 hours during business hours (Mon—Sat, 8am—7pm GMT).\n\nYou can also email us at royxlogistics@gmail.com or fill in our Contact page form.' },
   { p: ['legitimate','legit','real','trust','scam','safe','reliable','proof'],
     r: 'We completely understand — the car import space has bad actors. Here\'s why ROYX DRIVE is different:\n\n✅ Full Carfax & inspection reports before any payment\n✅ Shipping tracking numbers provided\n✅ Real customer reviews on our Reviews page\n✅ Physical presence in Accra, Ghana\n✅ Receipts for every transaction\n\nFeel free to chat with our team directly — we have nothing to hide.' },
   { p: ['available cars','inventory','stock','what cars','which cars','what do you have'],
     r: 'Our inventory changes regularly as we source new vehicles. You can see all currently available cars on our Inventory page.\n\nWe also take Special Orders — so if you have a specific car in mind, just tell us the make, model, and year and we\'ll find it for you.\n\nWhat type of car are you looking for?' },
   { p: ['new car','byd','chery','mg','haval','electric','ev','china car'],
-    r: 'New cars from China are one of our most popular services!\n\nWe regularly source:\n🚗 **BYD** Seal, Atto 3, Han — Excellent EVs\n🚙 **Chery, Haval, MG** — Quality SUVs & sedans\n🚘 **Toyota & Honda** — From Chinese factories\n\nNew China cars typically arrive 20–35% below European or local dealer prices. Very strong value. Interested?' },
+    r: 'New cars from China are one of our most popular services!\n\nWe regularly source:\n🚗 **BYD** Seal, Atto 3, Han — Excellent EVs\n🚙 **Chery, Haval, MG** — Quality SUVs & sedans\n🚘 **Toyota & Honda** — From Chinese factories\n\nNew China cars typically arrive 20—35% below European or local dealer prices. Very strong value. Interested?' },
   { p: ['finance','loan','hire purchase','installment','monthly payment'],
     r: 'We don\'t currently offer direct financing, but we work across different budget ranges:\n\n• Clean title premium vehicles\n• Budget-friendly salvage rebuilt cars\n• Brand new Chinese vehicles at competitive prices\n\nTell us your budget and we\'ll show you the best options available. No pressure.' },
   { p: ['thank','thanks','thank you','ok','okay','great','perfect','wonderful','appreciate'],
